@@ -558,7 +558,7 @@ export function HoldingsView({
           <div>
             <div className="text-[12px] text-[var(--color-text-1)] mb-[5px]">Total investment</div>
             <h1 className="tabular-nums text-[var(--color-text-default)] m-0">
-              <span className="text-[24px]">{invParts.whole}</span>
+              <span className="text-[19px]">{invParts.whole}</span>
               <span className="text-[12px]">{invParts.decimals}</span>
             </h1>
           </div>
@@ -566,7 +566,7 @@ export function HoldingsView({
           <div>
             <div className="text-[12px] text-[var(--color-text-1)] mb-[5px]">Current value</div>
             <h1 className="tabular-nums text-[var(--color-text-default)] m-0">
-              <span className="text-[24px]">{curParts.whole}</span>
+              <span className="text-[19px]">{curParts.whole}</span>
               <span className="text-[12px]">{curParts.decimals}</span>
             </h1>
           </div>
@@ -575,7 +575,7 @@ export function HoldingsView({
             <div className="text-[12px] text-[var(--color-text-1)] mb-[5px]">Day&apos;s P&amp;L</div>
             <div className="flex items-center flex-wrap tabular-nums">
               <h1 className={`m-0 ${getWorkspaceChangeColorClass(totals.dayPnl)}`}>
-                <span className="text-[24px]">{dayParts.whole}</span>
+                <span className="text-[19px]">{dayParts.whole}</span>
                 <span className="text-[12px]">{dayParts.decimals}</span>
               </h1>
               <span
@@ -595,7 +595,7 @@ export function HoldingsView({
             <div className="text-[12px] text-[var(--color-text-1)] mb-[5px]">Total P&amp;L</div>
             <div className="flex items-center flex-wrap tabular-nums">
               <h1 className={`m-0 ${getWorkspaceChangeColorClass(totals.totalPnl)}`}>
-                <span className="text-[24px]">{pnlParts.whole}</span>
+                <span className="text-[19px]">{pnlParts.whole}</span>
                 <span className="text-[12px]">{pnlParts.decimals}</span>
               </h1>
               <span

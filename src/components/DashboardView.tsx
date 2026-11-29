@@ -156,7 +156,7 @@ export function DashboardView({
           <div className="space-y-8">
             {/* Greeting Header */}
             <div className="pb-5 border-b border-[#EEEEEE] dark:border-[#282828]">
-              <h1 className="text-[24px] font-normal text-[#444444] dark:text-[#E0E0E0] tracking-[-0.015em]">
+              <h1 className="text-[19px] font-normal text-[#444444] dark:text-[#E0E0E0] tracking-[-0.015em]">
                 Hi, {portfolio.userName.split(' ')[0]}
               </h1>
             </div>
