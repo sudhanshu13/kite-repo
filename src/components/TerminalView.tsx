@@ -577,7 +577,7 @@ export function TerminalView({
                 <button
                   type="button"
                   onClick={() => setBlotterTab('orders')}
-                  className={`py-0.5 text-[12.5px] cursor-pointer transition-colors ${
+                  className={`py-0.5 text-[13px] cursor-pointer transition-colors ${
                     blotterTab === 'orders'
                       ? 'text-[#FF5722] font-medium'
                       : 'text-[#666666] dark:text-[#A0A0A0] hover:text-[#FF5722]'
@@ -588,7 +588,7 @@ export function TerminalView({
                 <button
                   type="button"
                   onClick={() => setBlotterTab('holdings')}
-                  className={`py-0.5 text-[12.5px] cursor-pointer transition-colors ${
+                  className={`py-0.5 text-[13px] cursor-pointer transition-colors ${
                     blotterTab === 'holdings'
                       ? 'text-[#FF5722] font-medium'
                       : 'text-[#666666] dark:text-[#A0A0A0] hover:text-[#FF5722]'

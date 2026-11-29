@@ -1,39 +1,262 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --font-sans: "Open Sans", sans-serif;
+}
+
 @layer base {
+  /* Exact live kite.zerodha.com design tokens & responsive layout variables */
   :root {
-    --kite-bg: #ffffff;
-    --kite-surface: #f9f9f9;
+    --color-solid-white: #fff;
+    --color-solid-black: #000;
+    --color-solid-black--rgb: 0, 0, 0;
+    --color-text-default: #444;
+    --color-text-default--rgb: 68, 68, 68;
+    --color-text-1: #9b9b9b;
+    --color-text-1--rgb: 155, 155, 155;
+    --color-text-2: #ccc;
+    --color-text-2--rgb: 204, 204, 204;
+    --color-text-3: #fff;
+    --color-text-3--rgb: 255, 255, 255;
+    --color-text-4: #4184f3;
+    --color-text-4--rgb: 65, 132, 243;
+    --color-text-5: #ff5722;
+    --color-text-5--rgb: 255, 87, 34;
+    --color-text-6: #000;
+    --color-text-6--rgb: 0, 0, 0;
+    --color-text-7: #ff5722;
+    --color-text-7--rgb: 255, 87, 34;
+    --color-text-8: #4caf50;
+    --color-text-8--rgb: 76, 175, 80;
+    --color-text-10: #df514c;
+    --color-text-10--rgb: 223, 81, 76;
+
+    --color-border-default: #eee;
+    --color-border-default--rgb: 238, 238, 238;
+    --color-border-1: #f1f1f1;
+    --color-border-1--rgb: 241, 241, 241;
+    --color-border-2: #9b9b9b;
+    --color-border-2--rgb: 155, 155, 155;
+    --color-border-3: #ccc;
+    --color-border-3--rgb: 204, 204, 204;
+    --color-border-4: #fff;
+    --color-border-4--rgb: 255, 255, 255;
+    --color-border-5: #000;
+    --color-border-5--rgb: 0, 0, 0;
+    --color-border-6: #4184f3;
+    --color-border-6--rgb: 65, 132, 243;
+    --color-border-7: #ff5722;
+    --color-border-7--rgb: 255, 87, 34;
+    --color-border-8: #ff5722;
+    --color-border-8--rgb: 255, 87, 34;
+    --color-border-9: #ddd;
+    --color-border-9--rgb: 221, 221, 221;
+    --color-border-10: #f4f4f4;
+    --color-border-10--rgb: 244, 244, 244;
+    --color-border-11: #f0f0f0;
+    --color-border-11--rgb: 240, 240, 240;
+    --color-border-12: #d5d5d5;
+    --color-border-12--rgb: 213, 213, 213;
+
+    --color-bg-body: #f8f8f8;
+    --color-bg-body--rgb: 248, 248, 248;
+    --color-bg-default: #fff;
+    --color-bg-default--rgb: 255, 255, 255;
+    --color-bg-1: #f8f8f8;
+    --color-bg-1--rgb: 248, 248, 248;
+    --color-bg-2: #9b9b9b;
+    --color-bg-2--rgb: 155, 155, 155;
+    --color-bg-3: #444;
+    --color-bg-3--rgb: 68, 68, 68;
+    --color-bg-4: #000;
+    --color-bg-4--rgb: 0, 0, 0;
+    --color-bg-5: #4184f3;
+    --color-bg-5--rgb: 65, 132, 243;
+    --color-bg-6: #ff5722;
+    --color-bg-6--rgb: 255, 87, 34;
+    --color-bg-7: #ff5722;
+    --color-bg-7--rgb: 255, 87, 34;
+    --color-bg-8: #4caf50;
+    --color-bg-8--rgb: 76, 175, 80;
+    --color-bg-9: #e0e0e0;
+    --color-bg-9--rgb: 224, 224, 224;
+    --color-bg-10: #fafafb;
+    --color-bg-10--rgb: 250, 250, 251;
+    --color-bg-11: #f4f4f4;
+    --color-bg-11--rgb: 244, 244, 244;
+
+    /* Live Kite wrapper & sidebar dimensions */
+    --wrapper-width: 1366px;
+    --header-nav-width: 44px;
+    --left-content-width: 425px;
+    --right-content-width: calc(var(--wrapper-width) - var(--left-content-width));
+
+    /* Backwards-compatible aliases */
+    --kite-bg: var(--color-bg-default);
+    --kite-surface: var(--color-bg-1);
     --kite-surface-hover: #f5f7fa;
-    --kite-border: #eeeeee;
-    --kite-border-strong: #e0e0e0;
-    --kite-text: #444444;
-    --kite-muted: #9b9b9b;
-    --kite-orange: #ff5722;
-    --kite-blue: #4184f3;
-    --kite-green: #4caf50;
-    --kite-red: #df514c;
+    --kite-border: var(--color-border-default);
+    --kite-border-strong: var(--color-border-9);
+    --kite-text: var(--color-text-default);
+    --kite-muted: var(--color-text-1);
+    --kite-orange: var(--color-text-5);
+    --kite-blue: var(--color-text-4);
+    --kite-green: var(--color-text-8);
+    --kite-red: var(--color-text-10);
+  }
+
+  /* Exact live Kite responsive wrapper & left-rail breakpoints */
+  @media (min-width: 2201px) {
+    :root {
+      --left-content-width: 500px;
+      --wrapper-width: 1920px;
+      --right-content-width: calc(var(--wrapper-width) - var(--left-content-width));
+    }
+  }
+
+  @media (max-width: 2200px) {
+    :root {
+      --left-content-width: 430px;
+      --wrapper-width: 1536px;
+      --right-content-width: calc(var(--wrapper-width) - var(--left-content-width));
+    }
+  }
+
+  @media (max-width: 1600px) {
+    :root {
+      --wrapper-width: 1440px;
+      --right-content-width: calc(var(--wrapper-width) - var(--left-content-width));
+    }
+  }
+
+  @media (max-width: 1439px) {
+    :root {
+      --left-content-width: 425px;
+      --wrapper-width: 100%;
+      --right-content-width: calc(var(--wrapper-width) - var(--left-content-width));
+    }
+  }
+
+  @media (max-width: 1279px) {
+    :root {
+      --left-content-width: 380px;
+      --right-content-width: calc(var(--wrapper-width) - var(--left-content-width));
+    }
+  }
+
+  @media (max-width: 1023px) {
+    :root {
+      --wrapper-width: 100%;
+      --left-content-width: 100%;
+      --right-content-width: calc(var(--wrapper-width) - var(--left-content-width));
+    }
   }
 
   .dark {
-    --kite-bg: #121212;
-    --kite-surface: #181818;
+    --color-text-default: #bbb;
+    --color-text-default--rgb: 187, 187, 187;
+    --color-text-1: #666;
+    --color-text-1--rgb: 102, 102, 102;
+    --color-text-2: #616161;
+    --color-text-2--rgb: 97, 97, 97;
+    --color-text-3: #121212;
+    --color-text-3--rgb: 18, 18, 18;
+    --color-text-4: #4987ee;
+    --color-text-4--rgb: 73, 135, 238;
+    --color-text-5: #d4603b;
+    --color-text-5--rgb: 212, 96, 59;
+    --color-text-6: #bbb;
+    --color-text-6--rgb: 187, 187, 187;
+    --color-text-7: #e25f5b;
+    --color-text-7--rgb: 226, 95, 91;
+    --color-text-8: #5b9a5d;
+    --color-text-8--rgb: 91, 154, 93;
+    --color-text-10: #e25f5b;
+    --color-text-10--rgb: 226, 95, 91;
+
+    --color-border-default: #232325;
+    --color-border-default--rgb: 35, 35, 37;
+    --color-border-1: #232325;
+    --color-border-1--rgb: 35, 35, 37;
+    --color-border-2: #363636;
+    --color-border-2--rgb: 54, 54, 54;
+    --color-border-3: #444;
+    --color-border-3--rgb: 68, 68, 68;
+    --color-border-4: #121212;
+    --color-border-4--rgb: 18, 18, 18;
+    --color-border-5: #232325;
+    --color-border-5--rgb: 35, 35, 37;
+    --color-border-6: #4987ee;
+    --color-border-6--rgb: 73, 135, 238;
+    --color-border-7: #d4603b;
+    --color-border-7--rgb: 212, 96, 59;
+    --color-border-8: #e25f5b;
+    --color-border-8--rgb: 226, 95, 91;
+    --color-border-9: #333;
+    --color-border-9--rgb: 51, 51, 51;
+    --color-border-10: #232325;
+    --color-border-10--rgb: 35, 35, 37;
+    --color-border-11: #0e0e0e;
+    --color-border-11--rgb: 14, 14, 14;
+    --color-border-12: #363636;
+    --color-border-12--rgb: 54, 54, 54;
+
+    --color-bg-body: #111;
+    --color-bg-body--rgb: 17, 17, 17;
+    --color-bg-default: #181818;
+    --color-bg-default--rgb: 24, 24, 24;
+    --color-bg-1: #131415;
+    --color-bg-1--rgb: 19, 20, 21;
+    --color-bg-2: #444;
+    --color-bg-2--rgb: 68, 68, 68;
+    --color-bg-3: #bdbdbd;
+    --color-bg-3--rgb: 189, 189, 189;
+    --color-bg-4: #121212;
+    --color-bg-4--rgb: 18, 18, 18;
+    --color-bg-5: #4987ee;
+    --color-bg-5--rgb: 73, 135, 238;
+    --color-bg-6: #d4603b;
+    --color-bg-6--rgb: 212, 96, 59;
+    --color-bg-7: #e25f5b;
+    --color-bg-7--rgb: 226, 95, 91;
+    --color-bg-8: #5b9a5d;
+    --color-bg-8--rgb: 91, 154, 93;
+    --color-bg-9: #242424;
+    --color-bg-9--rgb: 36, 36, 36;
+    --color-bg-10: #242424;
+    --color-bg-10--rgb: 36, 36, 36;
+    --color-bg-11: #242424;
+    --color-bg-11--rgb: 36, 36, 36;
+
+    --kite-bg: #181818;
+    --kite-surface: #131415;
     --kite-surface-hover: #212121;
-    --kite-border: #282828;
+    --kite-border: #232325;
     --kite-border-strong: #333333;
-    --kite-text: #e0e0e0;
-    --kite-muted: #8c8c8c;
+    --kite-text: #bbb;
+    --kite-muted: #666;
   }
 
   html {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    background-color: var(--color-bg-body);
+    color: var(--color-text-default);
+    letter-spacing: 0;
+    font-family: "Open Sans", sans-serif;
     font-size: 14px;
-    line-height: 1.5;
+    font-weight: 400;
+    line-height: 1.6;
   }
 
   .font-mono-num {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: "Open Sans", sans-serif;
     font-variant-numeric: tabular-nums;
   }
 
@@ -42,23 +265,104 @@
   }
 }
 
-/* Clean subtle Kite-style scrollbars */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Exact live Kite header & shell layout helpers */
+.kite-header-bar {
+  background-color: var(--color-bg-default);
+  box-shadow: 0 1px 5px 0 rgba(var(--color-border-5--rgb), 0.1);
+}
+
+.dark .kite-header-bar {
+  box-shadow: 0 1px 5px #0d0d0d;
+}
+
+.kite-wrapper {
+  width: 100%;
+  max-width: var(--wrapper-width);
+  margin: 0 auto;
+  padding: 0;
+}
+
+.kite-shell-container {
+  width: 100%;
+  max-width: var(--wrapper-width);
+  margin: 0 auto;
+  background-color: var(--color-bg-default);
+  box-shadow: 0 0 5px 0 rgba(var(--color-border-5--rgb), 0.1);
+}
+
+.dark .kite-shell-container {
+  box-shadow: 0 1px 5px #0d0d0d;
+}
+
+.kite-header-left {
+  flex: 0 0 calc(var(--left-content-width) + 1px);
+  width: calc(var(--left-content-width) + 1px);
+  border-right: 1px solid var(--color-border-default);
+}
+
+.kite-left-rail {
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .kite-left-rail {
+    width: var(--left-content-width);
+    flex: 0 0 var(--left-content-width);
+  }
+}
+
+.kite-header-nav-link {
+  padding: 0 16px;
+}
+
+@media (max-width: 1439px) {
+  .kite-header-nav-link {
+    padding: 0 12px;
+  }
+}
+
+@media (max-width: 1365px) {
+  .kite-header-nav-link {
+    padding: 0 9px;
+  }
+}
+
+@media (max-width: 1279px) {
+  .kite-header-nav-link {
+    padding: 0 6px;
+  }
+}
+
+/* Exact live Kite scrollbars */
 ::-webkit-scrollbar {
   width: 5px;
   height: 5px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background-color: #0000000d;
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(155, 155, 155, 0.35);
-  border-radius: 3px;
+  background-color: #0000001a;
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(155, 155, 155, 0.55);
+  background-color: #0006;
 }
 
 /* Global Kite Orange (#FF5722) hover and active/clicked text color */
@@ -94,4 +398,3 @@ label:has(input[type="checkbox"]):hover span:not([aria-hidden="true"]),
 label:has(input[type="checkbox"]):active span:not([aria-hidden="true"]) {
   color: #ff5722 !important;
 }
-

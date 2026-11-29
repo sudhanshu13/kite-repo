@@ -110,27 +110,21 @@ export function DashboardView({
 
   return (
     <div className="w-full">
-      {/* Top Two-Tab Bar: Dashboard | Stock screener */}
-      <div className="px-5 lg:px-8 border-b border-[#EEEEEE] dark:border-[#282828] flex items-center gap-7">
-        <div role="tablist" aria-label="Dashboard sections" className="flex items-center gap-7">
+      {/* Top Two-Tab Bar (.app .page-nav): Dashboard | Stock screener */}
+      <div className="px-[10px] lg:px-[20px] xl:px-[35px] border-b border-[var(--color-border-default)]">
+        <div role="tablist" aria-label="Dashboard sections" className="flex items-center">
           <button
             type="button"
             role="tab"
             aria-selected={subTab === 'dashboard'}
             onClick={() => setSubTab('dashboard')}
-            className={`relative py-3 text-[12.5px] transition-colors cursor-pointer ${
+            className={`relative px-[16px] py-[14px] text-[12px] leading-none transition-colors cursor-pointer border-b-2 ${
               subTab === 'dashboard'
-                ? 'text-[#FF5722] font-normal'
-                : 'text-[#444444] dark:text-[#A0A0A0] hover:text-[#FF5722]'
+                ? 'text-[#FF5722] font-bold border-[#FF5722]'
+                : 'text-[var(--color-text-default)] hover:text-[#FF5722] hover:border-[#FF5722] font-normal border-transparent'
             }`}
           >
             <span>Dashboard</span>
-            {subTab === 'dashboard' && (
-              <span
-                aria-hidden="true"
-                className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#FF5722]"
-              />
-            )}
           </button>
 
           <button
@@ -138,25 +132,19 @@ export function DashboardView({
             role="tab"
             aria-selected={subTab === 'screener'}
             onClick={() => setSubTab('screener')}
-            className={`relative py-3 text-[12.5px] transition-colors cursor-pointer ${
+            className={`relative px-[16px] py-[14px] text-[12px] leading-none transition-colors cursor-pointer border-b-2 ${
               subTab === 'screener'
-                ? 'text-[#FF5722] font-normal'
-                : 'text-[#444444] dark:text-[#A0A0A0] hover:text-[#FF5722]'
+                ? 'text-[#FF5722] font-bold border-[#FF5722]'
+                : 'text-[var(--color-text-default)] hover:text-[#FF5722] hover:border-[#FF5722] font-normal border-transparent'
             }`}
           >
             <span>Stock screener</span>
-            {subTab === 'screener' && (
-              <span
-                aria-hidden="true"
-                className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#FF5722]"
-              />
-            )}
           </button>
         </div>
       </div>
 
-      {/* Tab Content Area */}
-      <div className="px-5 py-6 lg:px-8 lg:py-7">
+      {/* Tab Content Area (.app .page-content) */}
+      <div className="px-[20px] py-[20px] xl:pl-[30px] xl:pr-[20px]">
         {subTab === 'screener' ? (
           <StockScreenerView
             instruments={instruments}
@@ -429,7 +417,7 @@ export function DashboardView({
                           </button>
                         </div>
                         <div className="overflow-x-auto border-t border-b border-[#EEEEEE] dark:border-[#282828]">
-                          <table className="w-full text-[12.5px] text-left border-collapse">
+                          <table className="w-full text-[13px] text-left border-collapse">
                             <thead>
                               <tr className="border-b border-[#EEEEEE] dark:border-[#282828] text-[11.5px] text-[#9B9B9B]">
                                 <th className="py-2 px-2 font-normal">Product</th>

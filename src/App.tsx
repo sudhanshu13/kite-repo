@@ -911,7 +911,7 @@ export default function App() {
     workspaces.find((w) => w.id === activeWorkspaceId) ?? DEFAULT_WORKSPACE;
 
   return (
-    <div className="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col bg-[#F9F9F9] dark:bg-[#0D0D0D] text-[#444444] dark:text-[#E0E0E0]">
+    <div className="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col bg-[var(--color-bg-body)] text-[var(--color-text-default)]">
       <TopBar
         user={user}
         activeTab={resolvedTab}
@@ -940,15 +940,17 @@ export default function App() {
       />
 
       {!portfolio ? (
-        <div className="flex-1 w-full xl:w-[calc(100%-48px)] max-w-[1540px] mx-auto flex items-center justify-center bg-[#FFFFFF] dark:bg-[#121212] xl:border-x xl:border-[#EEEEEE] dark:xl:border-[#242424] text-xs text-[#9B9B9B]">
+        <div className="flex-1 kite-shell-container flex items-center justify-center text-xs text-[var(--color-text-1)]">
           Loading portfolio and live market stream...
         </div>
       ) : (
         <div
           data-testid="kite-shell"
-          className="flex-1 flex flex-col lg:flex-row min-h-0 lg:overflow-hidden w-full xl:w-[calc(100%-48px)] max-w-[1540px] mx-auto bg-[#FFFFFF] dark:bg-[#121212] xl:border-x xl:border-[#EEEEEE] dark:xl:border-[#242424] xl:shadow-[0_0_2px_rgba(0,0,0,0.03)]"
+          className="flex-1 flex flex-col lg:flex-row min-h-0 lg:overflow-hidden kite-shell-container"
         >
-          <div className={`lg:h-full shrink-0 ${mobilePane === 'watchlist' ? 'block lg:block' : 'hidden lg:block'}`}>
+          <div
+            className={`lg:h-full kite-left-rail shrink-0 ${mobilePane === 'watchlist' ? 'block lg:block' : 'hidden lg:block'}`}
+          >
             <MarketWatch
               instruments={instruments}
               quotes={quotes}
@@ -966,7 +968,7 @@ export default function App() {
           </div>
 
           <main
-            className={`flex-1 min-w-0 lg:h-full overflow-y-auto bg-[#FFFFFF] dark:bg-[#121212] ${
+            className={`flex-1 min-w-0 lg:h-full overflow-y-auto bg-[var(--color-bg-default)] ${
               mobilePane === 'workspace' ? 'block' : 'hidden lg:block'
             }`}
           >

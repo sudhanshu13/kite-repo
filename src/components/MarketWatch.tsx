@@ -540,11 +540,11 @@ export function MarketWatch({
     <aside
       data-testid="marketwatch-rail"
       aria-label="Marketwatch"
-      className="w-full lg:w-[383px] xl:w-[432px] shrink-0 bg-[#FFFFFF] dark:bg-[#141414] border-b lg:border-b-0 lg:border-r border-[#EEEEEE] dark:border-[#282828] flex flex-col lg:h-full"
+      className="w-full h-full bg-[var(--color-bg-default)] border-b lg:border-b-0 lg:border-r border-[var(--color-border-default)] flex flex-col text-[13px]"
     >
-      {/* Top Bordered Search Box (Exact Kite Style with Ctrl+K & Filter Sliders) */}
-      <div ref={searchContainerRef} className="relative px-3.5 pt-3 pb-1.5">
-        <div className="flex items-center h-[38px] bg-white dark:bg-[#1A1A1A] border border-[#EBEBEB] dark:border-[#2F2F2F] rounded-[3px] shadow-[0_1px_2px_rgba(0,0,0,0.015)] focus-within:border-[#4184F3]">
+      {/* Top Bordered Search Box (.marketwatch-top / .omnisearch) */}
+      <div ref={searchContainerRef} className="relative px-[10px] pt-[15px] pb-0">
+        <div className="flex items-center h-[38px] bg-[var(--color-bg-default)] border border-[var(--color-border-default)] rounded-[3px] focus-within:border-[var(--color-border-6)]">
           <div className="pl-3 pr-1.5 h-full flex items-center justify-center text-[#9B9B9B] shrink-0">
             <Search className="w-3.5 h-3.5" />
           </div>
@@ -795,15 +795,15 @@ export function MarketWatch({
         )}
       </div>
 
-      {/* Watchlist Count & "+ New group" Bar */}
-      <div className="px-3.5 py-1.5 flex items-center justify-between text-[11.5px] font-normal">
-        <span className="text-[#888888] dark:text-[#9A9A9A] tabular-nums">
+      {/* Watchlist Count & "+ New group" Bar (.watch-info-wrapper-top) */}
+      <div className="px-[10px] py-[8px] flex items-center justify-between text-[11px] font-normal">
+        <span className="text-[var(--color-text-1)] tabular-nums">
           {activeWatchlistId} ({activeTokens.length} / 250)
         </span>
         <button
           type="button"
           onClick={() => setCreatingGroup((prev) => !prev)}
-          className="text-[#4184F3] hover:text-[#FF5722] active:text-[#FF5722] font-normal transition-colors cursor-pointer"
+          className="text-[var(--color-text-4)] hover:text-[#FF5722] active:text-[#FF5722] font-normal transition-colors cursor-pointer"
         >
           + New group
         </button>
@@ -846,8 +846,8 @@ export function MarketWatch({
         </form>
       )}
 
-      {/* Grouped Watchlist Boxes */}
-      <div className="flex-1 overflow-y-auto px-3.5 pb-3 space-y-2.5">
+      {/* Grouped Watchlist Boxes (.marketwatch-content / .items-wrapper) */}
+      <div className="flex-1 overflow-y-auto px-[10px] pb-[10px] space-y-[15px]">
         {(maximizedGroupId && groups.some((g) => g.id === maximizedGroupId)
           ? groups.filter((g) => g.id === maximizedGroupId)
           : groups
@@ -861,12 +861,12 @@ export function MarketWatch({
             <section
               key={group.id}
               aria-label={`${group.name} group`}
-              className={`border border-[#EAEAEA] dark:border-[#2A2A2A] rounded-[3px] bg-white dark:bg-[#181818] ${
+              className={`border border-[var(--color-border-default)] hover:border-[var(--color-border-3)] hover:shadow-[0_10px_10px_-10px_#2123261a] rounded-[3px] bg-[var(--color-bg-default)] transition-colors ${
                 isMaximized ? 'min-h-full flex flex-col' : ''
               }`}
             >
-              {/* Neutral Kite Group Header with Collapse, Add Group, Edit Group, Maximize & Three-Dots Menu */}
-              <div className="group/hdr relative flex items-center justify-between gap-2 px-3 py-2 bg-[#F7F7F7] dark:bg-[#1D1D1D] border-b border-[#EFEFEF] dark:border-[#2B2B2B] rounded-t-[3px]">
+              {/* Neutral Kite Group Header (.group) */}
+              <div className="group/hdr relative flex items-center justify-between gap-2 px-[10px] py-[6px] bg-[rgba(var(--color-bg-2--rgb),0.03)] hover:bg-[var(--color-bg-1)] border-b border-[var(--color-border-1)] rounded-t-[3px] text-[11px]">
                 {isEditing ? (
                   <form
                     onSubmit={(e) => handleSaveGroupRename(e, group.id)}
@@ -879,7 +879,7 @@ export function MarketWatch({
                       aria-label={`Rename ${group.name} group`}
                       maxLength={28}
                       autoFocus
-                      className="flex-1 min-w-0 px-1.5 py-0.5 text-[12px] bg-white dark:bg-[#141414] border border-[#FF5722] rounded-[2px] text-[#444444] dark:text-[#E8E8E8] focus:outline-none"
+                      className="flex-1 min-w-0 px-1.5 py-0.5 text-[12px] bg-[var(--color-bg-default)] border border-[#FF5722] rounded-[2px] text-[var(--color-text-default)] focus:outline-none"
                     />
                     <button
                       type="submit"
@@ -907,12 +907,12 @@ export function MarketWatch({
                     type="button"
                     onClick={() => toggleGroupCollapse(group.id)}
                     aria-expanded={!isCollapsed}
-                    className="flex items-center gap-1.5 text-left min-w-0 cursor-pointer"
+                    className="flex items-center gap-1.5 text-left min-w-0 cursor-pointer leading-[1.4]"
                   >
-                    <span className="text-[12px] font-semibold text-[#444444] dark:text-[#E8E8E8] truncate">
+                    <span className="text-[11.5px] font-semibold text-[var(--color-text-default)] truncate">
                       {group.name}
                     </span>
-                    <span className="text-[12px] font-normal text-[#9B9B9B] dark:text-[#9A9A9A] tabular-nums shrink-0">
+                    <span className="text-[11.5px] font-normal text-[var(--color-text-1)] tabular-nums shrink-0">
                       ({group.tokens.length})
                     </span>
                   </button>
@@ -1050,11 +1050,11 @@ export function MarketWatch({
                 )}
               </div>
 
-              {/* Instrument Rows inside Box */}
+              {/* Instrument Rows inside Box (.item-wrapper / .item) */}
               {!isCollapsed && (
-                <div className="divide-y divide-[#F2F2F2] dark:divide-[#262626]">
+                <div className="divide-y divide-[var(--color-border-10)]">
                   {group.tokens.length === 0 ? (
-                    <div className="px-3.5 py-4 text-center text-[11.5px] text-[#9B9B9B]">
+                    <div className="px-[10px] py-4 text-center text-[11.5px] text-[var(--color-text-1)]">
                       No instruments in {group.name}.{' '}
                       <button
                         type="button"
@@ -1063,7 +1063,7 @@ export function MarketWatch({
                           searchInputRef.current?.focus();
                           setSearchFocused(true);
                         }}
-                        className="text-[#4184F3] hover:underline cursor-pointer"
+                        className="text-[var(--color-text-4)] hover:underline cursor-pointer"
                       >
                         Search to add
                       </button>
@@ -1093,13 +1093,13 @@ export function MarketWatch({
                           key={token}
                           className={`group relative transition-colors ${
                             isSelected
-                              ? 'bg-[#FAFAFA] dark:bg-[#222222]'
-                              : 'hover:bg-[#FAFAFA] dark:hover:bg-[#1E1E1E]'
+                              ? 'bg-[var(--color-bg-1)]'
+                              : 'hover:bg-[var(--color-bg-1)]'
                           }`}
                         >
                           <div
                             data-testid="mw-row"
-                            className="relative px-3.5 py-[11px] flex items-center justify-between gap-2 overflow-hidden"
+                            className="relative px-[10px] py-[10px] flex items-center justify-between gap-2 overflow-hidden"
                           >
                             {/* Left: Symbol (+ Exchange badge only for non-NSE) */}
                             <button
@@ -1110,24 +1110,24 @@ export function MarketWatch({
                             >
                               <div className="flex items-baseline gap-1.5 min-w-0">
                                 <span
-                                  className={`block text-[12.5px] font-normal truncate ${
+                                  className={`block text-[13px] font-normal truncate ${
                                     q.change < 0
-                                      ? 'text-[#DF514C] dark:text-[#F87171]'
+                                      ? 'text-[var(--color-text-10)]'
                                       : q.change > 0
-                                        ? 'text-[#4CAF50] dark:text-[#4ADE80]'
-                                        : 'text-[#444444] dark:text-[#E0E0E0]'
+                                        ? 'text-[var(--color-text-8)]'
+                                        : 'text-[var(--color-text-default)]'
                                   }`}
                                 >
                                   {inst.symbol}
                                 </span>
                                 {exchangeLabel && (
-                                  <span className="text-[9.5px] font-normal text-[#9B9B9B] uppercase tracking-wide shrink-0">
+                                  <span className="text-[9.5px] font-normal text-[var(--color-text-1)] uppercase tracking-wide shrink-0">
                                     {exchangeLabel}
                                   </span>
                                 )}
                               </div>
                               {showTechnicalsTag && (
-                                <div className="text-[10.5px] mt-0.5 flex items-center gap-1 text-[#9B9B9B] truncate">
+                                <div className="text-[10.5px] mt-0.5 flex items-center gap-1 text-[var(--color-text-1)] truncate">
                                   <span>{inst.sector}</span>
                                   <span>·</span>
                                   <span className={`font-medium ${getSignalTextClass(signal)}`}>
@@ -1140,24 +1140,24 @@ export function MarketWatch({
                             {/* Right: Kite Holding Qty + Briefcase + Change + % + Chevron + LTP */}
                             <div
                               data-testid="mw-row-price"
-                              className="flex items-center gap-2 xl:gap-2.5 shrink-0 tabular-nums group-hover:opacity-0 transition-opacity"
+                              className="flex items-center shrink-0 tabular-nums group-hover:opacity-0 transition-opacity"
                             >
                               {holdingQty > 0 && (
                                 <span
                                   title={`Holding: ${holdingQty} qty`}
-                                  className="inline-flex items-center gap-1 text-[11px] font-normal text-[#9B9B9B] dark:text-[#8C8C8C]"
+                                  className="inline-flex items-center gap-1 mr-[10px] text-[11.6px] leading-[18px] font-normal text-[var(--color-text-default)] opacity-40"
                                 >
                                   <span>{holdingQty}</span>
-                                  <Briefcase className="w-3 h-3 stroke-[1.6] text-[#A8A8A8]" />
+                                  <Briefcase className="w-3 h-3 stroke-[1.6]" />
                                 </span>
                               )}
-                              <span className="text-[11.5px] font-normal text-[#9B9B9B] dark:text-[#8C8C8C] hidden sm:inline">
+                              <span className="text-[12px] font-normal text-[var(--color-text-default)] opacity-65 pr-[2px] hidden sm:inline">
                                 {absChangeText}
                               </span>
-                              <span className="text-[11.5px] font-medium text-[#444444] dark:text-[#CFCFCF]">
+                              <span className="min-w-[48px] ml-[5px] text-right text-[12px] font-normal text-[rgba(var(--color-text-default--rgb),0.85)]">
                                 {pctText}
                               </span>
-                              <span className={`flex items-center gap-1 text-[12.5px] font-medium min-w-[64px] justify-end ${changeColor}`}>
+                              <span className={`flex items-center gap-[5px] pl-[5px] text-[13px] font-normal min-w-[65px] justify-end ${changeColor}`}>
                                 {q.change >= 0 ? (
                                   <ChevronUp className="w-3 h-3 stroke-[1.75] shrink-0" />
                                 ) : (
@@ -1339,13 +1339,13 @@ export function MarketWatch({
         })}
       </div>
 
-      {/* Bottom Watchlist Tabs 1..7 + Manage Layers Icon (Exact Kite Footer) */}
+      {/* Bottom Watchlist Tabs 1..7 + Manage Layers Icon (.marketwatch-bottom) */}
       <div
         role="tablist"
         aria-label="Watchlist groups"
-        className="h-9 border-t border-[#EEEEEE] dark:border-[#282828] bg-[#FFFFFF] dark:bg-[#141414] flex items-center justify-between shrink-0"
+        className="border-t border-[var(--color-border-default)] bg-[var(--color-bg-default)] flex items-center justify-between shrink-0"
       >
-        <div className="flex items-center h-full">
+        <div className="flex flex-1 items-center">
           {['1', '2', '3', '4', '5', '6', '7'].map((id) => {
             const active = activeWatchlistId === id;
             return (
@@ -1363,16 +1363,13 @@ export function MarketWatch({
                   setEditingGroupId(null);
                   setOpenGroupMenuId(null);
                 }}
-                className={`w-[38px] sm:w-[40px] h-9 text-[12px] tabular-nums transition-colors cursor-pointer relative ${
+                className={`flex-1 max-w-[46px] pt-[7px] pb-[10px] text-[12px] text-center tabular-nums transition-colors cursor-pointer border-t-[3px] ${
                   active
-                    ? 'text-[#FF5722] font-medium bg-[#FAFAFA] dark:bg-[#1E1E1E]'
-                    : 'text-[#666666] dark:text-[#8C8C8C] hover:text-[#FF5722] dark:hover:text-[#FF5722] font-normal'
+                    ? 'border-[#FF5722] text-[#FF5722] font-bold'
+                    : 'border-transparent hover:border-[var(--color-border-default)] text-[var(--color-text-1)] hover:text-[#FF5722] font-normal'
                 }`}
               >
                 {id}
-                {active && (
-                  <span className="absolute top-0 left-0 right-0 h-[2px] bg-[#FF5722]" />
-                )}
               </button>
             );
           })}
@@ -1383,7 +1380,7 @@ export function MarketWatch({
           onClick={() => setCreatingGroup((prev) => !prev)}
           aria-label="Manage watchlist groups"
           title="New watchlist group"
-          className="h-9 px-3 flex items-center justify-center text-[#8C8C8C] hover:text-[#FF5722] dark:hover:text-[#FF5722] transition-colors cursor-pointer"
+          className="px-[20px] py-[10px] flex items-center justify-center text-[var(--color-text-1)] hover:text-[#FF5722] transition-colors cursor-pointer"
         >
           <Layers className="w-3.5 h-3.5" />
         </button>

@@ -269,30 +269,30 @@ export function TopBar({
   return (
     <div
       ref={headerRef}
-      className="shrink-0 select-none z-20 bg-white dark:bg-[#181818] border-b border-[#EEEEEE] dark:border-[#282828] shadow-[0_1px_3px_rgba(0,0,0,0.03)]"
+      className="shrink-0 select-none z-20 sticky top-0 kite-header-bar"
     >
       <header
         data-testid="kite-header"
-        className="h-[50px] w-full xl:w-[calc(100%-48px)] max-w-[1540px] mx-auto flex items-center justify-between"
+        className="h-[var(--header-nav-width)] kite-wrapper flex items-center justify-between"
       >
-        {/* Left Zone: Indices aligned over MarketWatch rail */}
+        {/* Left Zone: Indices aligned over MarketWatch rail (.header-left / .pinned-instruments) */}
         <div
           data-testid="top-indices-rail"
-          className="hidden lg:flex items-center justify-between gap-2 lg:w-[383px] xl:w-[432px] shrink-0 h-full px-3 xl:px-3.5 border-r border-[#EEEEEE] dark:border-[#282828] overflow-hidden"
+          className="hidden lg:flex items-center justify-between gap-2 kite-header-left shrink-0 h-full px-[12px] min-[1366px]:px-[15px] overflow-hidden font-semibold"
         >
           <div
             data-testid="index-nifty"
-            className="flex items-baseline gap-1 whitespace-nowrap shrink-0"
+            className="flex items-baseline gap-[3px] whitespace-nowrap shrink-0 text-[12px] leading-none"
           >
-            <span className="text-[11px] font-semibold text-[#444444] dark:text-[#E0E0E0] tracking-[-0.01em]">
+            <span className="font-semibold text-[var(--color-text-default)] mr-[2px]">
               NIFTY 50
             </span>
             <span
-              className={`font-mono-num text-[11px] font-semibold ${getChangeColorClass(niftyQuote?.change ?? 0)}`}
+              className={`font-mono-num font-semibold mr-[2px] ${getChangeColorClass(niftyQuote?.change ?? 0)}`}
             >
               {niftyQuote ? niftyQuote.ltp.toFixed(2) : '—'}
             </span>
-            <span className="font-mono-num text-[10px] font-normal text-[#9B9B9B] dark:text-[#8C8C8C]">
+            <span className="font-mono-num text-[10.8px] font-normal text-[var(--color-text-1)]">
               {niftyQuote
                 ? `${niftyQuote.change.toFixed(2)} (${niftyQuote.changePercent.toFixed(2)}%)`
                 : ''}
@@ -301,17 +301,17 @@ export function TopBar({
 
           <div
             data-testid="index-sensex"
-            className="flex items-baseline gap-1 whitespace-nowrap shrink-0"
+            className="flex items-baseline gap-[3px] whitespace-nowrap shrink-0 text-[12px] leading-none"
           >
-            <span className="text-[11px] font-semibold text-[#444444] dark:text-[#E0E0E0] tracking-[-0.01em]">
+            <span className="font-semibold text-[var(--color-text-default)] mr-[2px]">
               SENSEX
             </span>
             <span
-              className={`font-mono-num text-[11px] font-semibold ${getChangeColorClass(sensexQuote?.change ?? 0)}`}
+              className={`font-mono-num font-semibold mr-[2px] ${getChangeColorClass(sensexQuote?.change ?? 0)}`}
             >
               {sensexQuote ? sensexQuote.ltp.toFixed(2) : '—'}
             </span>
-            <span className="font-mono-num text-[10px] font-normal text-[#9B9B9B] dark:text-[#8C8C8C] hidden xl:inline">
+            <span className="font-mono-num text-[10.8px] font-normal text-[var(--color-text-1)] hidden xl:inline">
               {sensexQuote
                 ? `${sensexQuote.change.toFixed(2)} (${sensexQuote.changePercent.toFixed(2)}%)`
                 : ''}
@@ -319,9 +319,9 @@ export function TopBar({
           </div>
         </div>
 
-        {/* Right Zone: Kite Logo + Joined Workspace/Terminal Selector on Left, Exact Kite Menu + Cart + Bell + Profile on Right */}
-        <div className="flex-1 flex items-center justify-between gap-3 px-4 xl:px-7 min-w-0 h-full">
-          <div className="flex items-center gap-3.5 xl:gap-4 min-[1760px]:gap-5 min-w-0 shrink-0">
+        {/* Right Zone: Kite Logo + Workspace Selector on Left, App Nav (border-right) + Right Nav on Right */}
+        <div className="flex-1 flex items-center justify-between min-w-0 h-full pr-[12px] min-[1366px]:pr-[20px]">
+          <div className="flex items-center min-w-0 shrink-0 h-full">
             <button
               type="button"
               onClick={() => {
@@ -329,28 +329,28 @@ export function TopBar({
                 onSelectTab('dashboard');
                 onSelectMobilePane('workspace');
               }}
-              className="flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+              className="flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer ml-[15px] lg:ml-[20px] min-[1366px]:ml-[30px] mr-[12px] min-[1366px]:mr-[20px] leading-none"
               aria-label="Home"
             >
-              <KiteLogo variant="mark" className="h-[18px] w-auto" />
-              <span className="text-sm font-semibold tracking-tight text-[#444444] dark:text-[#F3F4F6] lg:hidden">
+              <KiteLogo variant="mark" className="h-[14px] w-auto" />
+              <span className="text-sm font-semibold tracking-tight text-[var(--color-text-default)] lg:hidden">
                 Terminal
               </span>
             </button>
 
-            {/* Kite-style Joined Workspace Dropdown + Terminal Grid Icon */}
-            <div className="relative hidden lg:flex items-center h-[32px] border border-[#EAEAEA] dark:border-[#303030] rounded-[3px] bg-white dark:bg-[#1E1E1E]">
+            {/* Exact Kite .workspace-selector + .terminal-link */}
+            <div className="relative hidden lg:flex items-center h-[30px] border border-[var(--color-border-default)] rounded-[4px] bg-[var(--color-bg-default)]">
               <button
                 type="button"
                 onClick={() => toggleMenu('workspace')}
                 aria-expanded={openMenu === 'workspace'}
                 aria-haspopup="menu"
                 aria-label="Select workspace"
-                className="h-full min-w-[112px] min-[1400px]:min-w-[144px] min-[1600px]:min-w-[168px] px-2.5 xl:px-3 flex items-center justify-between gap-2 text-[12px] font-normal text-[#444444] dark:text-[#E0E0E0] hover:bg-[#FAFAFA] dark:hover:bg-[#252525] border-r border-[#EAEAEA] dark:border-[#303030] cursor-pointer transition-colors"
+                className="h-full w-[112px] min-[1366px]:w-[150px] pl-[10px] pr-[6px] flex items-center justify-between gap-2 text-[11px] font-normal text-[var(--color-text-default)] hover:bg-[var(--color-bg-1)] cursor-pointer transition-colors"
               >
                 <span className="truncate">{activeWorkspace?.name ?? 'Default'}</span>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 text-[#9B9B9B] shrink-0 transition-transform ${
+                  className={`w-3 h-3 text-[var(--color-text-1)] shrink-0 transition-transform ${
                     openMenu === 'workspace' ? 'rotate-180' : ''
                   }`}
                 />
@@ -361,13 +361,13 @@ export function TopBar({
                 onClick={() => onToggleTerminal()}
                 aria-label={terminalMode ? 'Exit terminal' : 'Go to terminal'}
                 title={terminalMode ? 'Exit terminal' : 'Go to terminal'}
-                className={`group relative h-full w-[34px] flex items-center justify-center transition-colors cursor-pointer ${
+                className={`group relative h-full px-[10px] border-l border-[var(--color-border-default)] flex items-center justify-center transition-colors cursor-pointer ${
                   terminalMode
                     ? 'bg-[#FFF5F2] dark:bg-[#2C1D18] text-[#FF5722]'
-                    : 'text-[#8C8C8C] hover:text-[#444444] dark:hover:text-[#E0E0E0] hover:bg-[#FAFAFA] dark:hover:bg-[#252525]'
+                    : 'bg-[var(--color-bg-1)] text-[var(--color-text-1)] hover:text-[#FF5722]'
                 }`}
               >
-                <TerminalGridIcon className="w-[15px] h-[15px]" />
+                <TerminalGridIcon className="w-[14px] h-[14px]" />
                 <span
                   role="tooltip"
                   className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute top-[calc(100%+6px)] left-1/2 -translate-x-1/2 px-2 py-1 rounded-[2px] bg-[#222222] dark:bg-[#2D2D2D] text-white text-[11px] whitespace-nowrap shadow z-50"
@@ -487,15 +487,11 @@ export function TopBar({
             </div>
           </div>
 
-          {/* Right-Aligned Kite Menu Items + Cart + Bell + User Avatar/ID */}
-          <div className="flex items-center gap-5 xl:gap-6 min-[1400px]:gap-7 ml-auto min-w-0 h-full">
+          {/* Right-Aligned Exact Kite .app-nav (border-right) + .right-nav */}
+          <div className="flex items-center ml-auto min-w-0 h-full">
             <nav
               aria-label="Primary sections"
-              className={`hidden lg:flex items-center h-full ${
-                visibleNavItems.length > 6
-                  ? 'gap-3.5 xl:gap-5 min-[1400px]:gap-6 min-[1760px]:gap-7'
-                  : 'gap-4 xl:gap-6 min-[1400px]:gap-8 min-[1760px]:gap-9'
-              }`}
+              className="hidden lg:flex items-center h-full border-r border-[var(--color-border-default)] pr-[5px]"
             >
               {visibleNavItems.map((item) => {
                 const isActive = !terminalMode && activeTab === item.id;
@@ -503,14 +499,15 @@ export function TopBar({
                   <button
                     key={item.id}
                     type="button"
+                    aria-current={isActive ? 'page' : undefined}
                     onClick={() => {
                       onToggleTerminal(false);
                       onSelectTab(item.id);
                     }}
-                    className={`h-full px-0.5 text-[12px] whitespace-nowrap shrink-0 flex items-center gap-1 transition-colors cursor-pointer ${
+                    className={`h-full kite-header-nav-link text-[12px] leading-none whitespace-nowrap shrink-0 inline-flex items-center justify-center transition-colors cursor-pointer ${
                       isActive
-                        ? 'text-[#FF5722] font-medium'
-                        : 'text-[#444444] dark:text-[#CCCCCC] hover:text-[#FF5722] dark:hover:text-[#FF5722] font-medium'
+                        ? 'text-[#FF5722] font-bold'
+                        : 'text-[var(--color-text-default)] hover:text-[#FF5722] font-normal'
                     }`}
                   >
                     <span>{item.label}</span>
@@ -519,8 +516,8 @@ export function TopBar({
               })}
             </nav>
 
-            {/* Kite Utility Icons: Cart + Notifications Bell + User Avatar/ID */}
-            <div className="flex items-center gap-3 xl:gap-3.5 min-[1400px]:gap-4 shrink-0">
+            {/* Kite Utility Icons (.right-nav): Cart + Notifications Bell + User Avatar/ID */}
+            <div className="flex items-center gap-2 min-[1366px]:gap-[15px] ml-[10px] min-[1366px]:ml-[15px] shrink-0">
               {/* Cart (Basket Orders) */}
               <div className="relative">
                 <button

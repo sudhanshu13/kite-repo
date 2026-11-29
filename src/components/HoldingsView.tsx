@@ -449,12 +449,12 @@ export function HoldingsView({
 
   return (
     <div className="w-full">
-      {/* Top Sub-Tab Bar: All | Equity | Mutual funds */}
-      <div className="px-5 lg:px-7 border-b border-[#EEEEEE] dark:border-[#282828]">
+      {/* Top Sub-Tab Bar (.app .page-nav): All | Equity | Mutual funds */}
+      <div className="px-[10px] lg:px-[20px] xl:px-[35px] border-b border-[var(--color-border-default)]">
         <div
           role="tablist"
           aria-label="Holdings categories"
-          className="flex items-center gap-8"
+          className="flex items-center"
         >
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
@@ -465,40 +465,34 @@ export function HoldingsView({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveTab(tab.id)}
-                className={`relative py-3 text-[12.5px] transition-colors cursor-pointer whitespace-nowrap ${
+                className={`relative px-[16px] py-[14px] text-[12px] leading-none transition-colors cursor-pointer whitespace-nowrap border-b-2 ${
                   isActive
-                    ? 'text-[#FF5722] font-medium'
-                    : 'text-[#444444] dark:text-[#A0A0A0] hover:text-[#FF5722] font-medium'
+                    ? 'text-[#FF5722] font-bold border-[#FF5722]'
+                    : 'text-[var(--color-text-default)] hover:text-[#FF5722] hover:border-[#FF5722] font-normal border-transparent'
                 }`}
               >
                 <span>{tab.label}</span>
-                {isActive && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#FF5722]"
-                  />
-                )}
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* Main Holdings Content */}
-      <div className="px-5 py-5 lg:px-7 lg:py-6 space-y-5">
-        {/* Toolbar Row: Holdings (N) + Filter Select | Search + Family + Analytics + Download */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3.5">
-            <h1 className="text-[18px] font-medium text-[#444444] dark:text-[#E0E0E0] tracking-[-0.01em]">
+      {/* Main Holdings Content (.app .page-content: padding 20px 20px 20px 30px) */}
+      <div className="px-[20px] py-[20px] xl:pl-[30px] xl:pr-[20px]">
+        {/* Toolbar Row (.data-table-header): Holdings (N) + Filter Select | Search + Family + Analytics + Download */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-[10px]">
+          <div className="flex items-center">
+            <h1 className="text-[18px] font-normal text-[var(--color-text-default)] mr-[10px]">
               Holdings ({filteredRows.length})
             </h1>
 
-            <div className="relative">
+            <div className="relative ml-[10px]">
               <select
                 aria-label="Filter holdings type"
                 value={subFilter}
                 onChange={(e) => setSubFilter(e.target.value as EquitySubFilter)}
-                className="appearance-none h-[30px] pl-3 pr-8 text-[12px] bg-white dark:bg-[#181818] border border-[#E5E5E5] dark:border-[#333333] rounded-[3px] text-[#444444] dark:text-[#E0E0E0] focus:outline-none focus:border-[#4184F3] cursor-pointer"
+                className="appearance-none h-[30px] min-w-[125px] pl-[15px] pr-8 text-[12px] bg-[var(--color-bg-default)] border border-[var(--color-border-default)] rounded-[3px] text-[var(--color-text-default)] focus:outline-none focus:border-[var(--color-border-6)] cursor-pointer"
               >
                 <option value="All equity">
                   {activeTab === 'mutual_funds'
@@ -513,27 +507,27 @@ export function HoldingsView({
                   <option value="T1 holdings">T1 holdings</option>
                 )}
               </select>
-              <ChevronDown className="w-3.5 h-3.5 text-[#888888] absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <ChevronDown className="w-3.5 h-3.5 text-[var(--color-text-1)] absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-[12px]">
+          <div className="flex flex-wrap items-center gap-[12px] text-[12px]">
             <div className="relative w-32 sm:w-[136px]">
-              <Search className="w-3.5 h-3.5 text-[#9B9B9B] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-3.5 h-3.5 text-[var(--color-text-1)] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search"
                 aria-label="Search holdings"
-                className="w-full h-[30px] pl-8 pr-2.5 text-[12px] bg-white dark:bg-[#181818] border border-[#E5E5E5] dark:border-[#333333] rounded-[3px] text-[#444444] dark:text-[#E0E0E0] placeholder:text-[#9B9B9B] focus:outline-none focus:border-[#4184F3]"
+                className="w-full h-[30px] pl-8 pr-2.5 text-[12px] bg-[var(--color-bg-default)] border border-[var(--color-border-default)] rounded-[3px] text-[var(--color-text-default)] placeholder:text-[var(--color-text-1)] focus:outline-none focus:border-[var(--color-border-6)]"
               />
             </div>
 
             <button
               type="button"
               onClick={() => onNotify?.('Family portfolio linking is available in paper admin mode.')}
-              className="inline-flex items-center gap-1.5 text-[#4184F3] hover:text-[#FF5722] active:text-[#FF5722] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-[5px] text-[var(--color-text-4)] hover:text-[#FF5722] active:text-[#FF5722] transition-colors cursor-pointer"
             >
               <Users className="w-3.5 h-3.5" />
               <span>Family</span>
@@ -542,7 +536,7 @@ export function HoldingsView({
             <button
               type="button"
               onClick={() => setAnalyticsOpen(true)}
-              className="inline-flex items-center gap-1.5 text-[#4184F3] hover:text-[#FF5722] active:text-[#FF5722] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-[5px] text-[var(--color-text-4)] hover:text-[#FF5722] active:text-[#FF5722] transition-colors cursor-pointer"
             >
               <KiteConsoleAnalyticsIcon className="w-3 h-3" />
               <span>Analytics</span>
@@ -551,7 +545,7 @@ export function HoldingsView({
             <button
               type="button"
               onClick={handleDownloadCsv}
-              className="inline-flex items-center gap-1.5 text-[#4184F3] hover:text-[#FF5722] active:text-[#FF5722] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-[5px] text-[var(--color-text-4)] hover:text-[#FF5722] active:text-[#FF5722] transition-colors cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download</span>
@@ -559,36 +553,36 @@ export function HoldingsView({
           </div>
         </div>
 
-        {/* 4-Column Summary KPI Strip (Exact Kite Font Size, Weight & Tinted % Pill) */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-1 pb-2">
+        {/* 4-Column Summary KPI Strip (.holdings .stats) */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-[var(--color-border-default)] py-[20px] px-[4px]">
           <div>
-            <div className="text-[12px] text-[#9B9B9B]">Total investment</div>
-            <div className="mt-1 tabular-nums text-[#444444] dark:text-[#E0E0E0] leading-tight tracking-[-0.01em]">
-              <span className="text-[21px] font-semibold">{invParts.whole}</span>
-              <span className="text-[12px] font-semibold">{invParts.decimals}</span>
-            </div>
+            <div className="text-[12px] text-[var(--color-text-1)] mb-[5px]">Total investment</div>
+            <h1 className="tabular-nums text-[var(--color-text-default)] m-0">
+              <span className="text-[24px]">{invParts.whole}</span>
+              <span className="text-[12px]">{invParts.decimals}</span>
+            </h1>
           </div>
 
           <div>
-            <div className="text-[12px] text-[#9B9B9B]">Current value</div>
-            <div className="mt-1 tabular-nums text-[#444444] dark:text-[#E0E0E0] leading-tight tracking-[-0.01em]">
-              <span className="text-[21px] font-semibold">{curParts.whole}</span>
-              <span className="text-[12px] font-semibold">{curParts.decimals}</span>
-            </div>
+            <div className="text-[12px] text-[var(--color-text-1)] mb-[5px]">Current value</div>
+            <h1 className="tabular-nums text-[var(--color-text-default)] m-0">
+              <span className="text-[24px]">{curParts.whole}</span>
+              <span className="text-[12px]">{curParts.decimals}</span>
+            </h1>
           </div>
 
           <div>
-            <div className="text-[12px] text-[#9B9B9B]">Day&apos;s P&amp;L</div>
-            <div className="mt-1 flex items-baseline flex-wrap gap-1.5 tabular-nums leading-tight tracking-[-0.01em]">
-              <span className={getWorkspaceChangeColorClass(totals.dayPnl)}>
-                <span className="text-[21px] font-semibold">{dayParts.whole}</span>
-                <span className="text-[12px] font-semibold">{dayParts.decimals}</span>
-              </span>
+            <div className="text-[12px] text-[var(--color-text-1)] mb-[5px]">Day&apos;s P&amp;L</div>
+            <div className="flex items-center flex-wrap tabular-nums">
+              <h1 className={`m-0 ${getWorkspaceChangeColorClass(totals.dayPnl)}`}>
+                <span className="text-[24px]">{dayParts.whole}</span>
+                <span className="text-[12px]">{dayParts.decimals}</span>
+              </h1>
               <span
-                className={`text-[10.5px] font-semibold px-1.5 py-[2px] rounded-[2px] ${
+                className={`ml-[10px] text-[10.8px] font-normal px-[7px] py-[4px] rounded-[5px] leading-none ${
                   totals.dayPnl >= 0
-                    ? 'bg-[#ECF7ED] text-[#4CAF50] dark:bg-[#193320] dark:text-[#4ADE80]'
-                    : 'bg-[#FFF0EC] text-[#FF5722] dark:bg-[#3A1E16] dark:text-[#FF7043]'
+                    ? 'bg-[#4caf501a] text-[var(--color-text-8)]'
+                    : 'bg-[#ff57221a] text-[var(--color-text-7)]'
                 }`}
               >
                 {totals.dayPnlPct >= 0 ? '+' : ''}
@@ -598,17 +592,17 @@ export function HoldingsView({
           </div>
 
           <div>
-            <div className="text-[12px] text-[#9B9B9B]">Total P&amp;L</div>
-            <div className="mt-1 flex items-baseline flex-wrap gap-1.5 tabular-nums leading-tight tracking-[-0.01em]">
-              <span className={getWorkspaceChangeColorClass(totals.totalPnl)}>
-                <span className="text-[21px] font-semibold">{pnlParts.whole}</span>
-                <span className="text-[12px] font-semibold">{pnlParts.decimals}</span>
-              </span>
+            <div className="text-[12px] text-[var(--color-text-1)] mb-[5px]">Total P&amp;L</div>
+            <div className="flex items-center flex-wrap tabular-nums">
+              <h1 className={`m-0 ${getWorkspaceChangeColorClass(totals.totalPnl)}`}>
+                <span className="text-[24px]">{pnlParts.whole}</span>
+                <span className="text-[12px]">{pnlParts.decimals}</span>
+              </h1>
               <span
-                className={`text-[10.5px] font-semibold px-1.5 py-[2px] rounded-[2px] ${
+                className={`ml-[10px] text-[10.8px] font-normal px-[7px] py-[4px] rounded-[5px] leading-none ${
                   totals.totalPnl >= 0
-                    ? 'bg-[#ECF7ED] text-[#4CAF50] dark:bg-[#193320] dark:text-[#4ADE80]'
-                    : 'bg-[#FFF0EC] text-[#FF5722] dark:bg-[#3A1E16] dark:text-[#FF7043]'
+                    ? 'bg-[#4caf501a] text-[var(--color-text-8)]'
+                    : 'bg-[#ff57221a] text-[var(--color-text-7)]'
                 }`}
               >
                 {totals.totalPnlPct >= 0 ? '+' : ''}
@@ -618,9 +612,9 @@ export function HoldingsView({
           </div>
         </div>
 
-        {/* Holdings Table */}
+        {/* Holdings Table (.data-table) */}
         {filteredRows.length === 0 ? (
-          <div className="py-10 px-4 text-center border border-[#EEEEEE] dark:border-[#282828] bg-white dark:bg-[#181818] rounded text-xs text-[#9B9B9B]">
+          <div className="py-10 px-4 text-center border border-[var(--color-border-default)] bg-[var(--color-bg-default)] rounded text-xs text-[var(--color-text-1)]">
             {searchQuery.trim()
               ? 'No holdings match your search.'
               : activeTab === 'mutual_funds'
@@ -632,117 +626,117 @@ export function HoldingsView({
             <div
               ref={tableContainerRef}
               data-testid="holdings-table-wrapper"
-              className="overflow-x-auto lg:overflow-x-visible overflow-y-hidden border-t border-[#EEEEEE] dark:border-[#282828]"
+              className="overflow-x-auto lg:overflow-x-visible overflow-y-hidden border-t border-[var(--color-border-1)]"
             >
               <table className="w-full text-[13px] text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#EEEEEE] dark:border-[#282828] text-[12px] text-[#9B9B9B] dark:text-[#8C8C8C]">
-                    <th className="py-3 px-2 xl:px-2.5 font-normal border-r border-[#F2F2F2] dark:border-[#262626] min-w-[112px]">
+                  <tr className="border-b border-[var(--color-border-1)] text-[12px] text-[var(--color-text-1)]">
+                    <th className="py-[12px] px-[8px] xl:px-[12px] font-normal border-r border-[var(--color-border-1)] min-w-[112px]">
                       Instrument
                     </th>
-                    <th className="py-3 px-2 xl:px-2.5 font-normal text-right whitespace-nowrap">
+                    <th className="py-[12px] px-[8px] xl:px-[12px] font-normal text-right whitespace-nowrap">
                       {activeTab === 'mutual_funds' ? 'Units' : 'Qty.'}
                     </th>
-                    <th className="py-3 px-2 xl:px-2.5 font-normal text-right whitespace-nowrap">
+                    <th className="py-[12px] px-[8px] xl:px-[12px] font-normal text-right whitespace-nowrap">
                       {activeTab === 'mutual_funds' ? 'Avg. NAV' : 'Avg. cost'}
                     </th>
-                    <th className="py-3 px-2 xl:px-2.5 font-normal text-right border-r border-[#F2F2F2] dark:border-[#262626] whitespace-nowrap">
+                    <th className="py-[12px] px-[8px] xl:px-[12px] font-normal text-right border-r border-[var(--color-border-1)] whitespace-nowrap">
                       {activeTab === 'mutual_funds' ? 'NAV' : 'LTP'}
                     </th>
-                    <th className="py-3 px-2 xl:px-2.5 font-normal text-right whitespace-nowrap">
+                    <th className="py-[12px] px-[8px] xl:px-[12px] font-normal text-right whitespace-nowrap">
                       Invested
                     </th>
-                    <th className="py-3 px-2 xl:px-2.5 font-normal text-right whitespace-nowrap">
+                    <th className="py-[12px] px-[8px] xl:px-[12px] font-normal text-right whitespace-nowrap">
                       Cur. val
                     </th>
-                    <th className="py-3 px-2 xl:px-2.5 font-normal text-right bg-[#FAFAFA] dark:bg-[#191919] whitespace-nowrap">
+                    <th className="py-[12px] px-[8px] xl:px-[12px] font-normal text-right bg-[var(--color-bg-1)] whitespace-nowrap">
                       P&amp;L
                     </th>
-                    <th className="py-3 px-2 xl:px-2.5 font-normal text-right whitespace-nowrap">
+                    <th className="py-[12px] px-[8px] xl:px-[12px] font-normal text-right whitespace-nowrap">
                       Net chg.
                     </th>
-                    <th className="py-3 px-2 xl:px-2.5 font-normal text-right whitespace-nowrap">
+                    <th className="py-[12px] px-[8px] xl:px-[12px] font-normal text-right whitespace-nowrap">
                       Day chg.
                     </th>
-                    <th className="py-3 px-0.5 w-7 font-normal text-right" aria-label="Row actions" />
+                    <th className="py-[12px] px-0 w-[20px] font-normal text-right" aria-label="Row actions" />
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F2F2F2] dark:divide-[#242424]">
+                <tbody className="divide-y divide-[var(--color-border-1)]">
                   {filteredRows.map((row) => {
                     const isMenuOpen = openMenu?.key === row.key;
                     return (
                       <tr
                         key={row.key}
                         data-testid="holding-row"
-                        className="group hover:bg-[#FAFAFA] dark:hover:bg-[#1D1D1D] transition-colors"
+                        className="group hover:bg-[var(--color-bg-1)] transition-colors"
                       >
-                        <td className="py-3.5 px-2 xl:px-2.5 border-r border-[#F2F2F2] dark:border-[#262626]">
+                        <td className="py-[10px] px-[8px] xl:px-[12px] border-r border-[var(--color-border-1)]">
                           <div className="flex items-center gap-1.5 min-w-0">
                             {row.type === 'equity' && row.token !== undefined ? (
                               <button
                                 type="button"
                                 onClick={() => onSelectSymbolForTechnicals(row.token!)}
-                                className="font-normal text-[13px] text-[#444444] dark:text-[#E0E0E0] hover:text-[#FF5722] active:text-[#FF5722] cursor-pointer text-left truncate transition-colors"
+                                className="font-normal text-[13px] text-[var(--color-text-default)] hover:text-[#FF5722] active:text-[#FF5722] cursor-pointer text-left truncate transition-colors"
                               >
                                 {row.symbol}
                               </button>
                             ) : (
-                              <span className="font-normal text-[13px] text-[#444444] dark:text-[#E0E0E0] truncate">
+                              <span className="font-normal text-[13px] text-[var(--color-text-default)] truncate">
                                 {row.symbol}
                               </span>
                             )}
                             {row.type === 'mutual_funds' && activeTab === 'all' && (
-                              <span className="text-[9.5px] px-1 py-0.2 bg-[#F1F5F9] dark:bg-[#262626] text-[#4184F3] rounded">
+                              <span className="text-[9.5px] px-1 py-0.2 bg-[#F1F5F9] dark:bg-[#262626] text-[var(--color-text-4)] rounded">
                                 MF
                               </span>
                             )}
                             {subFilter === 'T1 holdings' &&
                             row.t1Quantity &&
                             row.t1Quantity > 0 ? (
-                              <span className="text-[9.5px] px-1 py-0.2 bg-[#EFF6FF] dark:bg-[#1D2B3D] text-[#4184F3] rounded shrink-0">
+                              <span className="text-[9.5px] px-1 py-0.2 bg-[#EFF6FF] dark:bg-[#1D2B3D] text-[var(--color-text-4)] rounded shrink-0">
                                 T1:{row.t1Quantity}
                               </span>
                             ) : null}
                           </div>
                           {row.subtitle && (
-                            <div className="text-[11px] text-[#9B9B9B] mt-0.5">{row.subtitle}</div>
+                            <div className="text-[11px] text-[var(--color-text-1)] mt-0.5">{row.subtitle}</div>
                           )}
                         </td>
 
-                        <td className="py-3.5 px-2 xl:px-2.5 text-right tabular-nums text-[#444444] dark:text-[#E0E0E0] whitespace-nowrap">
+                        <td className="py-[10px] px-[8px] xl:px-[12px] text-right tabular-nums text-[var(--color-text-default)] whitespace-nowrap">
                           {row.type === 'mutual_funds' ? row.quantity.toFixed(2) : row.quantity}
                         </td>
 
-                        <td className="py-3.5 px-2 xl:px-2.5 text-right tabular-nums text-[#444444] dark:text-[#E0E0E0] whitespace-nowrap">
+                        <td className="py-[10px] px-[8px] xl:px-[12px] text-right tabular-nums text-[var(--color-text-default)] whitespace-nowrap">
                           {formatPrice(row.averagePrice)}
                         </td>
 
-                        <td className="py-3.5 px-2 xl:px-2.5 text-right tabular-nums text-[#444444] dark:text-[#E0E0E0] border-r border-[#F2F2F2] dark:border-[#262626] whitespace-nowrap">
+                        <td className="py-[10px] px-[8px] xl:px-[12px] text-right tabular-nums text-[var(--color-text-default)] border-r border-[var(--color-border-1)] whitespace-nowrap">
                           {formatPrice(row.ltp)}
                         </td>
 
-                        <td className="py-3.5 px-2 xl:px-2.5 text-right tabular-nums text-[#444444] dark:text-[#E0E0E0] whitespace-nowrap">
+                        <td className="py-[10px] px-[8px] xl:px-[12px] text-right tabular-nums text-[var(--color-text-default)] whitespace-nowrap">
                           {formatPrice(row.investedValue)}
                         </td>
 
-                        <td className="py-3.5 px-2 xl:px-2.5 text-right tabular-nums text-[#444444] dark:text-[#E0E0E0] whitespace-nowrap">
+                        <td className="py-[10px] px-[8px] xl:px-[12px] text-right tabular-nums text-[var(--color-text-default)] whitespace-nowrap">
                           {formatPrice(row.currentValue)}
                         </td>
 
                         <td
-                          className={`py-3.5 px-2 xl:px-2.5 text-right tabular-nums bg-[#FAFAFA] dark:bg-[#191919] whitespace-nowrap ${getWorkspaceChangeColorClass(row.pnl)}`}
+                          className={`py-[10px] px-[8px] xl:px-[12px] text-right tabular-nums bg-[var(--color-bg-1)] whitespace-nowrap ${getWorkspaceChangeColorClass(row.pnl)}`}
                         >
                           {formatIndianSigned(row.pnl)}
                         </td>
 
                         <td
-                          className={`py-3.5 px-2 xl:px-2.5 text-right tabular-nums text-[11.5px] whitespace-nowrap ${getWorkspaceChangeColorClass(row.pnlPercent)}`}
+                          className={`py-[10px] px-[8px] xl:px-[12px] text-right tabular-nums text-[10.8px] whitespace-nowrap ${getWorkspaceChangeColorClass(row.pnlPercent)}`}
                         >
                           {row.pnlPercent >= 0 ? '+' : ''}
                           {row.pnlPercent.toFixed(2)}%
                         </td>
 
-                        <td className="py-3.5 px-2 xl:px-2.5 text-right tabular-nums text-[11.5px] whitespace-nowrap">
+                        <td className="py-[10px] px-[8px] xl:px-[12px] text-right tabular-nums text-[10.8px] whitespace-nowrap">
                           <span className={getWorkspaceChangeColorClass(row.dayChangePercent)}>
                             {row.dayChangePercent >= 0 ? '+' : ''}
                             {row.dayChangePercent.toFixed(2)}%
@@ -750,7 +744,7 @@ export function HoldingsView({
                         </td>
 
                         {/* Three-Dot Action Menu shown only on row hover (or while open) */}
-                        <td className="py-3.5 px-0.5 text-right w-7">
+                        <td className="py-[10px] px-0 text-right w-[20px]">
                           <div
                             data-holding-menu
                             className={`inline-flex justify-end transition-opacity ${
@@ -778,7 +772,7 @@ export function HoldingsView({
                                   openUpward,
                                 });
                               }}
-                              className={`w-6 h-6 rounded-[3px] flex items-center justify-center transition-colors cursor-pointer ${
+                              className={`w-5 h-6 rounded-[3px] flex items-center justify-center transition-colors cursor-pointer ${
                                 isMenuOpen
                                   ? 'bg-[#EBEBEB] dark:bg-[#2E2E2E] text-[#FF5722]'
                                   : 'hover:bg-[#EFEFEF] dark:hover:bg-[#2A2A2A] text-[#666666] dark:text-[#A0A0A0]'
@@ -793,49 +787,49 @@ export function HoldingsView({
                   })}
                 </tbody>
 
-                {/* Bold Summary Total Footer Row */}
+                {/* Bold Summary Total Footer Row (.data-table table tfoot tr td) */}
                 <tfoot>
-                  <tr className="border-t border-[#EEEEEE] dark:border-[#282828] font-semibold text-[13px] tabular-nums">
-                    <td colSpan={3} className="py-3.5 px-2 xl:px-2.5" />
-                    <td className="py-3.5 px-2 xl:px-2.5 text-right text-[#444444] dark:text-[#E0E0E0]">
+                  <tr className="border-t border-[var(--color-border-1)] font-semibold text-[13px] tabular-nums">
+                    <td colSpan={3} className="py-[10px] px-[8px] xl:px-[12px]" />
+                    <td className="py-[10px] px-[8px] xl:px-[12px] text-right text-[var(--color-text-default)]">
                       Total
                     </td>
-                    <td className="py-3.5 px-2 xl:px-2.5 text-right text-[#444444] dark:text-[#E0E0E0] whitespace-nowrap">
+                    <td className="py-[10px] px-[8px] xl:px-[12px] text-right text-[var(--color-text-default)] whitespace-nowrap">
                       {formatPrice(totals.investment)}
                     </td>
-                    <td className="py-3.5 px-2 xl:px-2.5 text-right text-[#444444] dark:text-[#E0E0E0] whitespace-nowrap">
+                    <td className="py-[10px] px-[8px] xl:px-[12px] text-right text-[var(--color-text-default)] whitespace-nowrap">
                       {formatPrice(totals.current)}
                     </td>
                     <td
-                      className={`py-3.5 px-2 xl:px-2.5 text-right bg-[#FAFAFA] dark:bg-[#191919] whitespace-nowrap ${getWorkspaceChangeColorClass(totals.totalPnl)}`}
+                      className={`py-[10px] px-[8px] xl:px-[12px] text-right bg-[var(--color-bg-1)] whitespace-nowrap ${getWorkspaceChangeColorClass(totals.totalPnl)}`}
                     >
                       {formatIndianSigned(totals.totalPnl)}
                     </td>
                     <td
-                      className={`py-3.5 px-2 xl:px-2.5 text-right text-[11.5px] whitespace-nowrap ${getWorkspaceChangeColorClass(totals.totalPnlPct)}`}
+                      className={`py-[10px] px-[8px] xl:px-[12px] text-right text-[11.5px] whitespace-nowrap ${getWorkspaceChangeColorClass(totals.totalPnlPct)}`}
                     >
                       {totals.totalPnlPct >= 0 ? '+' : ''}
                       {totals.totalPnlPct.toFixed(2)}%
                     </td>
-                    <td className="py-3.5 px-2 xl:px-2.5 text-right text-[11.5px] whitespace-nowrap">
-                      <span className="text-[#444444] dark:text-[#E0E0E0]">
+                    <td className="py-[10px] px-[8px] xl:px-[12px] text-right text-[11.5px] whitespace-nowrap">
+                      <span className="text-[var(--color-text-default)]">
                         {formatIndianSigned(totals.dayPnl)}
                       </span>{' '}
                       <span className={getWorkspaceChangeColorClass(totals.dayPnl)}>
                         ({totals.dayPnlPct.toFixed(2)}%)
                       </span>
                     </td>
-                    <td className="py-3.5 px-0.5 w-7" />
+                    <td className="py-[10px] px-0 w-[20px]" />
                   </tr>
                 </tfoot>
               </table>
             </div>
 
-            {/* Bottom Full-Width Stacked Allocation Bar + Radio Toggle (Kite 72px height) */}
-            <div className="pt-4 space-y-3">
+            {/* Bottom Full-Width Stacked Allocation Bar (.holdings-treemap) */}
+            <div className="mt-[20px]">
               <div
                 aria-label="Holdings allocation breakdown bar"
-                className="h-[72px] w-full flex overflow-hidden rounded-[1px] bg-[#F3F4F6] dark:bg-[#222222]"
+                className="h-[72px] w-full flex overflow-hidden rounded-[2px] bg-[var(--color-bg-1)]"
               >
                 {barSegments.map((seg) => (
                   <div
@@ -850,8 +844,8 @@ export function HoldingsView({
                 ))}
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="text-[14px] font-medium tabular-nums text-[#444444] dark:text-[#E0E0E0]">
+              <div className="flex flex-wrap items-center justify-between gap-3 py-[10px]">
+                <div className="text-[14px] font-normal tabular-nums text-[var(--color-text-default)]">
                   {barHeadlineValue < 0 ? '-' : ''}₹
                   {Math.abs(barHeadlineValue).toLocaleString('en-IN', {
                     minimumFractionDigits: 2,
@@ -862,7 +856,7 @@ export function HoldingsView({
                 <div
                   role="radiogroup"
                   aria-label="Allocation bar metric"
-                  className="flex items-center gap-5 text-[12px] text-[#666666] dark:text-[#A0A0A0]"
+                  className="flex items-center gap-5 text-[12px] text-[var(--color-text-1)]"
                 >
                   {(
                     [
@@ -880,12 +874,12 @@ export function HoldingsView({
                         name="holdings-bar-mode"
                         checked={barMode === opt.id}
                         onChange={() => setBarMode(opt.id)}
-                        className="accent-[#FF5722] cursor-pointer"
+                        className="accent-[#4184F3] cursor-pointer"
                       />
                       <span
                         className={
                           barMode === opt.id
-                            ? 'text-[#FF5722] font-medium'
+                            ? 'text-[#FF5722] font-normal'
                             : 'hover:text-[#FF5722]'
                         }
                       >
