@@ -490,7 +490,7 @@ export function DashboardView({
                 className="w-full lg:w-[272px] shrink-0 rounded-[4px] bg-[#F6F7F9] dark:bg-[#1B1D21] border border-[#EFEFEF] dark:border-[#2A2C30] p-5 relative overflow-hidden"
               >
                 <div className="relative z-10 max-w-[195px]">
-                  <h3 className="text-[18px] font-semibold text-[#333333] dark:text-[#F0F0F0] leading-[1.28]">
+                  <h3 className="text-[16px] font-semibold text-[#333333] dark:text-[#F0F0F0] leading-[1.28]">
                     Refer your friends &amp; family
                   </h3>
                   <p className="text-[12px] text-[#666666] dark:text-[#A0A0A0] mt-2 leading-relaxed">

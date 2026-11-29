@@ -483,7 +483,7 @@ export function HoldingsView({
         {/* Toolbar Row (.data-table-header): Holdings (N) + Filter Select | Search + Family + Analytics + Download */}
         <div className="flex flex-wrap items-center justify-between gap-3 pb-[10px]">
           <div className="flex items-center">
-            <h1 className="text-[18px] font-normal text-[var(--color-text-default)] mr-[10px]">
+            <h1 className="text-[16px] font-normal text-[var(--color-text-default)] mr-[10px]">
               Holdings ({filteredRows.length})
             </h1>
 
@@ -876,13 +876,7 @@ export function HoldingsView({
                         onChange={() => setBarMode(opt.id)}
                         className="accent-[#4184F3] cursor-pointer"
                       />
-                      <span
-                        className={
-                          barMode === opt.id
-                            ? 'text-[#FF5722] font-normal'
-                            : 'hover:text-[#FF5722]'
-                        }
-                      >
+                      <span className="font-normal">
                         {opt.label}
                       </span>
                     </label>

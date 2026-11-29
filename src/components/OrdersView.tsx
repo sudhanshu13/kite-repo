@@ -37,7 +37,7 @@ export function OrdersView({ orders, onCancelOrder }: OrdersViewProps) {
       <section aria-labelledby="open-orders-heading">
         <h1
           id="open-orders-heading"
-          className="text-[18px] font-normal text-[#444444] dark:text-[#E0E0E0] mb-3 pb-2 border-b border-[#EEEEEE] dark:border-[#282828]"
+          className="text-[16px] font-normal text-[#444444] dark:text-[#E0E0E0] mb-3 pb-2 border-b border-[#EEEEEE] dark:border-[#282828]"
         >
           Open orders ({openOrders.length})
         </h1>
@@ -122,7 +122,7 @@ export function OrdersView({ orders, onCancelOrder }: OrdersViewProps) {
       <section aria-labelledby="executed-orders-heading">
         <h2
           id="executed-orders-heading"
-          className="text-[18px] font-normal text-[#444444] dark:text-[#E0E0E0] mb-3 pb-2 border-b border-[#EEEEEE] dark:border-[#282828]"
+          className="text-[16px] font-normal text-[#444444] dark:text-[#E0E0E0] mb-3 pb-2 border-b border-[#EEEEEE] dark:border-[#282828]"
         >
           Executed orders ({completedOrders.length})
         </h2>

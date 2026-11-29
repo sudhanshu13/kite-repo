@@ -198,7 +198,7 @@ export function PositionsView({
   return (
     <div className="p-5 lg:p-8 max-w-6xl space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#EEEEEE] dark:border-[#282828]">
-        <h1 className="text-[18px] font-normal text-[#444444] dark:text-[#E0E0E0]">
+        <h1 className="text-[16px] font-normal text-[#444444] dark:text-[#E0E0E0]">
           Positions ({positions.length})
         </h1>
         <div className="flex flex-wrap items-center gap-5 text-xs tabular-nums">

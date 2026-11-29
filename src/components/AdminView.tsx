@@ -340,7 +340,7 @@ export function AdminView({
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#EEEEEE] dark:border-[#282828]">
         <div>
-          <h1 className="text-[18px] font-normal text-[#444444] dark:text-[#E0E0E0]">
+          <h1 className="text-[16px] font-normal text-[#444444] dark:text-[#E0E0E0]">
             Admin · User &amp; Capital Management
           </h1>
           <p className="text-xs text-[#9B9B9B] mt-0.5">

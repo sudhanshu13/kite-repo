@@ -262,7 +262,7 @@ export function BidsView({ onNotify }: BidsViewProps) {
       {subTab === 'ipo' && (
         <div className="space-y-6">
           <div className="flex items-center justify-between">
-            <h1 className="text-[18px] font-normal text-[#444444] dark:text-[#E0E0E0]">
+            <h1 className="text-[16px] font-normal text-[#444444] dark:text-[#E0E0E0]">
               IPOs ({filteredIpos.length})
             </h1>
             <span className="text-xs text-[#9B9B9B]">Simulated paper IPO applications</span>
@@ -385,7 +385,7 @@ export function BidsView({ onNotify }: BidsViewProps) {
       {/* Govt Securities Table */}
       {subTab === 'gsec' && (
         <div className="space-y-4">
-          <h1 className="text-[18px] font-normal text-[#444444] dark:text-[#E0E0E0]">
+          <h1 className="text-[16px] font-normal text-[#444444] dark:text-[#E0E0E0]">
             Govt. securities ({filteredGsecs.length})
           </h1>
           <div className="overflow-x-auto border-t border-b border-[#EEEEEE] dark:border-[#282828]">
@@ -464,7 +464,7 @@ export function BidsView({ onNotify }: BidsViewProps) {
       {/* Corporate Actions */}
       {subTab === 'corporate' && (
         <div className="space-y-4">
-          <h1 className="text-[18px] font-normal text-[#444444] dark:text-[#E0E0E0]">
+          <h1 className="text-[16px] font-normal text-[#444444] dark:text-[#E0E0E0]">
             Corporate actions ({CORPORATE_ACTIONS.length})
           </h1>
           <div className="overflow-x-auto border-t border-b border-[#EEEEEE] dark:border-[#282828]">

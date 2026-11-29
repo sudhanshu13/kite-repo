@@ -378,9 +378,9 @@ button:not([class*="text-white"]):not(:disabled):active,
 [role="menuitem"]:not([class*="text-white"]):active,
 select:hover,
 select:active,
-label:has(input[type="radio"]):hover,
-label:has(input[type="radio"]):active,
-label:has(input[type="radio"]:checked),
+label:not([role="radiogroup"] *):has(input[type="radio"]):hover,
+label:not([role="radiogroup"] *):has(input[type="radio"]):active,
+label:not([role="radiogroup"] *):has(input[type="radio"]:checked),
 label:has(input[type="checkbox"]):hover,
 label:has(input[type="checkbox"]):active {
   color: #ff5722 !important;
@@ -391,9 +391,9 @@ button:not([class*="text-white"]):not(:disabled):active span:not([aria-hidden="t
 a:not([class*="text-white"]):hover span:not([aria-hidden="true"]):not([class*="bg-"]),
 a:not([class*="text-white"]):active span:not([aria-hidden="true"]):not([class*="bg-"]),
 [role="tab"][aria-selected="true"]:not([class*="text-white"]) span:not([aria-hidden="true"]):not([class*="bg-"]),
-label:has(input[type="radio"]):hover span:not([aria-hidden="true"]),
-label:has(input[type="radio"]):active span:not([aria-hidden="true"]),
-label:has(input[type="radio"]:checked) span:not([aria-hidden="true"]),
+label:not([role="radiogroup"] *):has(input[type="radio"]):hover span:not([aria-hidden="true"]),
+label:not([role="radiogroup"] *):has(input[type="radio"]):active span:not([aria-hidden="true"]),
+label:not([role="radiogroup"] *):has(input[type="radio"]:checked) span:not([aria-hidden="true"]),
 label:has(input[type="checkbox"]):hover span:not([aria-hidden="true"]),
 label:has(input[type="checkbox"]):active span:not([aria-hidden="true"]) {
   color: #ff5722 !important;
