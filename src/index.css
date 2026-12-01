@@ -277,6 +277,11 @@ h6 {
   line-height: 1.5;
 }
 
+.text-\[19px\] {
+  font-size: 19px;
+  font-weight: 600;
+}
+
 /* Exact live Kite header & shell layout helpers */
 .kite-header-bar {
   background-color: var(--color-bg-default);
@@ -368,8 +373,8 @@ h6 {
 /* Global Kite Orange (#FF5722) hover and active/clicked text color */
 a:not([class*="text-white"]):hover,
 a:not([class*="text-white"]):active,
-button:not([class*="text-white"]):not(:disabled):hover,
-button:not([class*="text-white"]):not(:disabled):active,
+button:not([class*="text-white"]):not([data-row-dots]):not(:disabled):hover,
+button:not([class*="text-white"]):not([data-row-dots]):not(:disabled):active,
 [role="tab"]:not([class*="text-white"]):hover,
 [role="tab"]:not([class*="text-white"]):active,
 [role="tab"][aria-selected="true"]:not([class*="text-white"]),
@@ -386,8 +391,8 @@ label:has(input[type="checkbox"]):active {
   color: #ff5722 !important;
 }
 
-button:not([class*="text-white"]):not(:disabled):hover span:not([aria-hidden="true"]):not([class*="bg-"]),
-button:not([class*="text-white"]):not(:disabled):active span:not([aria-hidden="true"]):not([class*="bg-"]),
+button:not([class*="text-white"]):not([data-row-dots]):not(:disabled):hover span:not([aria-hidden="true"]):not([class*="bg-"]),
+button:not([class*="text-white"]):not([data-row-dots]):not(:disabled):active span:not([aria-hidden="true"]):not([class*="bg-"]),
 a:not([class*="text-white"]):hover span:not([aria-hidden="true"]):not([class*="bg-"]),
 a:not([class*="text-white"]):active span:not([aria-hidden="true"]):not([class*="bg-"]),
 [role="tab"][aria-selected="true"]:not([class*="text-white"]) span:not([aria-hidden="true"]):not([class*="bg-"]),
@@ -397,4 +402,10 @@ label:not([role="radiogroup"] *):has(input[type="radio"]:checked) span:not([aria
 label:has(input[type="checkbox"]):hover span:not([aria-hidden="true"]),
 label:has(input[type="checkbox"]):active span:not([aria-hidden="true"]) {
   color: #ff5722 !important;
+}
+
+/* Left MarketWatch clicked text active color (#df514c) */
+[data-left-active="true"],
+[data-left-active="true"] span:not([aria-hidden="true"]) {
+  color: #df514c !important;
 }

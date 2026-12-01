@@ -3,7 +3,6 @@ import {
   Activity,
   ChevronDown,
   Download,
-  MoreVertical,
   Pencil,
   Plus,
   Search,
@@ -558,16 +557,16 @@ export function HoldingsView({
           <div>
             <div className="text-[12px] text-[var(--color-text-1)] mb-[5px]">Total investment</div>
             <h1 className="tabular-nums text-[var(--color-text-default)] m-0">
-              <span className="text-[19px]">{invParts.whole}</span>
-              <span className="text-[12px]">{invParts.decimals}</span>
+              <span className="text-[19px] font-semibold">{invParts.whole}</span>
+              <span className="text-[9px] font-semibold">{invParts.decimals}</span>
             </h1>
           </div>
 
           <div>
             <div className="text-[12px] text-[var(--color-text-1)] mb-[5px]">Current value</div>
             <h1 className="tabular-nums text-[var(--color-text-default)] m-0">
-              <span className="text-[19px]">{curParts.whole}</span>
-              <span className="text-[12px]">{curParts.decimals}</span>
+              <span className="text-[19px] font-semibold">{curParts.whole}</span>
+              <span className="text-[9px] font-semibold">{curParts.decimals}</span>
             </h1>
           </div>
 
@@ -575,8 +574,8 @@ export function HoldingsView({
             <div className="text-[12px] text-[var(--color-text-1)] mb-[5px]">Day&apos;s P&amp;L</div>
             <div className="flex items-center flex-wrap tabular-nums">
               <h1 className={`m-0 ${getWorkspaceChangeColorClass(totals.dayPnl)}`}>
-                <span className="text-[19px]">{dayParts.whole}</span>
-                <span className="text-[12px]">{dayParts.decimals}</span>
+                <span className="text-[19px] font-semibold">{dayParts.whole}</span>
+                <span className="text-[9px] font-semibold">{dayParts.decimals}</span>
               </h1>
               <span
                 className={`ml-[10px] text-[10.8px] font-normal px-[7px] py-[4px] rounded-[5px] leading-none ${
@@ -595,8 +594,8 @@ export function HoldingsView({
             <div className="text-[12px] text-[var(--color-text-1)] mb-[5px]">Total P&amp;L</div>
             <div className="flex items-center flex-wrap tabular-nums">
               <h1 className={`m-0 ${getWorkspaceChangeColorClass(totals.totalPnl)}`}>
-                <span className="text-[19px]">{pnlParts.whole}</span>
-                <span className="text-[12px]">{pnlParts.decimals}</span>
+                <span className="text-[19px] font-semibold">{pnlParts.whole}</span>
+                <span className="text-[9px] font-semibold">{pnlParts.decimals}</span>
               </h1>
               <span
                 className={`ml-[10px] text-[10.8px] font-normal px-[7px] py-[4px] rounded-[5px] leading-none ${
@@ -658,7 +657,7 @@ export function HoldingsView({
                     <th className="py-[12px] px-[8px] xl:px-[12px] font-normal text-right whitespace-nowrap">
                       Day chg.
                     </th>
-                    <th className="py-[12px] px-0 w-[20px] font-normal text-right" aria-label="Row actions" />
+                    <th className="py-[12px] px-0 w-[24px] font-normal text-right" aria-label="Row actions" />
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--color-border-1)]">
@@ -668,7 +667,7 @@ export function HoldingsView({
                       <tr
                         key={row.key}
                         data-testid="holding-row"
-                        className="group hover:bg-[var(--color-bg-1)] transition-colors"
+                        className="group hover:bg-[#EFEAE5] dark:hover:bg-[#2B2521] transition-colors"
                       >
                         <td className="py-[10px] px-[8px] xl:px-[12px] border-r border-[var(--color-border-1)]">
                           <div className="flex items-center gap-1.5 min-w-0">
@@ -724,7 +723,7 @@ export function HoldingsView({
                         </td>
 
                         <td
-                          className={`py-[10px] px-[8px] xl:px-[12px] text-right tabular-nums bg-[var(--color-bg-1)] whitespace-nowrap ${getWorkspaceChangeColorClass(row.pnl)}`}
+                          className={`py-[10px] px-[8px] xl:px-[12px] text-right tabular-nums bg-[var(--color-bg-1)] group-hover:bg-[#E7E0D9] dark:group-hover:bg-[#322B26] transition-colors whitespace-nowrap ${getWorkspaceChangeColorClass(row.pnl)}`}
                         >
                           {formatIndianSigned(row.pnl)}
                         </td>
@@ -744,7 +743,7 @@ export function HoldingsView({
                         </td>
 
                         {/* Three-Dot Action Menu shown only on row hover (or while open) */}
-                        <td className="py-[10px] px-0 text-right w-[20px]">
+                        <td className="py-[10px] px-0 text-right w-[24px]">
                           <div
                             data-holding-menu
                             className={`inline-flex justify-end transition-opacity ${
@@ -755,6 +754,7 @@ export function HoldingsView({
                           >
                             <button
                               type="button"
+                              data-row-dots
                               aria-label={`Actions for ${row.symbol}`}
                               aria-haspopup="menu"
                               aria-expanded={isMenuOpen}
@@ -772,13 +772,17 @@ export function HoldingsView({
                                   openUpward,
                                 });
                               }}
-                              className={`w-5 h-6 rounded-[3px] flex items-center justify-center transition-colors cursor-pointer ${
+                              className={`w-6 h-6 rounded-[3px] flex items-center justify-center transition-colors cursor-pointer ${
                                 isMenuOpen
-                                  ? 'bg-[#EBEBEB] dark:bg-[#2E2E2E] text-[#FF5722]'
-                                  : 'hover:bg-[#EFEFEF] dark:hover:bg-[#2A2A2A] text-[#666666] dark:text-[#A0A0A0]'
+                                  ? 'bg-[#D7C9BE] dark:bg-[#41352E] text-[#2E211B] dark:text-[#F0E6DF]'
+                                  : 'text-[#3D2E27] dark:text-[#D4C7BE] hover:bg-[#D7C9BE] dark:hover:bg-[#41352E] hover:text-[#2E211B] dark:hover:text-[#F0E6DF]'
                               }`}
                             >
-                              <MoreVertical className="w-3.5 h-3.5" />
+                              <svg viewBox="0 0 16 16" fill="currentColor" className="w-4 h-4" aria-hidden="true">
+                                <circle cx="8" cy="3.2" r="1.65" />
+                                <circle cx="8" cy="8" r="1.65" />
+                                <circle cx="8" cy="12.8" r="1.65" />
+                              </svg>
                             </button>
                           </div>
                         </td>
@@ -819,7 +823,7 @@ export function HoldingsView({
                         ({totals.dayPnlPct.toFixed(2)}%)
                       </span>
                     </td>
-                    <td className="py-[10px] px-0 w-[20px]" />
+                    <td className="py-[10px] px-0 w-[24px]" />
                   </tr>
                 </tfoot>
               </table>

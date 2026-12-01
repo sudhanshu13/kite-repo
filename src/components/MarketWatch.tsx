@@ -239,6 +239,7 @@ export function MarketWatch({
   const [openGroupMenuId, setOpenGroupMenuId] = useState<string | null>(null);
   const [targetGroupIdForAdd, setTargetGroupIdForAdd] = useState<string | null>(null);
   const [movingToken, setMovingToken] = useState<number | null>(null);
+  const [activeLeftTextId, setActiveLeftTextId] = useState<string | null>(null);
 
   // Display / sort settings popover (3-slider button in search bar)
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -802,7 +803,11 @@ export function MarketWatch({
         </span>
         <button
           type="button"
-          onClick={() => setCreatingGroup((prev) => !prev)}
+          data-left-active={activeLeftTextId === 'new-group' ? 'true' : undefined}
+          onClick={() => {
+            setActiveLeftTextId('new-group');
+            setCreatingGroup((prev) => !prev);
+          }}
           className="text-[var(--color-text-4)] hover:text-[#FF5722] active:text-[#FF5722] font-normal transition-colors cursor-pointer"
         >
           + New group
@@ -905,7 +910,11 @@ export function MarketWatch({
                 ) : (
                   <button
                     type="button"
-                    onClick={() => toggleGroupCollapse(group.id)}
+                    data-left-active={activeLeftTextId === `group-${group.id}` ? 'true' : undefined}
+                    onClick={() => {
+                      setActiveLeftTextId(`group-${group.id}`);
+                      toggleGroupCollapse(group.id);
+                    }}
                     aria-expanded={!isCollapsed}
                     className="flex items-center gap-1.5 text-left min-w-0 cursor-pointer leading-[1.4]"
                   >
@@ -1105,7 +1114,11 @@ export function MarketWatch({
                             <button
                               type="button"
                               data-testid="mw-row-symbol"
-                              onClick={() => onSelectSymbolForTechnicals(token)}
+                              data-left-active={activeLeftTextId === `symbol-${token}` ? 'true' : undefined}
+                              onClick={() => {
+                                setActiveLeftTextId(`symbol-${token}`);
+                                onSelectSymbolForTechnicals(token);
+                              }}
                               className="text-left min-w-0 flex-1 overflow-hidden cursor-pointer"
                             >
                               <div className="flex items-baseline gap-1.5 min-w-0">

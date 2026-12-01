@@ -3,7 +3,6 @@ import {
   Activity,
   ArrowLeftRight,
   LogOut,
-  MoreVertical,
   Pencil,
   Plus,
   Trash2,
@@ -269,7 +268,7 @@ export function PositionsView({
                 return (
                   <tr
                     key={pos.id}
-                    className={`group hover:bg-[#FAFAFA] dark:hover:bg-[#1D1D1D] transition-colors ${
+                    className={`group hover:bg-[#EFEAE5] dark:hover:bg-[#2B2521] transition-colors ${
                       !metrics.isOpen ? 'opacity-65' : ''
                     }`}
                   >
@@ -318,7 +317,7 @@ export function PositionsView({
                     </td>
 
                     <td
-                      className={`py-3.5 px-3 text-right tabular-nums bg-[#FAFAFA] dark:bg-[#191919] ${getWorkspaceChangeColorClass(metrics.mtmPnl)}`}
+                      className={`py-3.5 px-3 text-right tabular-nums bg-[#FAFAFA] dark:bg-[#191919] group-hover:bg-[#E7E0D9] dark:group-hover:bg-[#322B26] transition-colors ${getWorkspaceChangeColorClass(metrics.mtmPnl)}`}
                     >
                       {formatINR(metrics.mtmPnl, true)}
                     </td>
@@ -334,12 +333,13 @@ export function PositionsView({
                         data-position-menu
                         className={`absolute right-1 top-1/2 -translate-y-1/2 ${
                           isMenuOpen
-                            ? 'opacity-100'
-                            : 'opacity-40 group-hover:opacity-100 group-focus-within:opacity-100'
+                            ? 'opacity-100 pointer-events-auto'
+                            : 'opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:pointer-events-auto'
                         } transition-opacity`}
                       >
                         <button
                           type="button"
+                          data-row-dots
                           disabled={busyId === pos.id}
                           aria-label={`Actions for ${pos.symbol} ${pos.product}`}
                           aria-haspopup="menu"
@@ -358,13 +358,17 @@ export function PositionsView({
                               openUpward,
                             });
                           }}
-                          className={`w-7 h-7 rounded-[3px] flex items-center justify-center transition-colors cursor-pointer disabled:opacity-50 ${
+                          className={`w-6 h-6 rounded-[3px] flex items-center justify-center transition-colors cursor-pointer disabled:opacity-50 ${
                             isMenuOpen
-                              ? 'bg-[#EBEBEB] dark:bg-[#2E2E2E] text-[#222222] dark:text-white'
-                              : 'hover:bg-[#EFEFEF] dark:hover:bg-[#2A2A2A] text-[#666666] dark:text-[#A0A0A0]'
+                              ? 'bg-[#D7C9BE] dark:bg-[#41352E] text-[#2E211B] dark:text-[#F0E6DF]'
+                              : 'text-[#3D2E27] dark:text-[#D4C7BE] hover:bg-[#D7C9BE] dark:hover:bg-[#41352E] hover:text-[#2E211B] dark:hover:text-[#F0E6DF]'
                           }`}
                         >
-                          <MoreVertical className="w-4 h-4" />
+                          <svg viewBox="0 0 16 16" fill="currentColor" className="w-4 h-4" aria-hidden="true">
+                            <circle cx="8" cy="3.2" r="1.65" />
+                            <circle cx="8" cy="8" r="1.65" />
+                            <circle cx="8" cy="12.8" r="1.65" />
+                          </svg>
                         </button>
                       </div>
                     </td>
