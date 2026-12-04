@@ -557,7 +557,9 @@ export function HoldingsView({
           <div>
             <div className="text-[12px] text-[var(--color-text-1)] mb-[5px]">Total investment</div>
             <h1 className="tabular-nums text-[var(--color-text-default)] m-0">
-              <span className="text-[19px] font-semibold">{invParts.whole}</span>
+              <span className={`${activeTab === 'equity' ? 'text-[18px]' : 'text-[19px]'} font-semibold`}>
+                {invParts.whole}
+              </span>
               <span className="text-[9px] font-semibold">{invParts.decimals}</span>
             </h1>
           </div>
@@ -565,7 +567,9 @@ export function HoldingsView({
           <div>
             <div className="text-[12px] text-[var(--color-text-1)] mb-[5px]">Current value</div>
             <h1 className="tabular-nums text-[var(--color-text-default)] m-0">
-              <span className="text-[19px] font-semibold">{curParts.whole}</span>
+              <span className={`${activeTab === 'equity' ? 'text-[18px]' : 'text-[19px]'} font-semibold`}>
+                {curParts.whole}
+              </span>
               <span className="text-[9px] font-semibold">{curParts.decimals}</span>
             </h1>
           </div>
@@ -574,7 +578,9 @@ export function HoldingsView({
             <div className="text-[12px] text-[var(--color-text-1)] mb-[5px]">Day&apos;s P&amp;L</div>
             <div className="flex items-center flex-wrap tabular-nums">
               <h1 className={`m-0 ${getWorkspaceChangeColorClass(totals.dayPnl)}`}>
-                <span className="text-[19px] font-semibold">{dayParts.whole}</span>
+                <span className={`${activeTab === 'equity' ? 'text-[18px]' : 'text-[19px]'} font-semibold`}>
+                  {dayParts.whole}
+                </span>
                 <span className="text-[9px] font-semibold">{dayParts.decimals}</span>
               </h1>
               <span
@@ -594,7 +600,9 @@ export function HoldingsView({
             <div className="text-[12px] text-[var(--color-text-1)] mb-[5px]">Total P&amp;L</div>
             <div className="flex items-center flex-wrap tabular-nums">
               <h1 className={`m-0 ${getWorkspaceChangeColorClass(totals.totalPnl)}`}>
-                <span className="text-[19px] font-semibold">{pnlParts.whole}</span>
+                <span className={`${activeTab === 'equity' ? 'text-[18px]' : 'text-[19px]'} font-semibold`}>
+                  {pnlParts.whole}
+                </span>
                 <span className="text-[9px] font-semibold">{pnlParts.decimals}</span>
               </h1>
               <span
@@ -627,7 +635,7 @@ export function HoldingsView({
               data-testid="holdings-table-wrapper"
               className="overflow-x-auto lg:overflow-x-visible overflow-y-hidden border-t border-[var(--color-border-1)]"
             >
-              <table className="w-full text-[13px] text-left border-collapse">
+              <table className="w-full text-[14px] text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[var(--color-border-1)] text-[12px] text-[var(--color-text-1)]">
                     <th className="py-[12px] px-[8px] xl:px-[12px] font-normal border-r border-[var(--color-border-1)] min-w-[112px]">
@@ -675,12 +683,12 @@ export function HoldingsView({
                               <button
                                 type="button"
                                 onClick={() => onSelectSymbolForTechnicals(row.token!)}
-                                className="font-normal text-[13px] text-[var(--color-text-default)] hover:text-[#FF5722] active:text-[#FF5722] cursor-pointer text-left truncate transition-colors"
+                                className="font-normal text-[14px] text-[var(--color-text-default)] hover:text-[#FF5722] active:text-[#FF5722] cursor-pointer text-left truncate transition-colors"
                               >
                                 {row.symbol}
                               </button>
                             ) : (
-                              <span className="font-normal text-[13px] text-[var(--color-text-default)] truncate">
+                              <span className="font-normal text-[14px] text-[var(--color-text-default)] truncate">
                                 {row.symbol}
                               </span>
                             )}
@@ -793,7 +801,7 @@ export function HoldingsView({
 
                 {/* Bold Summary Total Footer Row (.data-table table tfoot tr td) */}
                 <tfoot>
-                  <tr className="border-t border-[var(--color-border-1)] font-semibold text-[13px] tabular-nums">
+                  <tr className="border-t border-[var(--color-border-1)] font-semibold text-[14px] tabular-nums">
                     <td colSpan={3} className="py-[10px] px-[8px] xl:px-[12px]" />
                     <td className="py-[10px] px-[8px] xl:px-[12px] text-right text-[var(--color-text-default)]">
                       Total
@@ -849,7 +857,7 @@ export function HoldingsView({
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3 py-[10px]">
-                <div className="text-[14px] font-normal tabular-nums text-[var(--color-text-default)]">
+                <div className={`${activeTab === 'equity' ? 'text-[16px]' : 'text-[14px]'} font-normal tabular-nums text-[var(--color-text-default)]`}>
                   {barHeadlineValue < 0 ? '-' : ''}₹
                   {Math.abs(barHeadlineValue).toLocaleString('en-IN', {
                     minimumFractionDigits: 2,

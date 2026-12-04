@@ -1153,21 +1153,21 @@ export function MarketWatch({
                             {/* Right: Kite Holding Qty + Briefcase + Change + % + Chevron + LTP */}
                             <div
                               data-testid="mw-row-price"
-                              className="flex items-center shrink-0 tabular-nums group-hover:opacity-0 transition-opacity"
+                              className="flex items-center shrink-0 text-[13px] tabular-nums group-hover:opacity-0 transition-opacity"
                             >
                               {holdingQty > 0 && (
                                 <span
                                   title={`Holding: ${holdingQty} qty`}
-                                  className="inline-flex items-center gap-1 mr-[10px] text-[11.6px] leading-[18px] font-normal text-[var(--color-text-default)] opacity-40"
+                                  className="inline-flex items-center gap-1 mr-[10px] text-[13px] leading-[18px] font-normal text-[var(--color-text-default)] opacity-40"
                                 >
                                   <span>{holdingQty}</span>
                                   <Briefcase className="w-3 h-3 stroke-[1.6]" />
                                 </span>
                               )}
-                              <span className="text-[12px] font-normal text-[var(--color-text-default)] opacity-65 pr-[2px] hidden sm:inline">
+                              <span className="text-[13px] font-normal text-[var(--color-text-default)] opacity-65 pr-[2px] hidden sm:inline">
                                 {absChangeText}
                               </span>
-                              <span className="min-w-[48px] ml-[5px] text-right text-[12px] font-normal text-[rgba(var(--color-text-default--rgb),0.85)]">
+                              <span className="min-w-[52px] ml-[5px] text-right text-[13px] font-normal text-[rgba(var(--color-text-default--rgb),0.85)]">
                                 {pctText}
                               </span>
                               <span className={`flex items-center gap-[5px] pl-[5px] text-[13px] font-normal min-w-[65px] justify-end ${changeColor}`}>
