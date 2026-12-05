@@ -16,14 +16,14 @@ import type { Holding, MarketQuote, OrderSide } from '../../shared/types.ts';
 import { formatPrice, getWorkspaceChangeColorClass } from '../utils/format.ts';
 
 function DonutChartIcon({ className = 'w-3.5 h-3.5' }: { className?: string }) {
-  // Generic three-segment donut chart
-  const seg = (start: number, len: number) => (
+  // Generic two-segment donut chart: 80% navy, 20% sky blue, with small gaps
+  const seg = (start: number, len: number, color: string) => (
     <circle
       cx="8"
       cy="8"
       r="5.5"
       fill="none"
-      stroke="currentColor"
+      stroke={color}
       pathLength={100}
       strokeDasharray={`${len} ${100 - len}`}
       strokeDashoffset={-start}
@@ -32,9 +32,8 @@ function DonutChartIcon({ className = 'w-3.5 h-3.5' }: { className?: string }) {
   return (
     <svg viewBox="0 0 16 16" className={`ui-icon donut-chart-icon ${className}`} aria-hidden="true">
       <g transform="rotate(-90 8 8)">
-        {seg(0, 46)}
-        {seg(50, 26)}
-        {seg(80, 16)}
+        {seg(2, 76, '#1f3a8a')}
+        {seg(82, 16, '#38bdf8')}
       </g>
     </svg>
   );
