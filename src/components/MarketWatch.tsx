@@ -1158,7 +1158,7 @@ export function MarketWatch({
                               {holdingQty > 0 && (
                                 <span
                                   title={`Holding: ${holdingQty} qty`}
-                                  className="inline-flex items-center gap-1 mr-[10px] text-[13px] leading-[18px] font-normal text-[var(--color-text-default)] opacity-40"
+                                  className="inline-flex items-center gap-1 mr-[10px] text-[13px] leading-[18px] font-normal text-[var(--color-text-1)]"
                                 >
                                   <span>{holdingQty}</span>
                                   <Briefcase className="w-3 h-3 stroke-[1.6]" />

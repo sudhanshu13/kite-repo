@@ -529,7 +529,7 @@ export function TopBar({
                   className={`relative p-1.5 rounded transition-colors cursor-pointer ${
                     openMenu === 'cart'
                       ? 'text-[#FF5722]'
-                      : 'text-[#666666] dark:text-[#A0A0A0] hover:text-[#FF5722] dark:hover:text-[#FF5722]'
+                      : 'text-[var(--color-text-default)] hover:text-[#FF5722] dark:hover:text-[#FF5722]'
                   }`}
                 >
                   <ShoppingCart className="w-[16px] h-[16px] stroke-[1.75]" />
@@ -700,7 +700,7 @@ export function TopBar({
                   className={`relative p-1.5 rounded transition-colors cursor-pointer ${
                     openMenu === 'bell'
                       ? 'text-[#FF5722]'
-                      : 'text-[#666666] dark:text-[#A0A0A0] hover:text-[#FF5722] dark:hover:text-[#FF5722]'
+                      : 'text-[var(--color-text-default)] hover:text-[#FF5722] dark:hover:text-[#FF5722]'
                   }`}
                 >
                   <Bell className="w-[16px] h-[16px] stroke-[1.75]" />

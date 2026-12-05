@@ -167,7 +167,7 @@ export function DashboardView({
               {/* Equity Column */}
               <section aria-label="Equity" className="space-y-5">
                 <div className="flex items-center gap-2 text-[#444444] dark:text-[#E0E0E0]">
-                  <PieChart className="w-4 h-4 text-[#666666] dark:text-[#9B9B9B] stroke-[1.6]" />
+                  <PieChart className="w-4 h-4 text-[#9B9B9B] stroke-[1.6]" />
                   <h2 className="text-[15px] font-normal">Equity</h2>
                 </div>
 
@@ -209,7 +209,7 @@ export function DashboardView({
               {/* Commodity Column */}
               <section aria-label="Commodity" className="space-y-5">
                 <div className="flex items-center gap-2 text-[#444444] dark:text-[#E0E0E0]">
-                  <Droplet className="w-4 h-4 text-[#666666] dark:text-[#9B9B9B] stroke-[1.6]" />
+                  <Droplet className="w-4 h-4 text-[#9B9B9B] stroke-[1.6]" />
                   <h2 className="text-[15px] font-normal">Commodity</h2>
                 </div>
 
@@ -267,7 +267,7 @@ export function DashboardView({
                   <section aria-label={`Holdings (${portfolio.holdings.length})`} className="space-y-5">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2 text-[#444444] dark:text-[#E0E0E0]">
-                        <Briefcase className="w-4 h-4 text-[#666666] dark:text-[#9B9B9B] stroke-[1.6]" />
+                        <Briefcase className="w-4 h-4 text-[#9B9B9B] stroke-[1.6]" />
                         <h2 className="text-[15px] font-normal">
                           Holdings ({portfolio.holdings.length})
                         </h2>
