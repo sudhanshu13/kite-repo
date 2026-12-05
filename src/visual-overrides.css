@@ -192,3 +192,11 @@ html:not(.dark) .htlb-visual :is(button, a):hover > svg:is(.lucide, .ui-icon, [d
 html:not(.dark) .htlb-visual :is(button, a):hover > .icon-wrapper > svg.lucide {
   color: #ff5722;
 }
+
+/* Exception: icons inside the left watchlist boxes (group headers and rows) use muted #9B9B9B */
+html:not(.dark) .htlb-visual .watchlist-scroll-content svg:is(.lucide, .ui-icon, [data-ui-icon]) {
+  color: #9b9b9b;
+}
+html:not(.dark) .htlb-visual .watchlist-scroll-content :is(button, a):hover > svg:is(.lucide, .ui-icon, [data-ui-icon]) {
+  color: #ff5722;
+}
