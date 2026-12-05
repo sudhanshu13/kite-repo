@@ -32,7 +32,7 @@ import { formatPrice, getChangeColorClass, getSignalTextClass } from '../utils/f
 
 function KiteGroupChevronIcon({ collapsed, className = 'w-[15px] h-[15px]' }: { collapsed: boolean; className?: string }) {
   return (
-    <svg viewBox="0 0 16 16" fill="none" className={className} aria-hidden="true">
+    <svg viewBox="0 0 16 16" fill="none" className={`ui-icon ${className ?? ''}`} aria-hidden="true">
       {collapsed ? (
         <path
           d="M4.25 6.25L8 10L11.75 6.25"
@@ -56,7 +56,7 @@ function KiteGroupChevronIcon({ collapsed, className = 'w-[15px] h-[15px]' }: { 
 
 function KiteGroupMaximizeIcon({ maximized, className = 'w-[15px] h-[15px]' }: { maximized: boolean; className?: string }) {
   return (
-    <svg viewBox="0 0 16 16" fill="none" className={className} aria-hidden="true">
+    <svg viewBox="0 0 16 16" fill="none" className={`ui-icon ${className ?? ''}`} aria-hidden="true">
       {maximized ? (
         <>
           <path d="M5.75 3V4.85C5.75 5.35 5.35 5.75 4.85 5.75H3" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" />
@@ -78,7 +78,7 @@ function KiteGroupMaximizeIcon({ maximized, className = 'w-[15px] h-[15px]' }: {
 
 function KiteGroupEditIcon({ className = 'w-[15px] h-[15px]' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 16 16" fill="none" className={className} aria-hidden="true">
+    <svg viewBox="0 0 16 16" fill="none" className={`ui-icon ${className ?? ''}`} aria-hidden="true">
       <path
         d="M10.35 2.85a1.2 1.2 0 0 1 1.7 0l.85.85a1.2 1.2 0 0 1 0 1.7L6.7 11.6l-2.65.45.45-2.65 5.85-6.55Z"
         stroke="currentColor"
@@ -98,7 +98,7 @@ function KiteGroupEditIcon({ className = 'w-[15px] h-[15px]' }: { className?: st
 
 function KiteGroupMoreIcon({ className = 'w-[15px] h-[15px]' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 16 16" fill="currentColor" className={className} aria-hidden="true">
+    <svg viewBox="0 0 16 16" fill="currentColor" className={`ui-icon ${className ?? ''}`} aria-hidden="true">
       <circle cx="8" cy="3.75" r="1.15" />
       <circle cx="8" cy="8" r="1.15" />
       <circle cx="8" cy="12.25" r="1.15" />

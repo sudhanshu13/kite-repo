@@ -170,3 +170,25 @@
 .htlb-visual .main-scroll::-webkit-scrollbar {
   display: none;
 }
+
+/* All UI icons: #444 with a 2px stroke (light theme). Lucide icons plus the app's own icon components.
+   The logo and decorative illustrations are not included. Hover keeps the orange accent. */
+html:not(.dark) .htlb-visual svg.lucide,
+html:not(.dark) .htlb-visual svg.ui-icon,
+html:not(.dark) .htlb-visual svg[data-ui-icon] {
+  color: #444444;
+}
+.htlb-visual svg.lucide,
+.htlb-visual svg.ui-icon,
+.htlb-visual svg[data-ui-icon] {
+  stroke-width: 2px;
+}
+.htlb-visual svg.lucide *,
+.htlb-visual svg.ui-icon *,
+.htlb-visual svg[data-ui-icon] * {
+  stroke-width: inherit;
+}
+html:not(.dark) .htlb-visual :is(button, a):hover > svg:is(.lucide, .ui-icon, [data-ui-icon]),
+html:not(.dark) .htlb-visual :is(button, a):hover > .icon-wrapper > svg.lucide {
+  color: #ff5722;
+}

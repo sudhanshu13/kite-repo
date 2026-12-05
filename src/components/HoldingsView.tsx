@@ -17,7 +17,7 @@ import { formatPrice, getWorkspaceChangeColorClass } from '../utils/format.ts';
 
 function KiteConsoleAnalyticsIcon({ className = 'w-3 h-3' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 16 16" fill="none" className={className} aria-hidden="true">
+    <svg viewBox="0 0 16 16" fill="none" className={`ui-icon ${className ?? ''}`} aria-hidden="true">
       <circle cx="8" cy="8" r="5" stroke="currentColor" strokeWidth="3.4" />
     </svg>
   );

@@ -90,7 +90,7 @@ const NAV_ITEMS: { id: NavTab; label: string; adminOnly?: boolean }[] = [
 
 function TerminalGridIcon({ className = 'w-4 h-4' }: { className?: string }) {
   return (
-    <svg
+    <svg data-ui-icon
       viewBox="0 0 20 20"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
