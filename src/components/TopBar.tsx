@@ -332,7 +332,7 @@ export function TopBar({
               className="flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer ml-[15px] lg:ml-[20px] min-[1366px]:ml-[30px] mr-[12px] min-[1366px]:mr-[20px] leading-none"
               aria-label="Home"
             >
-              <KiteLogo variant="mark" className="h-[14px] w-auto" />
+              <KiteLogo variant="mark" className="h-[20px] w-[20px]" />
               <span className="text-sm font-semibold tracking-tight text-[var(--color-text-default)] lg:hidden">
                 Terminal
               </span>
@@ -346,7 +346,7 @@ export function TopBar({
                 aria-expanded={openMenu === 'workspace'}
                 aria-haspopup="menu"
                 aria-label="Select workspace"
-                className="h-full w-[112px] min-[1366px]:w-[150px] pl-[10px] pr-[6px] flex items-center justify-between gap-2 text-[11px] font-normal text-[var(--color-text-default)] hover:bg-[var(--color-bg-1)] cursor-pointer transition-colors"
+                className="h-full hidden xl:flex w-[112px] min-[1366px]:w-[150px] pl-[10px] pr-[6px] items-center justify-between gap-2 text-[11px] font-normal text-[var(--color-text-default)] hover:bg-[var(--color-bg-1)] cursor-pointer transition-colors"
               >
                 <span className="truncate">{activeWorkspace?.name ?? 'Default'}</span>
                 <ChevronDown
@@ -361,7 +361,7 @@ export function TopBar({
                 onClick={() => onToggleTerminal()}
                 aria-label={terminalMode ? 'Exit terminal' : 'Go to terminal'}
                 title={terminalMode ? 'Exit terminal' : 'Go to terminal'}
-                className={`group relative h-full px-[10px] border-l border-[var(--color-border-default)] flex items-center justify-center transition-colors cursor-pointer ${
+                className={`group relative h-full px-[10px] xl:border-l border-[var(--color-border-default)] flex items-center justify-center transition-colors cursor-pointer ${
                   terminalMode
                     ? 'bg-[#FFF5F2] dark:bg-[#2C1D18] text-[#FF5722]'
                     : 'bg-[var(--color-bg-1)] text-[var(--color-text-1)] hover:text-[#FF5722]'

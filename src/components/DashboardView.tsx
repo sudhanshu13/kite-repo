@@ -13,6 +13,7 @@ import type {
   WatchlistSignalsMap,
 } from '../../shared/types.ts';
 import {
+  formatCompact,
   formatINR,
   formatPrice,
   getWorkspaceChangeColorClass,
@@ -162,7 +163,7 @@ export function DashboardView({
             </div>
 
             {/* Row 1: Equity & Commodity Margin Overview */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-10 pb-8 border-b border-[#EEEEEE] dark:border-[#282828]">
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-x-10 gap-y-8 pb-8 border-b border-[#EEEEEE] dark:border-[#282828]">
               {/* Equity Column */}
               <section aria-label="Equity" className="space-y-5">
                 <div className="flex items-center gap-2 text-[#444444] dark:text-[#E0E0E0]">
@@ -170,10 +171,10 @@ export function DashboardView({
                   <h2 className="text-[15px] font-normal">Equity</h2>
                 </div>
 
-                <div className="flex items-start gap-7">
+                <div className="flex flex-wrap items-start gap-x-7 gap-y-4">
                   <div className="min-w-[168px]">
                     <div className="text-[32px] leading-[1.15] font-light tabular-nums text-[#444444] dark:text-[#F0F0F0] tracking-[-0.02em]">
-                      {formatINR(portfolio.availableCash)}
+                      <span title={formatINR(portfolio.availableCash)}>{formatCompact(portfolio.availableCash)}</span>
                     </div>
                     <div className="text-[12px] text-[#9B9B9B] mt-2">Margin available</div>
                   </div>
@@ -182,13 +183,13 @@ export function DashboardView({
                     <div className="flex items-center gap-4">
                       <span className="text-[#9B9B9B] min-w-[96px]">Margins used</span>
                       <span className="tabular-nums text-[#444444] dark:text-[#E0E0E0]">
-                        {formatINR(portfolio.usedMargin)}
+                        {formatCompact(portfolio.usedMargin)}
                       </span>
                     </div>
                     <div className="flex items-center gap-4">
                       <span className="text-[#9B9B9B] min-w-[96px]">Opening balance</span>
                       <span className="tabular-nums text-[#444444] dark:text-[#E0E0E0]">
-                        {formatINR(portfolio.openingBalance)}
+                        {formatCompact(portfolio.openingBalance)}
                       </span>
                     </div>
                     <div className="pt-0.5">
@@ -212,7 +213,7 @@ export function DashboardView({
                   <h2 className="text-[15px] font-normal">Commodity</h2>
                 </div>
 
-                <div className="flex items-start gap-7">
+                <div className="flex flex-wrap items-start gap-x-7 gap-y-4">
                   <div className="min-w-[168px]">
                     <div className="text-[32px] leading-[1.15] font-light tabular-nums text-[#444444] dark:text-[#F0F0F0] tracking-[-0.02em]">
                       0
@@ -245,7 +246,7 @@ export function DashboardView({
             </div>
 
             {/* Row 2: DEMAT Holdings (or Empty State) + Right Promo Card */}
-            <div className="flex flex-col lg:flex-row items-start justify-between gap-8 pt-2">
+            <div className="flex flex-col xl:flex-row items-start justify-between gap-8 pt-2">
               <div className="flex-1 min-w-0 w-full">
                 {portfolio.holdings.length === 0 ? (
                   <div className="py-10 flex flex-col items-center justify-center text-center max-w-md mx-auto">
@@ -288,7 +289,7 @@ export function DashboardView({
                               holdingsSummary.totalPnl,
                             )}`}
                           >
-                            {formatINR(holdingsSummary.totalPnl, true)}
+                            <span title={formatINR(holdingsSummary.totalPnl, true)}>{formatCompact(holdingsSummary.totalPnl, true)}</span>
                           </div>
                           <div className="flex items-center gap-2 mt-1.5">
                             <span
@@ -307,13 +308,13 @@ export function DashboardView({
                           <div className="flex items-center justify-between gap-6">
                             <span className="text-[#9B9B9B] whitespace-nowrap">Current value</span>
                             <span className="tabular-nums whitespace-nowrap text-[#444444] dark:text-[#E0E0E0]">
-                              {formatINR(holdingsSummary.currentValue)}
+                              {formatCompact(holdingsSummary.currentValue)}
                             </span>
                           </div>
                           <div className="flex items-center justify-between gap-6">
                             <span className="text-[#9B9B9B] whitespace-nowrap">Investment</span>
                             <span className="tabular-nums whitespace-nowrap text-[#444444] dark:text-[#E0E0E0]">
-                              {formatINR(holdingsSummary.totalInvestment)}
+                              {formatCompact(holdingsSummary.totalInvestment)}
                             </span>
                           </div>
                           <div className="flex items-center justify-between gap-6">
@@ -321,49 +322,14 @@ export function DashboardView({
                             <span
                               className={`tabular-nums whitespace-nowrap ${getWorkspaceChangeColorClass(holdingsSummary.dayPnl)}`}
                             >
-                              {formatINR(holdingsSummary.dayPnl, true)}
+                              {formatCompact(holdingsSummary.dayPnl, true)}
                             </span>
                           </div>
                         </div>
                       </div>
 
                       <div className="space-y-2.5">
-                        <div className="flex items-center justify-between text-[11px]">
-                          <span className="text-[#9B9B9B] tabular-nums">
-                            Portfolio weight ·{' '}
-                            {formatINR(
-                              allocationMode === 'current'
-                                ? holdingsSummary.currentValue
-                                : holdingsSummary.totalInvestment,
-                            )}
-                          </span>
-                          <div className="inline-flex border border-[#E5E5E5] dark:border-[#303030] rounded-[3px] overflow-hidden">
-                            <button
-                              type="button"
-                              onClick={() => setAllocationMode('current')}
-                              className={`px-2 py-0.5 text-[11px] cursor-pointer transition-colors ${
-                                allocationMode === 'current'
-                                  ? 'bg-[#FF5722]/10 text-[#FF5722] font-medium'
-                                  : 'text-[#666666] dark:text-[#A0A0A0] hover:text-[#FF5722]'
-                              }`}
-                            >
-                              Current value
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setAllocationMode('investment')}
-                              className={`px-2 py-0.5 text-[11px] border-l border-[#E5E5E5] dark:border-[#303030] cursor-pointer transition-colors ${
-                                allocationMode === 'investment'
-                                  ? 'bg-[#FF5722]/10 text-[#FF5722] font-medium'
-                                  : 'text-[#666666] dark:text-[#A0A0A0] hover:text-[#FF5722]'
-                              }`}
-                            >
-                              Investment value
-                            </button>
-                          </div>
-                        </div>
-
-                        <div className="h-6 w-full flex gap-[2px] rounded-[2px] overflow-hidden bg-[#F3F4F6] dark:bg-[#222222]">
+                        <div className="h-10 w-full flex gap-px overflow-hidden bg-[#F3F4F6] dark:bg-[#222222]">
                           {holdingsSummary.allocation.map((item) => (
                             <button
                               key={item.token}
@@ -377,6 +343,46 @@ export function DashboardView({
                               className="h-full hover:opacity-85 transition-opacity cursor-pointer"
                             />
                           ))}
+                        </div>
+
+                        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[12px]">
+                          <span className="tabular-nums text-[var(--color-text-default)]">
+                            {formatINR(
+                              allocationMode === 'current'
+                                ? holdingsSummary.currentValue
+                                : holdingsSummary.totalInvestment,
+                            )}
+                          </span>
+                          <div
+                            role="radiogroup"
+                            aria-label="Allocation basis"
+                            className="inline-flex items-center gap-5 text-[12px]"
+                          >
+                            {(
+                              [
+                                ['current', 'Current value'],
+                                ['investment', 'Investment value'],
+                              ] as const
+                            ).map(([mode, label]) => (
+                              <label
+                                key={mode}
+                                className={`inline-flex items-center gap-1.5 cursor-pointer ${
+                                  allocationMode === mode
+                                    ? 'text-[var(--color-text-default)]'
+                                    : 'text-[#9B9B9B] hover:text-[var(--color-text-default)]'
+                                }`}
+                              >
+                                <input
+                                  type="radio"
+                                  name="dashboard-allocation-mode"
+                                  checked={allocationMode === mode}
+                                  onChange={() => setAllocationMode(mode)}
+                                  className="accent-[#4184F3] w-3 h-3 cursor-pointer"
+                                />
+                                <span>{label}</span>
+                              </label>
+                            ))}
+                          </div>
                         </div>
 
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px]">
@@ -487,7 +493,7 @@ export function DashboardView({
               {/* Right Referral Promo Card (Matching Reference Screenshot) */}
               <aside
                 aria-label="Refer your friends and family"
-                className="w-full lg:w-[272px] shrink-0 rounded-[4px] bg-[#F6F7F9] dark:bg-[#1B1D21] border border-[#EFEFEF] dark:border-[#2A2C30] p-5 relative overflow-hidden"
+                className="w-full xl:w-[272px] shrink-0 rounded-[4px] bg-[#F6F7F9] dark:bg-[#1B1D21] border border-[#EFEFEF] dark:border-[#2A2C30] p-5 relative overflow-hidden"
               >
                 <div className="relative z-10 max-w-[195px]">
                   <h3 className="text-[16px] font-semibold text-[#333333] dark:text-[#F0F0F0] leading-[1.28]">
