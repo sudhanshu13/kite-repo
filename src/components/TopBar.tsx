@@ -329,7 +329,7 @@ export function TopBar({
                 onSelectTab('dashboard');
                 onSelectMobilePane('workspace');
               }}
-              className="flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer ml-[15px] lg:ml-[20px] min-[1366px]:ml-[30px] mr-[12px] min-[1366px]:mr-[20px] leading-none"
+              className="header-home flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer ml-[15px] lg:ml-[20px] min-[1366px]:ml-[30px] mr-[12px] min-[1366px]:mr-[20px] leading-none"
               aria-label="Home"
             >
               <KiteLogo variant="mark" className="h-[20px] w-[20px]" />
