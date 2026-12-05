@@ -221,16 +221,15 @@ html:not(.dark) .htlb-visual .watchlist-scroll-content :is(button, a):hover > sv
    search magnifier small and muted in its own cell, filter + group-header actions dark,
    briefcase muted, row change arrows follow the price colour. */
 .htlb-visual .watchlist-search-icon {
-  padding: 0 12px;
-  border-right: 1px solid var(--color-border-default);
-  height: 60%;
+  padding: 0 4px 0 12px;
+  border-right: 0;
 }
 html:not(.dark) .htlb-visual .watchlist-search-icon svg.lucide { color: #9b9b9b; }
 .htlb-visual .watchlist-search-icon svg.lucide { width: 12px; height: 12px; }
-.htlb-visual .watchlist-search-input { padding-left: 14px; padding-right: 10px; }
+.htlb-visual .watchlist-search-input { padding-left: 8px; padding-right: 8px; margin: 0 6px; }
 .htlb-visual .watchlist-search-input::placeholder { color: #9b9b9b; }
-html:not(.dark) .htlb-visual .watchlist-filter-btn:not(:hover) svg.lucide { color: #444444; }
-.htlb-visual .watchlist-filter-btn svg.lucide { width: 16px; height: 16px; }
+html:not(.dark) .htlb-visual .watchlist-filter-btn:not(:hover) svg.lucide { color: #6b6b6b; }
+.htlb-visual .watchlist-filter-btn svg.lucide { width: 16px; height: 16px; stroke-width: 2px; }
 
 html:not(.dark) .htlb-visual .watchlist-scroll-content svg.change-arrow { color: inherit; }
 .htlb-visual .watchlist-scroll-content svg.change-arrow { width: 14px; height: 14px; }
@@ -246,4 +245,17 @@ html:not(.dark) .htlb-visual .watchlist-scroll-content svg.change-arrow { color:
   justify-content: space-between;
   min-width: 82px;
   gap: 10px;
+}
+
+/* Watchlist group header ("action tab") background and its action icons */
+.htlb-visual .watchlist-group-header { background-color: rgba(var(--color-bg-2--rgb), 0.06); }
+.htlb-visual .watchlist-group-header:hover { background-color: rgba(var(--color-bg-2--rgb), 0.1); }
+html:not(.dark) .htlb-visual .watchlist-scroll-content .watchlist-group-actions svg:is(.lucide, .ui-icon, [data-ui-icon]) {
+  color: #6b6b6b;
+}
+.htlb-visual .watchlist-scroll-content .watchlist-group-actions svg:is(.lucide, .ui-icon, [data-ui-icon]) {
+  stroke-width: 1.6px;
+}
+html:not(.dark) .htlb-visual .watchlist-scroll-content .watchlist-group-actions :is(button, a):hover > svg {
+  color: #ff5722;
 }
