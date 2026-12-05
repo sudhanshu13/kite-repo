@@ -228,7 +228,22 @@ html:not(.dark) .htlb-visual .watchlist-search-icon svg.lucide { color: #9b9b9b;
 .htlb-visual .watchlist-search-icon svg.lucide { width: 12px; height: 12px; }
 .htlb-visual .watchlist-search-input { padding-left: 8px; padding-right: 8px; margin: 0 6px; }
 .htlb-visual .watchlist-search-input::placeholder { color: #9b9b9b; }
-html:not(.dark) .htlb-visual .watchlist-filter-btn:not(:hover) svg.lucide { color: #6b6b6b; }
+html:not(.dark) .htlb-visual .watchlist-filter-btn:not(:hover) svg.lucide { color: #eeeeee; }
+.htlb-visual .watchlist-filter-btn:not(:hover) svg.lucide { color: #eeeeee; }
+/* No divider between the Ctrl+K badge and the settings button */
+.htlb-visual .watchlist-filter-btn { border-left: 0; }
+/* Small vertical divider right after the search magnifier */
+.htlb-visual .watchlist-search-icon { position: relative; padding-right: 10px; }
+.htlb-visual .watchlist-search-icon::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 1px;
+  height: 16px;
+  transform: translateY(-50%);
+  background-color: var(--color-border-default, #e0e0e0);
+}
 .htlb-visual .watchlist-filter-btn svg.lucide { width: 16px; height: 16px; stroke-width: 2px; }
 
 html:not(.dark) .htlb-visual .watchlist-scroll-content svg.change-arrow { color: inherit; }
@@ -254,7 +269,7 @@ html:not(.dark) .htlb-visual .watchlist-scroll-content .watchlist-group-actions 
   color: #6b6b6b;
 }
 .htlb-visual .watchlist-scroll-content .watchlist-group-actions svg:is(.lucide, .ui-icon, [data-ui-icon]) {
-  stroke-width: 1.6px;
+  stroke-width: 1.2px;
 }
 html:not(.dark) .htlb-visual .watchlist-scroll-content .watchlist-group-actions :is(button, a):hover > svg {
   color: #ff5722;
