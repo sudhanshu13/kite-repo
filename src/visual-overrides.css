@@ -244,3 +244,22 @@ html:not(.dark) .htlb-visual .watchlist-scroll-content .watchlist-group-actions 
 }
 html:not(.dark) .htlb-visual .watchlist-scroll-content svg.change-arrow { color: inherit; }
 .htlb-visual .watchlist-scroll-content svg.change-arrow { width: 14px; height: 14px; }
+
+/* Left watchlist matched to the holdings reference screenshot */
+.htlb-visual .market-index-header { column-gap: 16px; }
+
+/* Group header: shorter bar; action icons appear on hover/focus (always shown on touch screens) */
+.htlb-visual .watchlist-group-header { padding-top: 4px; padding-bottom: 4px; min-height: 29px; }
+@media (hover: hover) {
+  .htlb-visual .watchlist-group:not(:hover):not(:focus-within) .watchlist-group-actions {
+    opacity: 0;
+  }
+  .htlb-visual .watchlist-group-actions { transition: opacity 0.15s ease; }
+}
+
+/* Row: arrow sits after the %, price right-aligned in its own column */
+.htlb-visual .watchlist-ltp {
+  justify-content: space-between;
+  min-width: 82px;
+  gap: 10px;
+}

@@ -866,12 +866,12 @@ export function MarketWatch({
             <section
               key={group.id}
               aria-label={`${group.name} group`}
-              className={`border border-[var(--color-border-default)] hover:border-[var(--color-border-3)] hover:shadow-[0_10px_10px_-10px_#2123261a] rounded-[3px] bg-[var(--color-bg-default)] transition-colors ${
+              className={`watchlist-group border border-[var(--color-border-default)] hover:border-[var(--color-border-3)] hover:shadow-[0_10px_10px_-10px_#2123261a] rounded-[3px] bg-[var(--color-bg-default)] transition-colors ${
                 isMaximized ? 'min-h-full flex flex-col' : ''
               }`}
             >
               {/* Neutral Kite Group Header (.group) */}
-              <div className="group/hdr relative flex items-center justify-between gap-2 px-[10px] py-[6px] bg-[rgba(var(--color-bg-2--rgb),0.03)] hover:bg-[var(--color-bg-1)] border-b border-[var(--color-border-1)] rounded-t-[3px] text-[11px]">
+              <div className="watchlist-group-header group/hdr relative flex items-center justify-between gap-2 px-[10px] py-[6px] bg-[rgba(var(--color-bg-2--rgb),0.03)] hover:bg-[var(--color-bg-1)] border-b border-[var(--color-border-1)] rounded-t-[3px] text-[11px]">
                 {isEditing ? (
                   <form
                     onSubmit={(e) => handleSaveGroupRename(e, group.id)}
@@ -1170,7 +1170,7 @@ export function MarketWatch({
                               <span className="min-w-[52px] ml-[5px] text-right text-[13px] font-normal text-[rgba(var(--color-text-default--rgb),0.85)]">
                                 {pctText}
                               </span>
-                              <span className={`flex items-center gap-[5px] pl-[5px] text-[13px] font-normal min-w-[65px] justify-end ${changeColor}`}>
+                              <span className={`watchlist-ltp flex items-center gap-[5px] pl-[5px] text-[13px] font-normal min-w-[65px] justify-end ${changeColor}`}>
                                 {q.change >= 0 ? (
                                   <ChevronUp className="change-arrow w-3 h-3 stroke-[1.75] shrink-0" />
                                 ) : (
