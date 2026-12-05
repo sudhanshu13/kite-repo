@@ -262,3 +262,8 @@ html:not(.dark) .htlb-visual .watchlist-scroll-content .watchlist-group-actions 
 
 /* "Go to terminal" grid icon in the header */
 html:not(.dark) .htlb-visual .terminal-toggle[aria-label="Go to terminal"]:not(:hover) svg[data-ui-icon] { color: #b6b6b6; }
+
+/* Watchlist red (down) text: soft glow, as specified */
+.htlb-visual .watchlist-scroll-content .text-\[var\(--color-text-10\)\] {
+  text-shadow: 0px 0px 1px rgba(var(--color-text-10--rgb), 0.75);
+}
