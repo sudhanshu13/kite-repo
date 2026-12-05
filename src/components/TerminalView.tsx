@@ -193,7 +193,7 @@ export function TerminalView({
                 } ${
                   workspace[key]
                     ? 'bg-[#FFF5F2] dark:bg-[#2C1D18] text-[#FF5722] font-medium'
-                    : 'text-[#888888] hover:text-[#FF5722] hover:bg-[#FAFAFA] dark:hover:bg-[#1E1E1E]'
+                    : 'text-[#9B9B9B] hover:text-[#FF5722] hover:bg-[#FAFAFA] dark:hover:bg-[#1E1E1E]'
                 }`}
               >
                 {label}

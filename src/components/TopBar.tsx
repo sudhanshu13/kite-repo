@@ -90,7 +90,7 @@ const NAV_ITEMS: { id: NavTab; label: string; adminOnly?: boolean }[] = [
 
 function TerminalGridIcon({ className = 'w-4 h-4' }: { className?: string }) {
   return (
-    <svg
+    <svg data-ui-icon
       viewBox="0 0 20 20"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -278,7 +278,7 @@ export function TopBar({
         {/* Left Zone: Indices aligned over MarketWatch rail (.header-left / .pinned-instruments) */}
         <div
           data-testid="top-indices-rail"
-          className="hidden lg:flex items-center justify-between gap-2 kite-header-left shrink-0 h-full px-[12px] min-[1366px]:px-[15px] overflow-hidden font-semibold"
+          className="market-index-header hidden lg:flex items-center justify-between gap-2 kite-header-left shrink-0 h-full px-[12px] min-[1366px]:px-[15px] overflow-hidden font-semibold"
         >
           <div
             data-testid="index-nifty"
@@ -292,7 +292,7 @@ export function TopBar({
             >
               {niftyQuote ? niftyQuote.ltp.toFixed(2) : '—'}
             </span>
-            <span className="font-mono-num text-[10.8px] font-normal text-[var(--color-text-1)]">
+            <span className="font-mono-num text-[10.8px] font-semibold text-[var(--color-text-1)]">
               {niftyQuote
                 ? `${niftyQuote.change.toFixed(2)} (${niftyQuote.changePercent.toFixed(2)}%)`
                 : ''}
@@ -311,7 +311,7 @@ export function TopBar({
             >
               {sensexQuote ? sensexQuote.ltp.toFixed(2) : '—'}
             </span>
-            <span className="font-mono-num text-[10.8px] font-normal text-[var(--color-text-1)] hidden xl:inline">
+            <span className="font-mono-num text-[10.8px] font-semibold text-[var(--color-text-1)] hidden xl:inline">
               {sensexQuote
                 ? `${sensexQuote.change.toFixed(2)} (${sensexQuote.changePercent.toFixed(2)}%)`
                 : ''}
@@ -332,7 +332,7 @@ export function TopBar({
               className="flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer ml-[15px] lg:ml-[20px] min-[1366px]:ml-[30px] mr-[12px] min-[1366px]:mr-[20px] leading-none"
               aria-label="Home"
             >
-              <KiteLogo variant="mark" className="h-[14px] w-auto" />
+              <KiteLogo variant="mark" className="h-[20px] w-[20px]" />
               <span className="text-sm font-semibold tracking-tight text-[var(--color-text-default)] lg:hidden">
                 Terminal
               </span>
@@ -346,7 +346,7 @@ export function TopBar({
                 aria-expanded={openMenu === 'workspace'}
                 aria-haspopup="menu"
                 aria-label="Select workspace"
-                className="h-full w-[112px] min-[1366px]:w-[150px] pl-[10px] pr-[6px] flex items-center justify-between gap-2 text-[11px] font-normal text-[var(--color-text-default)] hover:bg-[var(--color-bg-1)] cursor-pointer transition-colors"
+                className="header-control h-full hidden xl:flex w-[112px] min-[1366px]:w-[150px] pl-[10px] pr-[6px] items-center justify-between gap-2 text-[11px] font-normal text-[var(--color-text-default)] hover:bg-[var(--color-bg-1)] cursor-pointer transition-colors"
               >
                 <span className="truncate">{activeWorkspace?.name ?? 'Default'}</span>
                 <ChevronDown
@@ -361,7 +361,7 @@ export function TopBar({
                 onClick={() => onToggleTerminal()}
                 aria-label={terminalMode ? 'Exit terminal' : 'Go to terminal'}
                 title={terminalMode ? 'Exit terminal' : 'Go to terminal'}
-                className={`group relative h-full px-[10px] border-l border-[var(--color-border-default)] flex items-center justify-center transition-colors cursor-pointer ${
+                className={`terminal-toggle group relative h-full px-[10px] xl:border-l border-[var(--color-border-default)] flex items-center justify-center transition-colors cursor-pointer ${
                   terminalMode
                     ? 'bg-[#FFF5F2] dark:bg-[#2C1D18] text-[#FF5722]'
                     : 'bg-[var(--color-bg-1)] text-[var(--color-text-1)] hover:text-[#FF5722]'
@@ -529,7 +529,7 @@ export function TopBar({
                   className={`relative p-1.5 rounded transition-colors cursor-pointer ${
                     openMenu === 'cart'
                       ? 'text-[#FF5722]'
-                      : 'text-[#666666] dark:text-[#A0A0A0] hover:text-[#FF5722] dark:hover:text-[#FF5722]'
+                      : 'text-[var(--color-text-default)] hover:text-[#FF5722] dark:hover:text-[#FF5722]'
                   }`}
                 >
                   <ShoppingCart className="w-[16px] h-[16px] stroke-[1.75]" />
@@ -700,7 +700,7 @@ export function TopBar({
                   className={`relative p-1.5 rounded transition-colors cursor-pointer ${
                     openMenu === 'bell'
                       ? 'text-[#FF5722]'
-                      : 'text-[#666666] dark:text-[#A0A0A0] hover:text-[#FF5722] dark:hover:text-[#FF5722]'
+                      : 'text-[var(--color-text-default)] hover:text-[#FF5722] dark:hover:text-[#FF5722]'
                   }`}
                 >
                   <Bell className="w-[16px] h-[16px] stroke-[1.75]" />
@@ -782,11 +782,11 @@ export function TopBar({
                   aria-expanded={openMenu === 'profile'}
                   aria-haspopup="menu"
                   aria-label="User profile menu"
-                  className="flex items-center gap-2 py-1 pl-1 pr-0.5 rounded hover:text-[#FF5722] transition-colors cursor-pointer group"
+                  className="header-profile-control flex items-center gap-2 py-1 pl-1 pr-0.5 rounded hover:text-[#FF5722] transition-colors cursor-pointer group"
                 >
                   <span
                     aria-hidden="true"
-                    className="w-[24px] h-[24px] rounded-full bg-[#F2EBF9] dark:bg-[#2A2636] text-[#A27CD1] dark:text-[#B39DDB] text-[9.5px] font-medium inline-flex items-center justify-center shrink-0"
+                    className="header-avatar"
                   >
                     {initials}
                   </span>

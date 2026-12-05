@@ -102,7 +102,7 @@ export function LoginScreen({
 
   return (
     <div className="min-h-screen flex flex-col justify-between bg-[#F9F9F9] dark:bg-[#121212] text-[#444444] dark:text-[#E0E0E0] px-4 py-6">
-      <div className="max-w-md w-full mx-auto flex justify-end">
+      <div className="max-w-[390px] w-full mx-auto flex justify-end">
         <button
           type="button"
           onClick={onToggleTheme}

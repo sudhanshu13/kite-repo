@@ -17,7 +17,7 @@ import { formatPrice, getWorkspaceChangeColorClass } from '../utils/format.ts';
 
 function KiteConsoleAnalyticsIcon({ className = 'w-3 h-3' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 16 16" fill="none" className={className} aria-hidden="true">
+    <svg viewBox="0 0 16 16" fill="none" className={`ui-icon ${className ?? ''}`} aria-hidden="true">
       <circle cx="8" cy="8" r="5" stroke="currentColor" strokeWidth="3.4" />
     </svg>
   );
@@ -481,7 +481,7 @@ export function HoldingsView({
       <div className="px-[20px] py-[20px] xl:pl-[30px] xl:pr-[20px]">
         {/* Toolbar Row (.data-table-header): Holdings (N) + Filter Select | Search + Family + Analytics + Download */}
         <div className="flex flex-wrap items-center justify-between gap-3 pb-[10px]">
-          <div className="flex items-center">
+          <div className="holdings-title-group flex items-center">
             <h1 className="text-[16px] font-normal text-[var(--color-text-default)] mr-[10px]">
               Holdings ({filteredRows.length})
             </h1>
@@ -491,7 +491,7 @@ export function HoldingsView({
                 aria-label="Filter holdings type"
                 value={subFilter}
                 onChange={(e) => setSubFilter(e.target.value as EquitySubFilter)}
-                className="appearance-none h-[30px] min-w-[125px] pl-[15px] pr-8 text-[12px] bg-[var(--color-bg-default)] border border-[var(--color-border-default)] rounded-[3px] text-[var(--color-text-default)] focus:outline-none focus:border-[var(--color-border-6)] cursor-pointer"
+                className="holdings-filter appearance-none h-[30px] min-w-[125px] pl-[15px] pr-8 text-[12px] bg-[var(--color-bg-default)] border border-[var(--color-border-default)] rounded-[3px] text-[var(--color-text-default)] focus:outline-none focus:border-[var(--color-border-6)] cursor-pointer"
               >
                 <option value="All equity">
                   {activeTab === 'mutual_funds'
@@ -511,7 +511,7 @@ export function HoldingsView({
           </div>
 
           <div className="flex flex-wrap items-center gap-[12px] text-[12px]">
-            <div className="relative w-32 sm:w-[136px]">
+            <div className="holdings-search relative w-32 sm:w-[136px]">
               <Search className="w-3.5 h-3.5 text-[var(--color-text-1)] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
@@ -526,7 +526,7 @@ export function HoldingsView({
             <button
               type="button"
               onClick={() => onNotify?.('Family portfolio linking is available in paper admin mode.')}
-              className="inline-flex items-center gap-[5px] text-[var(--color-text-4)] hover:text-[#FF5722] active:text-[#FF5722] transition-colors cursor-pointer"
+              className="holdings-action-link inline-flex items-center gap-[5px] text-[var(--color-text-4)] hover:text-[#FF5722] active:text-[#FF5722] transition-colors cursor-pointer"
             >
               <Users className="w-3.5 h-3.5" />
               <span>Family</span>
@@ -535,7 +535,7 @@ export function HoldingsView({
             <button
               type="button"
               onClick={() => setAnalyticsOpen(true)}
-              className="inline-flex items-center gap-[5px] text-[var(--color-text-4)] hover:text-[#FF5722] active:text-[#FF5722] transition-colors cursor-pointer"
+              className="holdings-action-link inline-flex items-center gap-[5px] text-[var(--color-text-4)] hover:text-[#FF5722] active:text-[#FF5722] transition-colors cursor-pointer"
             >
               <KiteConsoleAnalyticsIcon className="w-3 h-3" />
               <span>Analytics</span>
@@ -544,7 +544,7 @@ export function HoldingsView({
             <button
               type="button"
               onClick={handleDownloadCsv}
-              className="inline-flex items-center gap-[5px] text-[var(--color-text-4)] hover:text-[#FF5722] active:text-[#FF5722] transition-colors cursor-pointer"
+              className="holdings-action-link inline-flex items-center gap-[5px] text-[var(--color-text-4)] hover:text-[#FF5722] active:text-[#FF5722] transition-colors cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download</span>
@@ -553,11 +553,11 @@ export function HoldingsView({
         </div>
 
         {/* 4-Column Summary KPI Strip (.holdings .stats) */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-[var(--color-border-default)] py-[20px] px-[4px]">
+        <div className="summary-grid grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-[var(--color-border-default)] py-[20px] px-[4px]">
           <div>
-            <div className="text-[12px] text-[var(--color-text-1)] mb-[5px]">Total investment</div>
-            <h1 className="tabular-nums text-[var(--color-text-default)] m-0">
-              <span className="text-[18px] font-semibold">
+            <div className="summary-label text-[12px] text-[var(--color-text-1)] mb-[5px]">Total investment</div>
+            <h1 className="holdings-summary-value tabular-nums text-[var(--color-text-default)] m-0">
+              <span className="amount-integer text-[18px] font-semibold">
                 {invParts.whole}
               </span>
               <span className="text-[9px] font-semibold">{invParts.decimals}</span>
@@ -565,9 +565,9 @@ export function HoldingsView({
           </div>
 
           <div>
-            <div className="text-[12px] text-[var(--color-text-1)] mb-[5px]">Current value</div>
-            <h1 className="tabular-nums text-[var(--color-text-default)] m-0">
-              <span className="text-[18px] font-semibold">
+            <div className="summary-label text-[12px] text-[var(--color-text-1)] mb-[5px]">Current value</div>
+            <h1 className="holdings-summary-value tabular-nums text-[var(--color-text-default)] m-0">
+              <span className="amount-integer text-[18px] font-semibold">
                 {curParts.whole}
               </span>
               <span className="text-[9px] font-semibold">{curParts.decimals}</span>
@@ -575,10 +575,10 @@ export function HoldingsView({
           </div>
 
           <div>
-            <div className="text-[12px] text-[var(--color-text-1)] mb-[5px]">Day&apos;s P&amp;L</div>
+            <div className="summary-label text-[12px] text-[var(--color-text-1)] mb-[5px]">Day&apos;s P&amp;L</div>
             <div className="flex items-center flex-wrap tabular-nums">
-              <h1 className={`m-0 ${getWorkspaceChangeColorClass(totals.dayPnl)}`}>
-                <span className="text-[18px] font-semibold">
+              <h1 className={`holdings-summary-value m-0 ${getWorkspaceChangeColorClass(totals.dayPnl)}`}>
+                <span className="amount-integer text-[18px] font-semibold">
                   {dayParts.whole}
                 </span>
                 <span className="text-[9px] font-semibold">{dayParts.decimals}</span>
@@ -597,10 +597,10 @@ export function HoldingsView({
           </div>
 
           <div>
-            <div className="text-[12px] text-[var(--color-text-1)] mb-[5px]">Total P&amp;L</div>
+            <div className="summary-label text-[12px] text-[var(--color-text-1)] mb-[5px]">Total P&amp;L</div>
             <div className="flex items-center flex-wrap tabular-nums">
-              <h1 className={`m-0 ${getWorkspaceChangeColorClass(totals.totalPnl)}`}>
-                <span className="text-[18px] font-semibold">
+              <h1 className={`holdings-summary-value m-0 ${getWorkspaceChangeColorClass(totals.totalPnl)}`}>
+                <span className="amount-integer text-[18px] font-semibold">
                   {pnlParts.whole}
                 </span>
                 <span className="text-[9px] font-semibold">{pnlParts.decimals}</span>
@@ -635,7 +635,7 @@ export function HoldingsView({
               data-testid="holdings-table-wrapper"
               className="overflow-x-auto lg:overflow-x-visible overflow-y-hidden border-t border-[var(--color-border-1)]"
             >
-              <table className="w-full text-[14px] text-left border-collapse">
+              <table className="holdings-table w-full text-[14px] text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[var(--color-border-1)] text-[12px] text-[var(--color-text-1)]">
                     <th className="py-[12px] px-[6px] xl:px-[10px] font-normal border-r border-[var(--color-border-1)] min-w-[112px]">
@@ -805,7 +805,7 @@ export function HoldingsView({
 
                 {/* Bold Summary Total Footer Row (.data-table table tfoot tr td) */}
                 <tfoot>
-                  <tr className="border-t border-[var(--color-border-1)] font-semibold text-[14px] tabular-nums">
+                  <tr className="holdings-total-row border-t border-[var(--color-border-1)] font-semibold text-[14px] tabular-nums">
                     <td colSpan={3} className="py-[10px] px-[6px] xl:px-[10px]" />
                     <td className="py-[10px] px-[6px] xl:px-[10px] text-right text-[var(--color-text-default)]">
                       Total
@@ -822,7 +822,7 @@ export function HoldingsView({
                       {formatIndianSigned(totals.totalPnl)}
                     </td>
                     <td
-                      className={`py-[10px] px-[6px] xl:px-[10px] text-right text-[11.5px] whitespace-nowrap ${getWorkspaceChangeColorClass(totals.totalPnlPct)}`}
+                      className={`net-change-percent py-[10px] px-[6px] xl:px-[10px] text-right text-[11.5px] whitespace-nowrap ${getWorkspaceChangeColorClass(totals.totalPnlPct)}`}
                     >
                       {totals.totalPnlPct >= 0 ? '+' : ''}
                       {totals.totalPnlPct.toFixed(2)}%
@@ -845,7 +845,7 @@ export function HoldingsView({
             <div className="mt-[20px]">
               <div
                 aria-label="Holdings allocation breakdown bar"
-                className="h-[72px] w-full flex overflow-hidden rounded-[2px] bg-[var(--color-bg-1)]"
+                className="holdings-chart-bar h-[72px] w-full flex overflow-hidden rounded-[2px] bg-[var(--color-bg-1)]"
               >
                 {barSegments.map((seg) => (
                   <div
@@ -855,12 +855,12 @@ export function HoldingsView({
                       flex: `${Math.max(seg.pct, 1.5)} 1 0%`,
                       backgroundColor: seg.color,
                     }}
-                    className="h-full transition-all duration-300 hover:opacity-90"
+                    className="chart-segment h-full transition-all duration-300 hover:opacity-90"
                   />
                 ))}
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 py-[10px]">
+              <div className="chart-footer flex flex-wrap items-center justify-between gap-3 py-[10px]">
                 <div className="text-[16px] font-normal tabular-nums text-[var(--color-text-default)]">
                   {barHeadlineValue < 0 ? '-' : ''}₹
                   {Math.abs(barHeadlineValue).toLocaleString('en-IN', {
@@ -872,7 +872,7 @@ export function HoldingsView({
                 <div
                   role="radiogroup"
                   aria-label="Allocation bar metric"
-                  className="flex items-center gap-5 text-[12px] text-[var(--color-text-1)]"
+                  className="chart-radio-group flex items-center gap-5 text-[12px] text-[var(--color-text-1)]"
                 >
                   {(
                     [

@@ -69,7 +69,7 @@ export function TechnicalsView({
   const bidRatio = Math.round((totalBidQty / totalDepth) * 100);
 
   return (
-    <div className="p-5 lg:p-8 max-w-6xl space-y-6">
+    <div className="px-[20px] py-[20px] xl:pl-[30px] xl:pr-[20px] space-y-6">
       {/* Header Strip */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#EEEEEE] dark:border-[#282828]">
         <div>
