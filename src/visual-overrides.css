@@ -87,7 +87,7 @@
   line-height: 17.28px;
   display: inline-flex;
   align-content: center;
-  margin-left: 10px;
+  margin-left: 0;
 }
 .htlb-visual .holdings-search { width: 92px; }
 
@@ -112,7 +112,7 @@
 }
 
 /* 14 Holdings table header */
-.htlb-visual .holdings-table th { padding-top: 10px; padding-bottom: 10px; line-height: 18px; }
+.htlb-visual .holdings-table th { padding-top: 10px; padding-bottom: 10px; line-height: 18px; font-weight: 500; }
 
 /* 15 Holdings table body rows: ~44px rows via cell padding, not fixed heights */
 .htlb-visual .holdings-table tbody td { padding-top: 8px; padding-bottom: 8px; line-height: 22.4px; }
@@ -295,3 +295,7 @@ html:not(.dark) .htlb-visual .holdings-action-link:hover > svg:is(.lucide, .ui-i
 .htlb-visual .holdings-action-link svg.lucide { width: 14px; height: 14px; stroke-width: 1.6px; }
 /* Analytics mark: thick ring with a small centre */
 .htlb-visual .holdings-action-link svg.ui-icon { width: 12px; height: 12px; stroke-width: 3px; }
+
+/* Open Sans 500 is now loaded for the holdings table header. Keep every other
+   font-medium element at its previous rendered weight (400). */
+.htlb-visual .font-medium:not(th) { font-weight: 400; }
