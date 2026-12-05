@@ -232,30 +232,14 @@ html:not(.dark) .htlb-visual .watchlist-search-icon svg.lucide { color: #9b9b9b;
 html:not(.dark) .htlb-visual .watchlist-filter-btn:not(:hover) svg.lucide { color: #444444; }
 .htlb-visual .watchlist-filter-btn svg.lucide { width: 16px; height: 16px; }
 
-html:not(.dark) .htlb-visual .watchlist-scroll-content .watchlist-group-actions svg:is(.lucide, .ui-icon, [data-ui-icon]) {
-  color: #444444;
-}
-.htlb-visual .watchlist-scroll-content .watchlist-group-actions svg:is(.lucide, .ui-icon, [data-ui-icon]) {
-  width: 15px;
-  height: 15px;
-}
-html:not(.dark) .htlb-visual .watchlist-scroll-content .watchlist-group-actions :is(button, a):hover > svg {
-  color: #ff5722;
-}
 html:not(.dark) .htlb-visual .watchlist-scroll-content svg.change-arrow { color: inherit; }
 .htlb-visual .watchlist-scroll-content svg.change-arrow { width: 14px; height: 14px; }
 
-/* Left watchlist matched to the holdings reference screenshot */
+/* Left watchlist matched to the holdings reference screenshot
+   (group action icons: always visible, original size, muted #9B9B9B) */
+.htlb-visual .watchlist-group-header { padding-top: 4px; padding-bottom: 4px; min-height: 29px; }
 .htlb-visual .market-index-header { column-gap: 16px; }
 
-/* Group header: shorter bar; action icons appear on hover/focus (always shown on touch screens) */
-.htlb-visual .watchlist-group-header { padding-top: 4px; padding-bottom: 4px; min-height: 29px; }
-@media (hover: hover) {
-  .htlb-visual .watchlist-group:not(:hover):not(:focus-within) .watchlist-group-actions {
-    opacity: 0;
-  }
-  .htlb-visual .watchlist-group-actions { transition: opacity 0.15s ease; }
-}
 
 /* Row: arrow sits after the %, price right-aligned in its own column */
 .htlb-visual .watchlist-ltp {
