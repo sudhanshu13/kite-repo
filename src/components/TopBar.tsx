@@ -786,7 +786,7 @@ export function TopBar({
                 >
                   <span
                     aria-hidden="true"
-                    className="w-[24px] h-[24px] rounded-full bg-[#F2EBF9] dark:bg-[#2A2636] text-[#A27CD1] dark:text-[#B39DDB] text-[9.5px] font-medium inline-flex items-center justify-center shrink-0"
+                    className="header-avatar"
                   >
                     {initials}
                   </span>
