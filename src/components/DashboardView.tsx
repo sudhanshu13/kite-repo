@@ -157,7 +157,7 @@ export function DashboardView({
           <div className="space-y-8">
             {/* Greeting Header */}
             <div className="pb-5 border-b border-[#EEEEEE] dark:border-[#282828]">
-              <h1 className="text-[19px] font-normal text-[#444444] dark:text-[#E0E0E0] tracking-[-0.015em]">
+              <h1 className="text-[24px] font-semibold text-[#444444] dark:text-[#E0E0E0] tracking-[-0.015em]">
                 Hi, {portfolio.userName.split(' ')[0]}
               </h1>
             </div>
@@ -173,7 +173,7 @@ export function DashboardView({
 
                 <div className="flex flex-wrap items-start gap-x-7 gap-y-4">
                   <div className="min-w-[168px]">
-                    <div className="text-[32px] leading-[1.15] font-light tabular-nums text-[#444444] dark:text-[#F0F0F0] tracking-[-0.02em]">
+                    <div className="text-[42px] leading-[1.15] font-light tabular-nums text-[#444444] dark:text-[#F0F0F0] tracking-[-0.02em]">
                       <span title={formatINR(portfolio.availableCash)}>{formatCompact(portfolio.availableCash)}</span>
                     </div>
                     <div className="text-[12px] text-[#9B9B9B] mt-2">Margin available</div>
@@ -215,7 +215,7 @@ export function DashboardView({
 
                 <div className="flex flex-wrap items-start gap-x-7 gap-y-4">
                   <div className="min-w-[168px]">
-                    <div className="text-[32px] leading-[1.15] font-light tabular-nums text-[#444444] dark:text-[#F0F0F0] tracking-[-0.02em]">
+                    <div className="text-[42px] leading-[1.15] font-light tabular-nums text-[#444444] dark:text-[#F0F0F0] tracking-[-0.02em]">
                       0
                     </div>
                     <div className="text-[12px] text-[#9B9B9B] mt-2">Margin available</div>
