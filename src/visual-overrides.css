@@ -226,10 +226,10 @@ html:not(.dark) .htlb-visual .watchlist-scroll-content :is(button, a):hover > sv
 }
 html:not(.dark) .htlb-visual .watchlist-search-icon svg.lucide { color: #9b9b9b; }
 .htlb-visual .watchlist-search-icon svg.lucide { width: 12px; height: 12px; }
-.htlb-visual .watchlist-search-input { padding-left: 8px; padding-right: 8px; margin: 0 6px; }
+.htlb-visual .watchlist-search-input { padding-left: 8px; padding-right: 8px; margin: 0 6px 0 12px; }
 .htlb-visual .watchlist-search-input::placeholder { color: #9b9b9b; }
-html:not(.dark) .htlb-visual .watchlist-filter-btn:not(:hover) svg.lucide { color: #eeeeee; }
-.htlb-visual .watchlist-filter-btn:not(:hover) svg.lucide { color: #eeeeee; }
+html:not(.dark) .htlb-visual .watchlist-filter-btn:not(:hover) svg.lucide { color: #aea6a6; }
+.htlb-visual .watchlist-filter-btn:not(:hover) svg.lucide { color: #aea6a6; }
 /* No divider between the Ctrl+K badge and the settings button */
 .htlb-visual .watchlist-filter-btn { border-left: 0; }
 /* Small vertical divider right after the search magnifier */
