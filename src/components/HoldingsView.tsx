@@ -822,12 +822,12 @@ export function HoldingsView({
                       {formatIndianSigned(totals.totalPnl)}
                     </td>
                     <td
-                      className={`net-change-percent py-[10px] px-[6px] xl:px-[10px] text-right text-[11.5px] whitespace-nowrap ${getWorkspaceChangeColorClass(totals.totalPnlPct)}`}
+                      className={`net-change-percent py-[10px] px-[6px] xl:px-[10px] text-right text-[14px] whitespace-nowrap ${getWorkspaceChangeColorClass(totals.totalPnlPct)}`}
                     >
                       {totals.totalPnlPct >= 0 ? '+' : ''}
                       {totals.totalPnlPct.toFixed(2)}%
                     </td>
-                    <td className="py-[10px] px-[6px] xl:px-[10px] text-right text-[11.5px] whitespace-nowrap">
+                    <td className="py-[10px] px-[6px] xl:px-[10px] text-right text-[14px] whitespace-nowrap">
                       <span className="text-[var(--color-text-default)]">
                         {formatIndianSigned(totals.dayPnl)}
                       </span>{' '}
