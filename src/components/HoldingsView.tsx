@@ -9,19 +9,12 @@ import {
   Trash2,
   TrendingDown,
   Users,
+  ChartPie,
   X,
 } from 'lucide-react';
 import { computeHoldingMetrics, computeHoldingsTotals } from '../../shared/portfolioMath.ts';
 import type { Holding, MarketQuote, OrderSide } from '../../shared/types.ts';
 import { formatPrice, getWorkspaceChangeColorClass } from '../utils/format.ts';
-
-function KiteConsoleAnalyticsIcon({ className = 'w-3 h-3' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 16 16" fill="none" className={`ui-icon ${className ?? ''}`} aria-hidden="true">
-      <circle cx="8" cy="8" r="5" stroke="currentColor" strokeWidth="3.4" />
-    </svg>
-  );
-}
 
 type HoldingTab = 'all' | 'equity' | 'mutual_funds';
 type BarMode = 'current' | 'invested' | 'pnl';
@@ -537,7 +530,7 @@ export function HoldingsView({
               onClick={() => setAnalyticsOpen(true)}
               className="holdings-action-link inline-flex items-center gap-[5px] text-[var(--color-text-4)] hover:text-[#FF5722] active:text-[#FF5722] transition-colors cursor-pointer"
             >
-              <KiteConsoleAnalyticsIcon className="w-3 h-3" />
+              <ChartPie className="w-3.5 h-3.5" />
               <span>Analytics</span>
             </button>
 
