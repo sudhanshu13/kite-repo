@@ -545,7 +545,7 @@ export function MarketWatch({
     >
       {/* Top Bordered Search Box (.marketwatch-top / .omnisearch) */}
       <div ref={searchContainerRef} className="relative px-[10px] pt-[15px] pb-0">
-        <div className="flex items-center h-[38px] bg-[var(--color-bg-default)] border border-[var(--color-border-default)] rounded-[3px] focus-within:border-[var(--color-border-6)]">
+        <div className="watchlist-search-field flex items-center h-[38px] bg-[var(--color-bg-default)] border border-[var(--color-border-default)] rounded-[3px] focus-within:border-[var(--color-border-6)]">
           <div className="pl-3 pr-1.5 h-full flex items-center justify-center text-[#9B9B9B] shrink-0">
             <Search className="w-3.5 h-3.5" />
           </div>
@@ -797,7 +797,7 @@ export function MarketWatch({
       </div>
 
       {/* Watchlist Count & "+ New group" Bar (.watch-info-wrapper-top) */}
-      <div className="px-[10px] py-[8px] flex items-center justify-between text-[11px] font-normal">
+      <div className="watchlist-group-heading px-[10px] py-[8px] flex items-center justify-between text-[11px] font-normal">
         <span className="text-[var(--color-text-1)] tabular-nums">
           {activeWatchlistId} ({activeTokens.length} / 250)
         </span>
@@ -852,7 +852,7 @@ export function MarketWatch({
       )}
 
       {/* Grouped Watchlist Boxes (.marketwatch-content / .items-wrapper) */}
-      <div className="flex-1 overflow-y-auto px-[10px] pb-[10px] space-y-[15px]">
+      <div className="watchlist-scroll-content flex-1 overflow-y-auto px-[10px] pb-[10px] space-y-[15px]">
         {(maximizedGroupId && groups.some((g) => g.id === maximizedGroupId)
           ? groups.filter((g) => g.id === maximizedGroupId)
           : groups
@@ -1356,7 +1356,7 @@ export function MarketWatch({
       <div
         role="tablist"
         aria-label="Watchlist groups"
-        className="border-t border-[var(--color-border-default)] bg-[var(--color-bg-default)] flex items-center justify-between shrink-0"
+        className="watchlist-footer border-t border-[var(--color-border-default)] bg-[var(--color-bg-default)] flex items-center justify-between shrink-0"
       >
         <div className="flex flex-1 items-center">
           {['1', '2', '3', '4', '5', '6', '7'].map((id) => {
@@ -1393,9 +1393,12 @@ export function MarketWatch({
           onClick={() => setCreatingGroup((prev) => !prev)}
           aria-label="Manage watchlist groups"
           title="New watchlist group"
-          className="px-[20px] py-[10px] flex items-center justify-center text-[var(--color-text-1)] hover:text-[#FF5722] transition-colors cursor-pointer"
+          className="manage-watchlists px-[20px] py-[10px] flex items-center justify-center text-[var(--color-text-1)] hover:text-[#FF5722] transition-colors cursor-pointer"
         >
-          <Layers className="w-3.5 h-3.5" />
+          <span className="icon-wrapper">
+            <Layers className="w-3.5 h-3.5" />
+            <Plus className="manage-plus" aria-hidden="true" />
+          </span>
         </button>
       </div>
     </aside>

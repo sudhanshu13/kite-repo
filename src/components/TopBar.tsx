@@ -278,7 +278,7 @@ export function TopBar({
         {/* Left Zone: Indices aligned over MarketWatch rail (.header-left / .pinned-instruments) */}
         <div
           data-testid="top-indices-rail"
-          className="hidden lg:flex items-center justify-between gap-2 kite-header-left shrink-0 h-full px-[12px] min-[1366px]:px-[15px] overflow-hidden font-semibold"
+          className="market-index-header hidden lg:flex items-center justify-between gap-2 kite-header-left shrink-0 h-full px-[12px] min-[1366px]:px-[15px] overflow-hidden font-semibold"
         >
           <div
             data-testid="index-nifty"
@@ -346,7 +346,7 @@ export function TopBar({
                 aria-expanded={openMenu === 'workspace'}
                 aria-haspopup="menu"
                 aria-label="Select workspace"
-                className="h-full hidden xl:flex w-[112px] min-[1366px]:w-[150px] pl-[10px] pr-[6px] items-center justify-between gap-2 text-[11px] font-normal text-[var(--color-text-default)] hover:bg-[var(--color-bg-1)] cursor-pointer transition-colors"
+                className="header-control h-full hidden xl:flex w-[112px] min-[1366px]:w-[150px] pl-[10px] pr-[6px] items-center justify-between gap-2 text-[11px] font-normal text-[var(--color-text-default)] hover:bg-[var(--color-bg-1)] cursor-pointer transition-colors"
               >
                 <span className="truncate">{activeWorkspace?.name ?? 'Default'}</span>
                 <ChevronDown
@@ -782,7 +782,7 @@ export function TopBar({
                   aria-expanded={openMenu === 'profile'}
                   aria-haspopup="menu"
                   aria-label="User profile menu"
-                  className="flex items-center gap-2 py-1 pl-1 pr-0.5 rounded hover:text-[#FF5722] transition-colors cursor-pointer group"
+                  className="header-profile-control flex items-center gap-2 py-1 pl-1 pr-0.5 rounded hover:text-[#FF5722] transition-colors cursor-pointer group"
                 >
                   <span
                     aria-hidden="true"

@@ -911,7 +911,7 @@ export default function App() {
     workspaces.find((w) => w.id === activeWorkspaceId) ?? DEFAULT_WORKSPACE;
 
   return (
-    <div className="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col bg-[var(--color-bg-body)] text-[var(--color-text-default)]">
+    <div className="htlb-visual min-h-screen lg:h-screen lg:overflow-hidden flex flex-col bg-[var(--color-bg-body)] text-[var(--color-text-default)]">
       <TopBar
         user={user}
         activeTab={resolvedTab}

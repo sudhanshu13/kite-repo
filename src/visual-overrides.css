@@ -1,0 +1,163 @@
+/*
+ * visual-overrides.css — design correction guide (19 points).
+ * Styling only, loaded after index.css and scoped to the .htlb-visual app root.
+ * To roll back, remove the import in main.tsx. No data, APIs or logic depend on it.
+ * Plain (unlayered) rules here win over Tailwind utility classes by design.
+ */
+
+/* 01 Market index header: indices sit together instead of SENSEX pushed right */
+.htlb-visual .market-index-header {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  column-gap: 22px;
+  border-right: 1px solid #eee;
+}
+.dark .htlb-visual .market-index-header { border-right-color: var(--color-border-default); }
+
+/* 02 Header workspace dropdown (the child control, not the 44px header) */
+.htlb-visual .header-control {
+  box-sizing: border-box;
+  width: 150px;
+  padding: 5px 6px 5px 10px;
+  gap: 8px;
+  border-radius: 4px;
+  text-align: left;
+}
+
+/* 03 Numerical value alignment: target element not identified in this app (see notes) */
+.htlb-visual .terminal-numeric-value { text-align: right; }
+
+/* 04 Header profile control */
+.htlb-visual .header-profile-control {
+  font-size: 12px;
+  line-height: 12px;
+  height: 44px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  text-align: start;
+  gap: 10px;
+  border-radius: 3px;
+}
+
+/* 05 Sidebar boundary and main inset: measured equal to reference at 1440px, no change */
+
+/* 06 Watchlist search field */
+.htlb-visual .watchlist-search-field {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  height: 41px;
+  font-size: 12px;
+  line-height: 19.2px;
+}
+.htlb-visual .watchlist-search-field input {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+/* 07 Watchlist group heading: caption sits lower, link on the same baseline */
+.htlb-visual .watchlist-group-heading {
+  padding-top: 14px;
+  padding-bottom: 8px;
+  align-items: baseline;
+  line-height: 16px;
+}
+
+/* 08 Watchlist scroll wrapper: no side/bottom padding; rows keep their own */
+.htlb-visual .watchlist-scroll-content {
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+/* The group cards keep the reference 10px inset themselves, so the wrapper can stay padding-free. */
+.htlb-visual .watchlist-scroll-content > * { margin-inline: 10px; }
+.htlb-visual .watchlist-scroll-content > :last-child { margin-bottom: 10px; }
+
+/* 10 Holdings title and filter */
+.htlb-visual .holdings-title-group h1 { margin-right: 0; line-height: 1.2; }
+.htlb-visual .holdings-title-group .relative { margin-left: 12px; }
+.htlb-visual .holdings-filter { height: 28px; min-width: 112px; padding-left: 10px; }
+
+/* 11 Holdings action links and search */
+.htlb-visual .holdings-action-link {
+  font-size: 10.8px;
+  line-height: 17.28px;
+  display: inline-flex;
+  align-content: center;
+  margin-left: 10px;
+}
+.htlb-visual .holdings-search { width: 92px; }
+
+/* 12 Holdings summary labels: tighter label line box so values sit higher */
+.htlb-visual .summary-grid { padding-top: 16px; }
+.htlb-visual .summary-label { line-height: 14px; margin-bottom: 4px; }
+
+/* 13 Holdings summary values */
+.htlb-visual .holdings-summary-value {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: normal;
+  display: inline-block;
+  position: relative;
+  margin: 0 0 10px;
+  padding: 0;
+}
+.htlb-visual .holdings-summary-value .amount-integer {
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+/* 14 Holdings table header */
+.htlb-visual .holdings-table th { padding-top: 10px; padding-bottom: 10px; line-height: 18px; }
+
+/* 15 Holdings table body rows: ~44px rows via cell padding, not fixed heights */
+.htlb-visual .holdings-table tbody td { padding-top: 8px; padding-bottom: 8px; line-height: 22.4px; }
+
+/* 16 Holdings total row, Net chg. cell */
+.htlb-visual .holdings-total-row .net-change-percent {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 22.4px;
+  padding: 10px 12px 10px 0;
+  text-align: right;
+  vertical-align: middle;
+}
+
+/* 17 Holdings chart bar */
+.htlb-visual .holdings-chart-bar { height: 80px; position: relative; top: 0; left: 0; }
+.htlb-visual .holdings-chart-bar > .chart-segment { height: 100%; }
+
+/* 18 Chart footer and radio controls */
+.htlb-visual .chart-footer { padding-top: 8px; padding-bottom: 8px; line-height: 20px; }
+.htlb-visual .chart-radio-group { gap: 16px; }
+.htlb-visual .chart-radio-group input[type='radio'] { width: 12px; height: 12px; margin: 0; }
+
+/* 19 Watchlist footer manage control */
+.htlb-visual .watchlist-footer .manage-watchlists {
+  min-height: 40.8px;
+  color: #444444;
+  position: relative;
+  text-align: start;
+}
+.dark .htlb-visual .watchlist-footer .manage-watchlists { color: var(--color-text-default); }
+.htlb-visual .watchlist-footer .manage-watchlists:hover { color: #ff5722; }
+.htlb-visual .watchlist-footer .manage-watchlists .icon-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 18.1875px;
+  height: 20.7969px;
+}
+.htlb-visual .watchlist-footer .manage-watchlists .manage-plus {
+  position: absolute;
+  top: -3px;
+  right: -7px;
+  width: 9px;
+  height: 9px;
+  stroke-width: 2.5;
+}
