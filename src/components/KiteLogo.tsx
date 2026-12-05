@@ -6,17 +6,11 @@ interface KiteLogoProps {
 }
 
 function Mark({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" role="img" aria-label="Trading Terminal" className={className}>
-      <rect width="32" height="32" rx="7" fill="#FF5722" />
-      <polyline
-        points="6,22 13,15 18,19 26,10"
-        fill="none"
-        stroke="#FFFFFF"
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+ return (
+    <svg viewBox="0 0 90 60" role="img" aria-label="Trading Terminal" className={className}>
+      <title>Trade</title>
+      <polygon fill="#f6461a" points="30 0 0 30 30 60 60 30 90 0 30 0" />
+      <polygon fill="#db342c" points="30 60 60 30 90 60 30 60" />
     </svg>
   );
 }
