@@ -259,3 +259,6 @@ html:not(.dark) .htlb-visual .watchlist-scroll-content .watchlist-group-actions 
 html:not(.dark) .htlb-visual .watchlist-scroll-content .watchlist-group-actions :is(button, a):hover > svg {
   color: #ff5722;
 }
+
+/* "Go to terminal" grid icon in the header */
+html:not(.dark) .htlb-visual .terminal-toggle[aria-label="Go to terminal"]:not(:hover) svg[data-ui-icon] { color: #b6b6b6; }

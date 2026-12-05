@@ -361,7 +361,7 @@ export function TopBar({
                 onClick={() => onToggleTerminal()}
                 aria-label={terminalMode ? 'Exit terminal' : 'Go to terminal'}
                 title={terminalMode ? 'Exit terminal' : 'Go to terminal'}
-                className={`group relative h-full px-[10px] xl:border-l border-[var(--color-border-default)] flex items-center justify-center transition-colors cursor-pointer ${
+                className={`terminal-toggle group relative h-full px-[10px] xl:border-l border-[var(--color-border-default)] flex items-center justify-center transition-colors cursor-pointer ${
                   terminalMode
                     ? 'bg-[#FFF5F2] dark:bg-[#2C1D18] text-[#FF5722]'
                     : 'bg-[var(--color-bg-1)] text-[var(--color-text-1)] hover:text-[#FF5722]'
