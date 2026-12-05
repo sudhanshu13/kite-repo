@@ -299,3 +299,9 @@ html:not(.dark) .htlb-visual .holdings-action-link:hover > svg:is(.lucide, .ui-i
 /* Open Sans 500 is now loaded for the holdings table header. Keep every other
    font-medium element at its previous rendered weight (400). */
 .htlb-visual .font-medium:not(th) { font-weight: 400; }
+
+/* Holdings table body: regular (400) text overridden to 500 */
+.htlb-visual .holdings-table tbody td,
+.htlb-visual .holdings-table tbody td :is(span, div, a, button, .font-medium) {
+  font-weight: 500;
+}
