@@ -305,3 +305,7 @@ html:not(.dark) .htlb-visual .holdings-action-link:hover > svg:is(.lucide, .ui-i
 .htlb-visual .holdings-table tbody td :is(span, div, a, button, .font-medium) {
   font-weight: 500;
 }
+
+/* Holdings toolbar links: weight 500 */
+.htlb-visual .holdings-action-link,
+.htlb-visual .holdings-action-link span { font-weight: 500; }
