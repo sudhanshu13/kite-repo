@@ -216,3 +216,31 @@ html:not(.dark) .htlb-visual .watchlist-scroll-content :is(button, a):hover > sv
   font-weight: 500;
   color: rgb(156, 39, 176);
 }
+
+/* Watchlist panel icons, matched to the reference screenshot:
+   search magnifier small and muted in its own cell, filter + group-header actions dark,
+   briefcase muted, row change arrows follow the price colour. */
+.htlb-visual .watchlist-search-icon {
+  padding: 0 12px;
+  border-right: 1px solid var(--color-border-default);
+  height: 60%;
+}
+html:not(.dark) .htlb-visual .watchlist-search-icon svg.lucide { color: #9b9b9b; }
+.htlb-visual .watchlist-search-icon svg.lucide { width: 12px; height: 12px; }
+.htlb-visual .watchlist-search-input { padding-left: 14px; padding-right: 10px; }
+.htlb-visual .watchlist-search-input::placeholder { color: #9b9b9b; }
+html:not(.dark) .htlb-visual .watchlist-filter-btn:not(:hover) svg.lucide { color: #444444; }
+.htlb-visual .watchlist-filter-btn svg.lucide { width: 16px; height: 16px; }
+
+html:not(.dark) .htlb-visual .watchlist-scroll-content .watchlist-group-actions svg:is(.lucide, .ui-icon, [data-ui-icon]) {
+  color: #444444;
+}
+.htlb-visual .watchlist-scroll-content .watchlist-group-actions svg:is(.lucide, .ui-icon, [data-ui-icon]) {
+  width: 15px;
+  height: 15px;
+}
+html:not(.dark) .htlb-visual .watchlist-scroll-content .watchlist-group-actions :is(button, a):hover > svg {
+  color: #ff5722;
+}
+html:not(.dark) .htlb-visual .watchlist-scroll-content svg.change-arrow { color: inherit; }
+.htlb-visual .watchlist-scroll-content svg.change-arrow { width: 14px; height: 14px; }

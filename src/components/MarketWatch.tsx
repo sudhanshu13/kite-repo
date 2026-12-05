@@ -546,7 +546,7 @@ export function MarketWatch({
       {/* Top Bordered Search Box (.marketwatch-top / .omnisearch) */}
       <div ref={searchContainerRef} className="relative px-[10px] pt-[15px] pb-0">
         <div className="watchlist-search-field flex items-center h-[38px] bg-[var(--color-bg-default)] border border-[var(--color-border-default)] rounded-[3px] focus-within:border-[var(--color-border-6)]">
-          <div className="pl-3 pr-1.5 h-full flex items-center justify-center text-[#9B9B9B] shrink-0">
+          <div className="watchlist-search-icon pl-3 pr-1.5 h-full flex items-center justify-center text-[#9B9B9B] shrink-0">
             <Search className="w-3.5 h-3.5" />
           </div>
 
@@ -561,7 +561,7 @@ export function MarketWatch({
               setSearchFocused(true);
             }}
             placeholder="Search eg: infy bse, nifty fut, index fund, et"
-            className="flex-1 min-w-0 pr-2 text-[12px] bg-transparent focus:outline-none text-[#444444] dark:text-[#E0E0E0] placeholder:text-[#9B9B9B]"
+            className="watchlist-search-input flex-1 min-w-0 pr-2 text-[12px] bg-transparent focus:outline-none text-[#444444] dark:text-[#E0E0E0] placeholder:text-[#9B9B9B]"
           />
 
           {searchQuery ? (
@@ -589,7 +589,7 @@ export function MarketWatch({
               aria-label="Watchlist sort and display settings"
               aria-expanded={settingsOpen}
               title="Watchlist settings"
-              className={`w-9 h-full flex items-center justify-center border-l border-[#F0F0F0] dark:border-[#2A2A2A] transition-colors cursor-pointer ${
+              className={`watchlist-filter-btn w-9 h-full flex items-center justify-center border-l border-[#F0F0F0] dark:border-[#2A2A2A] transition-colors cursor-pointer ${
                 settingsOpen
                   ? 'text-[#FF5722] bg-[#FFF5F2] dark:bg-[#261D1A]'
                   : 'text-[#9B9B9B] hover:text-[#444444] dark:hover:text-[#E0E0E0]'
@@ -930,7 +930,7 @@ export function MarketWatch({
                 {!isEditing && (
                   <div
                     data-testid="mw-group-actions"
-                    className="flex items-center gap-3 shrink-0"
+                    className="watchlist-group-actions flex items-center gap-3 shrink-0"
                   >
                     <button
                       type="button"
@@ -1172,9 +1172,9 @@ export function MarketWatch({
                               </span>
                               <span className={`flex items-center gap-[5px] pl-[5px] text-[13px] font-normal min-w-[65px] justify-end ${changeColor}`}>
                                 {q.change >= 0 ? (
-                                  <ChevronUp className="w-3 h-3 stroke-[1.75] shrink-0" />
+                                  <ChevronUp className="change-arrow w-3 h-3 stroke-[1.75] shrink-0" />
                                 ) : (
-                                  <ChevronDown className="w-3 h-3 stroke-[1.75] shrink-0" />
+                                  <ChevronDown className="change-arrow w-3 h-3 stroke-[1.75] shrink-0" />
                                 )}
                                 <span>{q.ltp.toFixed(2)}</span>
                               </span>
