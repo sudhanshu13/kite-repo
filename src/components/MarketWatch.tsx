@@ -577,7 +577,7 @@ export function MarketWatch({
               <X className="w-3.5 h-3.5" />
             </button>
           ) : (
-            <kbd className="mr-2 px-2 py-0.5 text-[10.5px] font-sans text-[#888888] dark:text-[#A0A0A0] bg-[#F7F7F7] dark:bg-[#252525] border border-[#EAEAEA] dark:border-[#343434] rounded-[3px] shrink-0 select-none">
+            <kbd className="mr-2 px-2 py-0.5 text-[10.5px] font-sans text-[#9B9B9B] dark:text-[#A0A0A0] bg-[#F7F7F7] dark:bg-[#252525] border border-[#EAEAEA] dark:border-[#343434] rounded-[3px] shrink-0 select-none">
               Ctrl + K
             </kbd>
           )}
@@ -592,7 +592,7 @@ export function MarketWatch({
               className={`w-9 h-full flex items-center justify-center border-l border-[#F0F0F0] dark:border-[#2A2A2A] transition-colors cursor-pointer ${
                 settingsOpen
                   ? 'text-[#FF5722] bg-[#FFF5F2] dark:bg-[#261D1A]'
-                  : 'text-[#888888] hover:text-[#444444] dark:hover:text-[#E0E0E0]'
+                  : 'text-[#9B9B9B] hover:text-[#444444] dark:hover:text-[#E0E0E0]'
               }`}
             >
               <SlidersVertical className="w-3.5 h-3.5" />
@@ -710,7 +710,7 @@ export function MarketWatch({
                         ? 'bg-[#FDECEC] text-[#DF514C] dark:bg-[#351B1B] dark:text-[#F87171]'
                         : inst.instrumentType === 'FUT'
                           ? 'bg-[#EFF6FF] text-[#4184F3] dark:bg-[#1D2B3D] dark:text-[#60A5FA]'
-                          : 'bg-[#F3F4F6] text-[#888888] dark:bg-[#262626] dark:text-[#A0A0A0]';
+                          : 'bg-[#F3F4F6] text-[#9B9B9B] dark:bg-[#262626] dark:text-[#A0A0A0]';
                   return (
                     <div
                       key={inst.token}
@@ -902,7 +902,7 @@ export function MarketWatch({
                       }}
                       aria-label="Cancel rename"
                       title="Cancel"
-                      className="p-0.5 text-[#888888] hover:text-[#FF5722] cursor-pointer"
+                      className="p-0.5 text-[#9B9B9B] hover:text-[#FF5722] cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -937,7 +937,7 @@ export function MarketWatch({
                       onClick={() => toggleGroupCollapse(group.id)}
                       title={isCollapsed ? `Expand ${group.name}` : `Collapse ${group.name}`}
                       aria-label={isCollapsed ? `Expand ${group.name}` : `Collapse ${group.name}`}
-                      className="p-0.5 text-[#7A7A7A] dark:text-[#9A9A9A] hover:text-[#FF5722] transition-colors cursor-pointer"
+                      className="p-0.5 text-[#9B9B9B] dark:text-[#9A9A9A] hover:text-[#FF5722] transition-colors cursor-pointer"
                     >
                       <KiteGroupChevronIcon collapsed={isCollapsed} />
                     </button>
@@ -950,7 +950,7 @@ export function MarketWatch({
                       className={`p-0.5 transition-colors cursor-pointer ${
                         isMaximized
                           ? 'text-[#FF5722]'
-                          : 'text-[#7A7A7A] dark:text-[#9A9A9A] hover:text-[#FF5722]'
+                          : 'text-[#9B9B9B] dark:text-[#9A9A9A] hover:text-[#FF5722]'
                       }`}
                     >
                       <KiteGroupMaximizeIcon maximized={isMaximized} />
@@ -961,7 +961,7 @@ export function MarketWatch({
                       onClick={() => handleStartEditGroup(group)}
                       title={`Edit ${group.name} group`}
                       aria-label={`Edit ${group.name} group`}
-                      className="p-0.5 text-[#7A7A7A] dark:text-[#9A9A9A] hover:text-[#FF5722] transition-colors cursor-pointer"
+                      className="p-0.5 text-[#9B9B9B] dark:text-[#9A9A9A] hover:text-[#FF5722] transition-colors cursor-pointer"
                     >
                       <KiteGroupEditIcon />
                     </button>
@@ -979,7 +979,7 @@ export function MarketWatch({
                         className={`p-0.5 transition-colors cursor-pointer ${
                           isMenuOpen
                             ? 'text-[#FF5722]'
-                            : 'text-[#7A7A7A] dark:text-[#9A9A9A] hover:text-[#FF5722]'
+                            : 'text-[#9B9B9B] dark:text-[#9A9A9A] hover:text-[#FF5722]'
                         }`}
                       >
                         <KiteGroupMoreIcon />
@@ -1257,7 +1257,7 @@ export function MarketWatch({
                           {/* Inline Move-to-Group Picker */}
                           {movingToken === token && (
                             <div className="px-3.5 py-2 bg-[#FAF7F2] dark:bg-[#1E1C19] border-t border-[#EFEFEF] dark:border-[#2B2B2B] flex flex-wrap items-center gap-1.5 text-[11px]">
-                              <span className="text-[#888888]">Move to:</span>
+                              <span className="text-[#9B9B9B]">Move to:</span>
                               {groups
                                 .filter((g) => g.id !== group.id)
                                 .map((dest) => (

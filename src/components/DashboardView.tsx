@@ -251,7 +251,7 @@ export function DashboardView({
                 {portfolio.holdings.length === 0 ? (
                   <div className="py-10 flex flex-col items-center justify-center text-center max-w-md mx-auto">
                     <Briefcase className="w-16 h-16 text-[#D8D8D8] dark:text-[#3A3A3A] stroke-[1.1]" />
-                    <p className="text-[13.5px] text-[#888888] dark:text-[#9A9A9A] mt-5 leading-relaxed">
+                    <p className="text-[13.5px] text-[#9B9B9B] dark:text-[#9A9A9A] mt-5 leading-relaxed">
                       You don&apos;t have any stocks in your DEMAT yet. Get started with
                       absolutely free equity investments.
                     </p>

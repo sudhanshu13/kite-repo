@@ -302,7 +302,7 @@ export function StockScreenerView({
                 </option>
               ))}
             </select>
-            <ChevronDown className="w-3.5 h-3.5 text-[#888888] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <ChevronDown className="w-3.5 h-3.5 text-[#9B9B9B] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
 
           {/* Filters Button & Popover */}
@@ -331,7 +331,7 @@ export function StockScreenerView({
                 <div>
                   <label
                     htmlFor="screener-sector-filter"
-                    className="block text-[11px] text-[#888888] mb-1"
+                    className="block text-[11px] text-[#9B9B9B] mb-1"
                   >
                     Sector
                   </label>
@@ -354,7 +354,7 @@ export function StockScreenerView({
                 </div>
 
                 <div>
-                  <span className="block text-[11px] text-[#888888] mb-1">Day performance</span>
+                  <span className="block text-[11px] text-[#9B9B9B] mb-1">Day performance</span>
                   <div className="grid grid-cols-3 gap-1">
                     {(
                       [
@@ -385,7 +385,7 @@ export function StockScreenerView({
                 <div>
                   <label
                     htmlFor="screener-max-pe"
-                    className="block text-[11px] text-[#888888] mb-1"
+                    className="block text-[11px] text-[#9B9B9B] mb-1"
                   >
                     Max P/E Ratio
                   </label>
@@ -654,7 +654,7 @@ export function StockScreenerView({
 
       {/* Bottom Pagination Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 pt-1 text-[12px] text-[#666666] dark:text-[#A0A0A0]">
-        <div className="tabular-nums text-[#888888]">
+        <div className="tabular-nums text-[#9B9B9B]">
           Showing {startIdx}-{endIdx} of {filteredRows.length}
         </div>
 
