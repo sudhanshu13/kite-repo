@@ -32,7 +32,7 @@ export function OrdersView({ orders, onCancelOrder }: OrdersViewProps) {
   }
 
   return (
-    <div className="p-5 lg:p-8 max-w-6xl space-y-8">
+    <div className="px-[20px] py-[20px] xl:pl-[30px] xl:pr-[20px] space-y-8">
       {/* Open Orders */}
       <section aria-labelledby="open-orders-heading">
         <h1
@@ -43,7 +43,7 @@ export function OrdersView({ orders, onCancelOrder }: OrdersViewProps) {
         </h1>
 
         {openOrders.length === 0 ? (
-          <div className="py-8 px-4 text-center border border-[#EEEEEE] dark:border-[#282828] bg-white dark:bg-[#181818] rounded text-xs text-[#9B9B9B]">
+          <div className="py-10 px-4 text-center text-[13px] text-[#9B9B9B]">
             No pending limit or stop-loss orders. Place a LIMIT or SL order from the Marketwatch to test automated tick matching.
           </div>
         ) : (
@@ -81,7 +81,7 @@ export function OrdersView({ orders, onCancelOrder }: OrdersViewProps) {
                         {o.orderType}
                       </span>
                     </td>
-                    <td className="py-2.5 px-3 text-[#444444] dark:text-[#E0E0E0]">
+                    <td className="py-2.5 px-3 whitespace-nowrap text-[#444444] dark:text-[#E0E0E0]">
                       {o.symbol}{' '}
                       <span className="text-[10px] text-[#9B9B9B]">{o.exchange}</span>
                     </td>
@@ -128,7 +128,7 @@ export function OrdersView({ orders, onCancelOrder }: OrdersViewProps) {
         </h2>
 
         {completedOrders.length === 0 ? (
-          <div className="py-8 px-4 text-center border border-[#EEEEEE] dark:border-[#282828] bg-white dark:bg-[#181818] rounded text-xs text-[#9B9B9B]">
+          <div className="py-10 px-4 text-center text-[13px] text-[#9B9B9B]">
             No executed paper orders yet. Hover any symbol in the Marketwatch and click B or S to place a simulated trade.
           </div>
         ) : (
@@ -166,7 +166,7 @@ export function OrdersView({ orders, onCancelOrder }: OrdersViewProps) {
                         {o.orderType}
                       </span>
                     </td>
-                    <td className="py-2.5 px-3 text-[#444444] dark:text-[#E0E0E0]">
+                    <td className="py-2.5 px-3 whitespace-nowrap text-[#444444] dark:text-[#E0E0E0]">
                       {o.symbol}{' '}
                       <span className="text-[10px] text-[#9B9B9B]">{o.exchange}</span>
                     </td>

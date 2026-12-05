@@ -211,10 +211,10 @@ export function BidsView({ onNotify }: BidsViewProps) {
   }
 
   return (
-    <div className="p-5 lg:p-9 max-w-[1100px] space-y-6">
-      {/* Sub-navigation bar matching Kite Bids */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#EEEEEE] dark:border-[#282828]">
-        <div className="flex items-center gap-6 overflow-x-auto">
+    <div className="w-full">
+      {/* Sub-navigation bar (same page-nav as Dashboard / Holdings) */}
+      <div className="px-[10px] lg:px-[20px] xl:px-[35px] flex flex-col sm:flex-row sm:items-center justify-between gap-x-3 border-b border-[var(--color-border-default)]">
+        <div className="flex items-center overflow-x-auto">
           {(
             [
               ['ipo', 'IPO'],
@@ -229,23 +229,20 @@ export function BidsView({ onNotify }: BidsViewProps) {
                 key={id}
                 type="button"
                 onClick={() => setSubTab(id)}
-                className={`relative pb-3 text-[13px] whitespace-nowrap cursor-pointer transition-colors ${
+                className={`relative px-[16px] py-[14px] text-[12px] leading-none whitespace-nowrap cursor-pointer transition-colors border-b-2 ${
                   active
-                    ? 'text-[#FF5722] font-medium'
-                    : 'text-[#666666] dark:text-[#A0A0A0] hover:text-[#FF5722] dark:hover:text-[#FF5722]'
+                    ? 'text-[#FF5722] font-bold border-[#FF5722]'
+                    : 'text-[var(--color-text-default)] font-normal border-transparent hover:text-[#FF5722] hover:border-[#FF5722]'
                 }`}
               >
                 {label}
-                {active && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#FF5722]" />
-                )}
               </button>
             );
           })}
         </div>
 
         {(subTab === 'ipo' || subTab === 'gsec') && (
-          <div className="relative pb-2 sm:pb-2.5 w-full sm:w-56">
+          <div className="relative pb-2 sm:pb-0 w-full sm:w-56">
             <Search className="w-3.5 h-3.5 text-[#9B9B9B] absolute left-2.5 top-2" />
             <input
               type="text"
@@ -258,6 +255,7 @@ export function BidsView({ onNotify }: BidsViewProps) {
         )}
       </div>
 
+      <div className="px-[20px] py-[20px] xl:pl-[30px] xl:pr-[20px] space-y-6">
       {/* IPO Table */}
       {subTab === 'ipo' && (
         <div className="space-y-6">
@@ -593,6 +591,7 @@ export function BidsView({ onNotify }: BidsViewProps) {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }
