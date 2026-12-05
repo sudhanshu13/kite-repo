@@ -309,4 +309,4 @@ html:not(.dark) .htlb-visual .holdings-action-link:hover > svg:is(.lucide, .ui-i
 /* Holdings toolbar links: 10.8px, weight 400 */
 .htlb-visual .holdings-action-link,
 .htlb-visual .holdings-action-link span { font-size: 10.8px; font-weight: 400; }
-.htlb-visual .holdings-action-link svg.donut-chart-icon { width: 14px; height: 14px; stroke-width: 2.6px; }
+.htlb-visual .holdings-action-link svg.donut-chart-icon { width: 12px; height: 12px; stroke-width: 3px; }
