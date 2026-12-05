@@ -292,7 +292,7 @@ export function TopBar({
             >
               {niftyQuote ? niftyQuote.ltp.toFixed(2) : '—'}
             </span>
-            <span className="font-mono-num text-[10.8px] font-normal text-[var(--color-text-1)]">
+            <span className="font-mono-num text-[10.8px] font-semibold text-[var(--color-text-1)]">
               {niftyQuote
                 ? `${niftyQuote.change.toFixed(2)} (${niftyQuote.changePercent.toFixed(2)}%)`
                 : ''}
@@ -311,7 +311,7 @@ export function TopBar({
             >
               {sensexQuote ? sensexQuote.ltp.toFixed(2) : '—'}
             </span>
-            <span className="font-mono-num text-[10.8px] font-normal text-[var(--color-text-1)] hidden xl:inline">
+            <span className="font-mono-num text-[10.8px] font-semibold text-[var(--color-text-1)] hidden xl:inline">
               {sensexQuote
                 ? `${sensexQuote.change.toFixed(2)} (${sensexQuote.changePercent.toFixed(2)}%)`
                 : ''}
