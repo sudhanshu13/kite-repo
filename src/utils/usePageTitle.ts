@@ -36,11 +36,14 @@ export function usePageTitles(): TitleMap {
   return titles;
 }
 
-/** Sets document.title for the given page from the title table. */
-export function usePageTitle(key: PageTitleKey) {
+/**
+ * Sets document.title for the given page from the title table.
+ * Pass null when a child view sets the title itself (e.g. Holdings sub-tabs).
+ */
+export function usePageTitle(key: PageTitleKey | null) {
   const titles = usePageTitles();
-  const title = titles[key] || DEFAULT_PAGE_TITLES[key];
+  const title = key ? titles[key] || DEFAULT_PAGE_TITLES[key] : null;
   useEffect(() => {
-    document.title = title;
+    if (title) document.title = title;
   }, [title]);
 }

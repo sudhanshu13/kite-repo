@@ -73,7 +73,9 @@ export default function App() {
         ? 'terminal'
         : user.role !== 'admin' && activeTab === 'admin'
           ? 'dashboard'
-          : activeTab,
+          : activeTab === 'holdings'
+            ? null // HoldingsView sets the title for its All / Equity / Mutual funds tab
+            : activeTab,
   );
   const [workspaces, setWorkspaces] = useState<WorkspaceConfig[]>([DEFAULT_WORKSPACE]);
   const [activeWorkspaceId, setActiveWorkspaceId] = useState<string>('default');
