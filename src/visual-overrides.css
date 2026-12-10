@@ -326,3 +326,14 @@ html:not(.dark) .htlb-visual .holdings-action-link:hover > svg:is(.lucide, .ui-i
   font-weight: 600;
   text-shadow: 0px 0px 1px color-mix(in srgb, currentColor 75%, transparent);
 }
+
+/* Watchlist symbol on hover/click: no orange. Keep its own green/red, a shade darker. */
+.htlb-visual:not(#_) [data-testid="mw-row-symbol"]:is(:hover, :active) .watchlist-symbol.text-\[var\(--color-text-8\)\] {
+  color: color-mix(in srgb, var(--color-text-8) 85%, #000) !important;
+}
+.htlb-visual:not(#_) [data-testid="mw-row-symbol"]:is(:hover, :active) .watchlist-symbol.text-\[var\(--color-text-10\)\] {
+  color: color-mix(in srgb, var(--color-text-10) 85%, #000) !important;
+}
+.htlb-visual:not(#_) [data-testid="mw-row-symbol"]:is(:hover, :active) .watchlist-symbol.text-\[var\(--color-text-default\)\] {
+  color: var(--color-text-default) !important;
+}
