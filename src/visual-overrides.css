@@ -337,3 +337,8 @@ html:not(.dark) .htlb-visual .holdings-action-link:hover > svg:is(.lucide, .ui-i
 .htlb-visual:not(#_) [data-testid="mw-row-symbol"]:is(:hover, :active) .watchlist-symbol.text-\[var\(--color-text-default\)\] {
   color: var(--color-text-default) !important;
 }
+
+/* Green watchlist text gets the same glow as red so both read at the same weight */
+.htlb-visual .watchlist-scroll-content .text-\[var\(--color-text-8\)\] {
+  text-shadow: 0px 0px 1px rgba(var(--color-text-8--rgb), 0.75);
+}
