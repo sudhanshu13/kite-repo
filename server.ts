@@ -584,6 +584,21 @@ async function startServer() {
     }
   });
 
+  // --- Page titles (browser tab title per page) ---
+  // Public: the login page needs its title before anyone signs in.
+  app.get('/api/page-titles', (_req, res) => {
+    res.json({ titles: store.getPageTitles() });
+  });
+
+  app.put('/api/admin/page-titles/:key', requireAuth, requireAdmin, (req, res) => {
+    const result = store.setPageTitle(req.params.key, String(req.body?.title ?? ''));
+    if (!result.ok) {
+      res.status(400).json({ error: result.error });
+      return;
+    }
+    res.json({ titles: result.titles });
+  });
+
   // --- Admin Management Routes ---
   app.get('/api/admin/users', requireAuth, requireAdmin, (_req, res) => {
     res.json({
