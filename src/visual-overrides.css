@@ -319,3 +319,10 @@ html:not(.dark) .htlb-visual .holdings-action-link:hover > svg:is(.lucide, .ui-i
 
 /* Holdings summary % badges next to Day's P&L / Total P&L: weight 600 */
 .htlb-visual .holdings-summary-value + span { font-weight: 600; }
+
+/* Clicked watchlist row keeps its green/red colour; name and LTP go bold with a soft glow */
+.htlb-visual .watchlist-row[data-row-active="true"] .watchlist-symbol,
+.htlb-visual .watchlist-row[data-row-active="true"] .watchlist-ltp {
+  font-weight: 600;
+  text-shadow: 0px 0px 1px color-mix(in srgb, currentColor 75%, transparent);
+}
