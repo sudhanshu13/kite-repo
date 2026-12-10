@@ -1100,7 +1100,8 @@ export function MarketWatch({
                       return (
                         <div
                           key={token}
-                          className={`group relative transition-colors ${
+                          data-row-active={activeLeftTextId === `symbol-${token}` ? 'true' : undefined}
+                          className={`watchlist-row group relative transition-colors ${
                             isSelected
                               ? 'bg-[var(--color-bg-1)]'
                               : 'hover:bg-[var(--color-bg-1)]'
@@ -1114,7 +1115,6 @@ export function MarketWatch({
                             <button
                               type="button"
                               data-testid="mw-row-symbol"
-                              data-left-active={activeLeftTextId === `symbol-${token}` ? 'true' : undefined}
                               onClick={() => {
                                 setActiveLeftTextId(`symbol-${token}`);
                                 onSelectSymbolForTechnicals(token);
@@ -1123,7 +1123,7 @@ export function MarketWatch({
                             >
                               <div className="flex items-baseline gap-1.5 min-w-0">
                                 <span
-                                  className={`block text-[13px] font-normal truncate ${
+                                  className={`watchlist-symbol block text-[13px] font-normal truncate ${
                                     q.change < 0
                                       ? 'text-[var(--color-text-10)]'
                                       : q.change > 0
