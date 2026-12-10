@@ -224,19 +224,20 @@ test('TradingStore seeds a page title for every page and persists edits', () => 
     const store = new TradingStore(undefined, filePath);
     const titles = store.getPageTitles();
     assert.equal(titles.dashboard, 'Dashboard / Trading Terminal');
-    assert.equal(titles.holdings, 'Holdings / Trading Terminal');
+    assert.equal(titles.holdings_equity, 'Equity holdings / Trading Terminal');
+    assert.equal(titles.holdings_mutual_funds, 'Mutual fund holdings / Trading Terminal');
 
-    const saved = store.setPageTitle('holdings', '  My Holdings  ');
+    const saved = store.setPageTitle('holdings_equity', '  My Holdings  ');
     assert.equal(saved.ok, true);
-    assert.equal(store.getPageTitles().holdings, 'My Holdings');
+    assert.equal(store.getPageTitles().holdings_equity, 'My Holdings');
 
     // Survives a reload from disk
     const reloaded = new TradingStore(undefined, filePath);
-    assert.equal(reloaded.getPageTitles().holdings, 'My Holdings');
+    assert.equal(reloaded.getPageTitles().holdings_equity, 'My Holdings');
 
     // Empty resets to the default; unknown keys and over-long titles are refused
-    reloaded.setPageTitle('holdings', '   ');
-    assert.equal(reloaded.getPageTitles().holdings, 'Holdings / Trading Terminal');
+    reloaded.setPageTitle('holdings_equity', '   ');
+    assert.equal(reloaded.getPageTitles().holdings_equity, 'Equity holdings / Trading Terminal');
     assert.equal(reloaded.setPageTitle('nope', 'x').ok, false);
     assert.equal(reloaded.setPageTitle('orders', 'x'.repeat(121)).ok, false);
   } finally {

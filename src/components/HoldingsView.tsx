@@ -14,6 +14,7 @@ import {
 import { computeHoldingMetrics, computeHoldingsTotals } from '../../shared/portfolioMath.ts';
 import type { Holding, MarketQuote, OrderSide } from '../../shared/types.ts';
 import { formatPrice, getWorkspaceChangeColorClass } from '../utils/format.ts';
+import { usePageTitle } from '../utils/usePageTitle.ts';
 
 function DonutChartIcon({ className = 'w-3.5 h-3.5' }: { className?: string }) {
   // Generic two-segment donut chart: 80% navy (left), 20% sky blue (right), with small gaps
@@ -158,6 +159,13 @@ export function HoldingsView({
   onNotify,
 }: HoldingsViewProps) {
   const [activeTab, setActiveTab] = useState<HoldingTab>('equity');
+  usePageTitle(
+    activeTab === 'all'
+      ? 'holdings_all'
+      : activeTab === 'mutual_funds'
+        ? 'holdings_mutual_funds'
+        : 'holdings_equity',
+  );
   const [subFilter, setSubFilter] = useState<EquitySubFilter>('All equity');
   const [searchQuery, setSearchQuery] = useState('');
   const [barMode, setBarMode] = useState<BarMode>('current');
