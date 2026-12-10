@@ -17,6 +17,13 @@ import type {
   UserRole,
 } from '../shared/types.ts';
 import { DEFAULT_WATCHLISTS, INSTRUMENT_MAP } from './instruments.ts';
+import {
+  DEFAULT_PAGE_TITLES,
+  PAGE_TITLE_KEYS,
+  PAGE_TITLE_MAX_LENGTH,
+  isPageTitleKey,
+  type PageTitleKey,
+} from '../shared/pageTitles.ts';
 import type { MarketEngine } from './marketEngine.ts';
 
 interface StoredUser {
@@ -33,6 +40,8 @@ interface StoredUser {
 
 interface PersistedData {
   users: Record<string, StoredUser>;
+  /** Browser tab title per page key (the "pageTitles" table). */
+  pageTitles?: Record<string, string>;
 }
 
 const DATA_DIR = path.resolve(process.cwd(), '.data');
@@ -413,7 +422,44 @@ export class TradingStore {
       }
     }
 
+    if (!this.data.pageTitles) {
+      this.data.pageTitles = {};
+      dirty = true;
+    }
+    for (const key of PAGE_TITLE_KEYS) {
+      if (typeof this.data.pageTitles[key] !== 'string' || !this.data.pageTitles[key].trim()) {
+        this.data.pageTitles[key] = DEFAULT_PAGE_TITLES[key];
+        dirty = true;
+      }
+    }
+
     if (dirty) this.save();
+  }
+
+  /** All page titles, keyed by page. */
+  getPageTitles(): Record<PageTitleKey, string> {
+    const out = { ...DEFAULT_PAGE_TITLES };
+    for (const key of PAGE_TITLE_KEYS) {
+      const value = this.data.pageTitles?.[key];
+      if (typeof value === 'string' && value.trim()) out[key] = value;
+    }
+    return out;
+  }
+
+  /** Update one page's title. An empty title resets it to the default. */
+  setPageTitle(
+    key: string,
+    title: string,
+  ): { ok: true; titles: Record<PageTitleKey, string> } | { ok: false; error: string } {
+    if (!isPageTitleKey(key)) return { ok: false, error: `Unknown page "${key}".` };
+    const trimmed = String(title ?? '').trim();
+    if (trimmed.length > PAGE_TITLE_MAX_LENGTH) {
+      return { ok: false, error: `Title must be ${PAGE_TITLE_MAX_LENGTH} characters or fewer.` };
+    }
+    if (!this.data.pageTitles) this.data.pageTitles = {};
+    this.data.pageTitles[key] = trimmed || DEFAULT_PAGE_TITLES[key];
+    this.save();
+    return { ok: true, titles: this.getPageTitles() };
   }
 
   private save() {

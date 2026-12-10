@@ -24,6 +24,7 @@ import { TechnicalsView } from './components/TechnicalsView.tsx';
 import { TerminalView, type WorkspaceConfig } from './components/TerminalView.tsx';
 import { TopBar, type NavTab } from './components/TopBar.tsx';
 import { apiFetch, getAuthToken, setAuthToken } from './utils/api.ts';
+import { usePageTitle } from './utils/usePageTitle.ts';
 
 const NIFTY_TOKEN = 256265;
 const SENSEX_TOKEN = 265;
@@ -63,6 +64,17 @@ export default function App() {
 
   const [activeTab, setActiveTab] = useState<NavTab>('dashboard');
   const [terminalMode, setTerminalMode] = useState(false);
+
+  // Browser tab title for the current page, from the server's page title table
+  usePageTitle(
+    !user
+      ? 'login'
+      : terminalMode
+        ? 'terminal'
+        : user.role !== 'admin' && activeTab === 'admin'
+          ? 'dashboard'
+          : activeTab,
+  );
   const [workspaces, setWorkspaces] = useState<WorkspaceConfig[]>([DEFAULT_WORKSPACE]);
   const [activeWorkspaceId, setActiveWorkspaceId] = useState<string>('default');
   const [mobilePane, setMobilePane] = useState<'watchlist' | 'workspace'>('watchlist');

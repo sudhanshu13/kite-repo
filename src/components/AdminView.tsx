@@ -18,6 +18,7 @@ import type {
   UserRole,
 } from '../../shared/types.ts';
 import { apiFetch } from '../utils/api.ts';
+import { PageTitlesEditor } from './PageTitlesEditor.tsx';
 import { formatINR } from '../utils/format.ts';
 import type { NavTab } from './TopBar.tsx';
 
@@ -549,6 +550,9 @@ export function AdminView({
           </table>
         </div>
       )}
+
+      {/* Page titles (browser tab title per page) */}
+      <PageTitlesEditor onNotify={onNotify} />
 
       {/* Create User Modal */}
       {showCreate && (

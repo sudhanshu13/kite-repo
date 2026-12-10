@@ -216,3 +216,30 @@ test('TradingStore updatePosition and deletePosition modify and remove positions
 
 
 
+
+test('TradingStore seeds a page title for every page and persists edits', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'kite-store-test-'));
+  const filePath = path.join(tmpDir, 'store.json');
+  try {
+    const store = new TradingStore(undefined, filePath);
+    const titles = store.getPageTitles();
+    assert.equal(titles.dashboard, 'Dashboard / Trading Terminal');
+    assert.equal(titles.holdings, 'Holdings / Trading Terminal');
+
+    const saved = store.setPageTitle('holdings', '  My Holdings  ');
+    assert.equal(saved.ok, true);
+    assert.equal(store.getPageTitles().holdings, 'My Holdings');
+
+    // Survives a reload from disk
+    const reloaded = new TradingStore(undefined, filePath);
+    assert.equal(reloaded.getPageTitles().holdings, 'My Holdings');
+
+    // Empty resets to the default; unknown keys and over-long titles are refused
+    reloaded.setPageTitle('holdings', '   ');
+    assert.equal(reloaded.getPageTitles().holdings, 'Holdings / Trading Terminal');
+    assert.equal(reloaded.setPageTitle('nope', 'x').ok, false);
+    assert.equal(reloaded.setPageTitle('orders', 'x'.repeat(121)).ok, false);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
