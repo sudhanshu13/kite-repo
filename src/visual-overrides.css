@@ -361,3 +361,6 @@ html:not(.dark) .htlb-visual .holdings-action-link:hover > svg:is(.lucide, .ui-i
 .htlb-visual .holdings-total-row td,
 .htlb-visual .holdings-total-row td * { font-weight: 700; }
 .htlb-visual .font-bold:not(.holdings-total-row *) { font-weight: 600; }
+
+/* Holdings summary: Total investment and Current value figures #333 (light theme) */
+html:not(.dark) .htlb-visual .holdings-summary-value.text-\[var\(--color-text-default\)\] { color: #333; }
