@@ -342,3 +342,22 @@ html:not(.dark) .htlb-visual .holdings-action-link:hover > svg:is(.lucide, .ui-i
 .htlb-visual .watchlist-scroll-content .text-\[var\(--color-text-8\)\] {
   text-shadow: 0px 0px 1px rgba(var(--color-text-8--rgb), 0.75);
 }
+
+/* Holdings summary: every figure sits in the same flex row; the % badge centres on the figure */
+.htlb-visual .summary-value-row { margin-bottom: 10px; min-height: 24px; }
+.htlb-visual .summary-value-row > .holdings-summary-value { margin-bottom: 0; }
+
+/* Holdings toolbar: all three link icons 11x11, same icon-text gap, even spacing between links */
+.htlb-visual .holdings-action-link :is(svg.lucide, svg.ui-icon, svg.donut-chart-icon) {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+}
+.htlb-visual .holdings-action-link { gap: 5px; margin-left: 0; }
+
+/* Holdings table footer (Total row): 600 -> 700. Open Sans 700 is now loaded for it,
+   so other font-bold text keeps its previous rendered weight (600). */
+.htlb-visual .holdings-total-row,
+.htlb-visual .holdings-total-row td,
+.htlb-visual .holdings-total-row td * { font-weight: 700; }
+.htlb-visual .font-bold:not(.holdings-total-row *) { font-weight: 600; }

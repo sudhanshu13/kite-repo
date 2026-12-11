@@ -580,27 +580,31 @@ export function HoldingsView({
         <div className="summary-grid grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-[var(--color-border-default)] py-[20px] px-[4px]">
           <div>
             <div className="summary-label text-[12px] text-[var(--color-text-1)] mb-[5px]">Total investment</div>
-            <h1 className="holdings-summary-value tabular-nums text-[var(--color-text-default)] m-0">
-              <span className="amount-integer text-[18px] font-semibold">
-                {invParts.whole}
-              </span>
-              <span className="text-[9px] font-semibold">{invParts.decimals}</span>
-            </h1>
+            <div className="summary-value-row flex items-center flex-wrap tabular-nums">
+              <h1 className="holdings-summary-value tabular-nums text-[var(--color-text-default)] m-0">
+                <span className="amount-integer text-[18px] font-semibold">
+                  {invParts.whole}
+                </span>
+                <span className="text-[9px] font-semibold">{invParts.decimals}</span>
+              </h1>
+            </div>
           </div>
 
           <div>
             <div className="summary-label text-[12px] text-[var(--color-text-1)] mb-[5px]">Current value</div>
-            <h1 className="holdings-summary-value tabular-nums text-[var(--color-text-default)] m-0">
-              <span className="amount-integer text-[18px] font-semibold">
-                {curParts.whole}
-              </span>
-              <span className="text-[9px] font-semibold">{curParts.decimals}</span>
-            </h1>
+            <div className="summary-value-row flex items-center flex-wrap tabular-nums">
+              <h1 className="holdings-summary-value tabular-nums text-[var(--color-text-default)] m-0">
+                <span className="amount-integer text-[18px] font-semibold">
+                  {curParts.whole}
+                </span>
+                <span className="text-[9px] font-semibold">{curParts.decimals}</span>
+              </h1>
+            </div>
           </div>
 
           <div>
             <div className="summary-label text-[12px] text-[var(--color-text-1)] mb-[5px]">Day&apos;s P&amp;L</div>
-            <div className="flex items-center flex-wrap tabular-nums">
+            <div className="summary-value-row flex items-center flex-wrap tabular-nums">
               <h1 className={`holdings-summary-value m-0 ${getWorkspaceChangeColorClass(totals.dayPnl)}`}>
                 <span className="amount-integer text-[18px] font-semibold">
                   {dayParts.whole}
@@ -622,7 +626,7 @@ export function HoldingsView({
 
           <div>
             <div className="summary-label text-[12px] text-[var(--color-text-1)] mb-[5px]">Total P&amp;L</div>
-            <div className="flex items-center flex-wrap tabular-nums">
+            <div className="summary-value-row flex items-center flex-wrap tabular-nums">
               <h1 className={`holdings-summary-value m-0 ${getWorkspaceChangeColorClass(totals.totalPnl)}`}>
                 <span className="amount-integer text-[18px] font-semibold">
                   {pnlParts.whole}
