@@ -364,3 +364,6 @@ html:not(.dark) .htlb-visual .holdings-action-link:hover > svg:is(.lucide, .ui-i
 
 /* Holdings summary: Total investment and Current value figures #333 (light theme) */
 html:not(.dark) .htlb-visual .holdings-summary-value.text-\[var\(--color-text-default\)\] { color: #333; }
+
+/* Header indices rail: NIFTY 50 / SENSEX names #444 -> #333 (light theme) */
+html:not(.dark) .htlb-visual [data-testid="top-indices-rail"] .text-\[var\(--color-text-default\)\] { color: #333; }
