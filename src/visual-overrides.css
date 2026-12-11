@@ -342,3 +342,7 @@ html:not(.dark) .htlb-visual .holdings-action-link:hover > svg:is(.lucide, .ui-i
 .htlb-visual .watchlist-scroll-content .text-\[var\(--color-text-8\)\] {
   text-shadow: 0px 0px 1px rgba(var(--color-text-8--rgb), 0.75);
 }
+
+/* Holdings summary: every figure sits in the same flex row; the % badge centres on the figure */
+.htlb-visual .summary-value-row { margin-bottom: 10px; min-height: 24px; }
+.htlb-visual .summary-value-row > .holdings-summary-value { margin-bottom: 0; }
