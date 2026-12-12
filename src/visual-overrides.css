@@ -381,12 +381,12 @@ html:not(.dark) .htlb-visual [data-testid="top-indices-rail"] .text-\[var\(--col
 .htlb-visual .watchlist-scroll-content :is(.font-semibold, .font-bold) * { font-weight: 700; }
 .htlb-visual .watchlist-scroll-content .watchlist-row[data-row-active="true"] :is(.watchlist-symbol, .watchlist-ltp, .watchlist-ltp *) { font-weight: 700; }
 
-/* Header menu (Dashboard … Funds) fixed at 577.71px wide; extra space shared equally by the links */
+/* Header right section, matched to the live layout at 1440px+:
+   menu 577.71px with natural-width links pushed right; icons 19.6px apart by 15px; no outer right padding */
 @media (min-width: 1440px) {
-  .htlb-visual nav[aria-label="Primary sections"] { width: 577.71px; flex-shrink: 0; box-sizing: border-box; }
-  .htlb-visual nav[aria-label="Primary sections"] > .kite-header-nav-link { flex: 1 1 auto; }
-}
-@media (min-width: 1440px) {
-  /* make room for the 577.71px menu inside the 1009px right section */
-  .htlb-visual .header-control { width: 118px; }
+  .htlb-visual .kite-header-right { padding-right: 0; }
+  .htlb-visual nav[aria-label="Primary sections"] { width: 577.71px; flex-shrink: 0; box-sizing: border-box; justify-content: flex-end; column-gap: 3.63px; }
+  .htlb-visual .header-right { gap: 15px; margin-left: 15px; }
+  .htlb-visual .header-right > .relative > button:not(.header-profile-control) { width: 19.6px; padding: 0; display: flex; align-items: center; justify-content: center; }
+  .htlb-visual .header-profile-control { gap: 10px; padding: 0 10px 0 0; }
 }

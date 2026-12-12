@@ -320,7 +320,7 @@ export function TopBar({
         </div>
 
         {/* Right Zone: Kite Logo + Workspace Selector on Left, App Nav (border-right) + Right Nav on Right */}
-        <div className="flex-1 flex items-center justify-between min-w-0 h-full pr-[12px] min-[1366px]:pr-[20px]">
+        <div className="kite-header-right flex-1 flex items-center justify-between min-w-0 h-full pr-[12px] min-[1366px]:pr-[20px]">
           <div className="flex items-center min-w-0 shrink-0 h-full">
             <button
               type="button"
