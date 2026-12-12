@@ -10,6 +10,7 @@ export interface YahooChartMeta {
   regularMarketDayLow?: number;
   regularMarketVolume?: number;
   regularMarketTime?: number;
+  gmtoffset?: number;
   fiftyTwoWeekHigh?: number;
   fiftyTwoWeekLow?: number;
   currentTradingPeriod?: {
@@ -65,10 +66,38 @@ export function round2(n: number): number {
   return Math.round(n * 100) / 100;
 }
 
+/**
+ * From a daily-bar chart (interval=1d), the close of the last trading day before the
+ * day of the latest trade. Yahoo's meta.previousClose can lag a day for indices,
+ * so this is the most reliable "yesterday's close".
+ */
+export function extractDailyPrevClose(payload: YahooChartResponse): number | undefined {
+  const result = payload?.chart?.result?.[0];
+  const meta = result?.meta;
+  const timestamps = result?.timestamp ?? [];
+  const closes = result?.indicators?.quote?.[0]?.close ?? [];
+  if (!meta || timestamps.length === 0) return undefined;
+  const offset = typeof meta.gmtoffset === 'number' ? meta.gmtoffset : 19800;
+  const dayOf = (t: number) => Math.floor((t + offset) / 86400);
+  const lastTrade =
+    typeof meta.regularMarketTime === 'number' && meta.regularMarketTime > 0
+      ? meta.regularMarketTime
+      : timestamps[timestamps.length - 1];
+  const lastDay = dayOf(lastTrade);
+  for (let i = timestamps.length - 1; i >= 0; i--) {
+    const c = closes[i];
+    if (dayOf(timestamps[i]) < lastDay && typeof c === 'number' && Number.isFinite(c) && c > 0) {
+      return c;
+    }
+  }
+  return undefined;
+}
+
 export function parseYahooChartResponse(
   payload: YahooChartResponse,
   instrument: Instrument,
   nowMs = Date.now(),
+  dailyPrevClose?: number,
 ): ParsedLiveQuoteSnapshot | null {
   const result = payload?.chart?.result?.[0];
   const meta = result?.meta;
@@ -102,7 +131,9 @@ export function parseYahooChartResponse(
   }
 
   let rawPrevClose: number | undefined;
-  if (
+  if (typeof dailyPrevClose === 'number' && Number.isFinite(dailyPrevClose) && dailyPrevClose > 0) {
+    rawPrevClose = dailyPrevClose;
+  } else if (
     typeof meta.fulldayChange === 'number' &&
     Number.isFinite(meta.fulldayChange) &&
     meta.regularMarketPrice - meta.fulldayChange > 0

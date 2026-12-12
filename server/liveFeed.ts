@@ -1,6 +1,7 @@
 import { deriveOptionSnapshotFromSpot } from '../shared/derivatives.ts';
 import {
   deriveFuturesSnapshotFromSpot,
+  extractDailyPrevClose,
   hashDynamicInstrumentToken,
   parseYahooChartResponse,
   parseYahooSearchQuotes,
@@ -12,7 +13,7 @@ import type { Instrument } from '../shared/types.ts';
 
 async function fetchYahooChart(
   symbol: string,
-  interval: '1m' | '5m',
+  interval: '1m' | '5m' | '1d',
   range: '1d' | '5d',
   timeoutMs = 3500,
 ): Promise<YahooChartResponse | null> {
@@ -38,6 +39,24 @@ async function fetchYahooChart(
   }
 }
 
+// Yesterday's close per Yahoo symbol, from daily bars; refreshed every 15 minutes.
+const dailyPrevCloseCache = new Map<string, { expiresAt: number; value: number | undefined }>();
+const DAILY_PREV_CLOSE_TTL_MS = 15 * 60 * 1000;
+
+async function getDailyPrevClose(symbol: string, timeoutMs = 3500): Promise<number | undefined> {
+  const cached = dailyPrevCloseCache.get(symbol);
+  if (cached && cached.expiresAt > Date.now()) return cached.value;
+  const raw = await fetchYahooChart(symbol, '1d', '5d', timeoutMs);
+  const value = raw ? extractDailyPrevClose(raw) : undefined;
+  // Keep a previous good value if this fetch failed.
+  if (value === undefined && cached?.value !== undefined) {
+    dailyPrevCloseCache.set(symbol, { expiresAt: Date.now() + 60_000, value: cached.value });
+    return cached.value;
+  }
+  dailyPrevCloseCache.set(symbol, { expiresAt: Date.now() + DAILY_PREV_CLOSE_TTL_MS, value });
+  return value;
+}
+
 export async function fetchSingleInstrumentSnapshot(
   inst: Instrument,
   mode: 'full' | 'intraday' = 'intraday',
@@ -46,9 +65,12 @@ export async function fetchSingleInstrumentSnapshot(
   if (!inst.yahooSymbol) return null;
   const interval = mode === 'full' ? '5m' : '1m';
   const range = mode === 'full' ? '5d' : '1d';
-  const raw = await fetchYahooChart(inst.yahooSymbol, interval, range, timeoutMs);
+  const [raw, dailyPrevClose] = await Promise.all([
+    fetchYahooChart(inst.yahooSymbol, interval, range, timeoutMs),
+    getDailyPrevClose(inst.yahooSymbol, timeoutMs),
+  ]);
   if (!raw) return null;
-  return parseYahooChartResponse(raw, inst);
+  return parseYahooChartResponse(raw, inst, Date.now(), dailyPrevClose);
 }
 
 const searchCache = new Map<string, { expiresAt: number; items: Instrument[] }>();
@@ -174,9 +196,12 @@ export async function fetchLiveMarketSnapshots(
     const batch = directInstruments.slice(i, i + concurrency);
     const results = await Promise.all(
       batch.map(async (inst) => {
-        const raw = await fetchYahooChart(inst.yahooSymbol!, interval, range);
+        const [raw, dailyPrevClose] = await Promise.all([
+          fetchYahooChart(inst.yahooSymbol!, interval, range),
+          getDailyPrevClose(inst.yahooSymbol!),
+        ]);
         if (!raw) return null;
-        return parseYahooChartResponse(raw, inst);
+        return parseYahooChartResponse(raw, inst, Date.now(), dailyPrevClose);
       }),
     );
     for (const snap of results) {
