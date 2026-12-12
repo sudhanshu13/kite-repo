@@ -390,3 +390,21 @@ html:not(.dark) .htlb-visual [data-testid="top-indices-rail"] .text-\[var\(--col
   .htlb-visual .header-right > .relative > button:not(.header-profile-control) { width: 19.6px; padding: 0; display: flex; align-items: center; justify-content: center; }
   .htlb-visual .header-profile-control { gap: 10px; padding: 0 10px 0 0; }
 }
+
+/* Watchlist hover actions sized like the live layout: 25.6px tall, 3px apart,
+   B/S min 35px, outline buttons 38.4px with a 0.8px #9b9b9b border and 3px radius */
+.htlb-visual .mw-actions { gap: 0; padding-left: 8px; }
+.htlb-visual .mw-actions > .mw-action {
+  box-sizing: border-box; height: 25.6px; min-width: 35px; margin-left: 3px;
+  padding: 6px 10px; border-radius: 3px; font-size: 12px; line-height: 12px; font-weight: 600;
+}
+.htlb-visual .mw-actions > .mw-action-buy { border: 0.8px solid #4184f3; }
+.htlb-visual .mw-actions > .mw-action-sell { border: 0.8px solid #ff5722; }
+.htlb-visual .mw-actions > .mw-action-outline {
+  width: 38.4px; padding: 0; border: 0.8px solid #9b9b9b; background: #fff; color: #444;
+}
+.htlb-visual .mw-actions > .mw-action-outline svg { width: 14px; height: 14px; stroke-width: 2px; color: currentColor; }
+.htlb-visual .mw-actions > .mw-action-outline:hover,
+.htlb-visual .mw-actions > .mw-action-outline.is-active { border-color: #4184f3; color: #4184f3; }
+.htlb-visual .mw-actions > .mw-action-delete:hover { border-color: #df514c; color: #df514c; }
+html.dark .htlb-visual .mw-actions > .mw-action-outline { background: #181818; color: #a0a0a0; border-color: #555; }
