@@ -427,3 +427,13 @@ html:not(.dark) .htlb-visual .watchlist-group-header:hover { background-color: #
 .htlb-visual .watchlist-group-header > button > span { font-size: 10.8px; line-height: 15.12px; font-weight: 650; }
 .htlb-visual .watchlist-group-header .watchlist-group-actions button { padding: 0; }
 .htlb-visual .watchlist-scroll-content .watchlist-pct-sign { font-size: 10.8px; }
+
+/* Holdings toolbar links matched to the live layout: 10.8px #4184f3 text, 3px icon gap,
+   users/download icons in a 15.1px box, analytics donut 9px; 20.8 / 12.8 / 10px spacing */
+.htlb-visual :has(> .holdings-search) { column-gap: 0; }
+.htlb-visual .holdings-search + .holdings-action-link { margin-left: 20.8px; }
+.htlb-visual .holdings-search + .holdings-action-link + .holdings-action-link { margin-left: 12.8px; }
+.htlb-visual .holdings-search + .holdings-action-link + .holdings-action-link + .holdings-action-link { margin-left: 10px; }
+.htlb-visual .holdings-action-link { gap: 3px; }
+.htlb-visual .holdings-action-link svg.lucide { width: 15.1px; height: 11px; }
+.htlb-visual .holdings-action-link svg.donut-chart-icon { width: 9px; height: 9px; }
