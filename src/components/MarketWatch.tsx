@@ -853,7 +853,7 @@ export function MarketWatch({
       )}
 
       {/* Grouped Watchlist Boxes (.marketwatch-content / .items-wrapper) */}
-      <div className="watchlist-scroll-content flex-1 overflow-y-auto px-[10px] pb-[10px] space-y-[15px]">
+      <div className="watchlist-scroll-content flex-1 overflow-y-auto px-[10px] pb-[10px] space-y-[10px]">
         {(maximizedGroupId && groups.some((g) => g.id === maximizedGroupId)
           ? groups.filter((g) => g.id === maximizedGroupId)
           : groups
@@ -1169,7 +1169,8 @@ export function MarketWatch({
                                 {absChangeText}
                               </span>
                               <span className="min-w-[52px] ml-[5px] text-right text-[13px] font-normal text-[rgba(var(--color-text-default--rgb),0.85)]">
-                                {pctText}
+                                {q.changePercent.toFixed(2)}
+                                <span className="watchlist-pct-sign">%</span>
                               </span>
                               <span className={`watchlist-ltp flex items-center gap-[5px] pl-[5px] text-[13px] font-normal min-w-[65px] justify-end ${changeColor}`}>
                                 {q.change >= 0 ? (

@@ -98,7 +98,7 @@
 /* 13 Holdings summary values */
 .htlb-visual .holdings-summary-value {
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 650;
   line-height: 18px;
   letter-spacing: normal;
   display: inline-block;
@@ -376,10 +376,10 @@ html:not(.dark) .htlb-visual [data-testid="top-indices-rail"] .text-\[var\(--col
 
 /* Watchlist list: every text +100 weight (400 -> 500, 600 -> 700) */
 .htlb-visual .watchlist-scroll-content,
-.htlb-visual .watchlist-scroll-content * { font-weight: 500; }
+.htlb-visual .watchlist-scroll-content * { font-weight: 450; }
 .htlb-visual .watchlist-scroll-content :is(.font-semibold, .font-bold),
-.htlb-visual .watchlist-scroll-content :is(.font-semibold, .font-bold) * { font-weight: 700; }
-.htlb-visual .watchlist-scroll-content .watchlist-row[data-row-active="true"] :is(.watchlist-symbol, .watchlist-ltp, .watchlist-ltp *) { font-weight: 700; }
+.htlb-visual .watchlist-scroll-content :is(.font-semibold, .font-bold) * { font-weight: 650; }
+.htlb-visual .watchlist-scroll-content .watchlist-row[data-row-active="true"] :is(.watchlist-symbol, .watchlist-ltp, .watchlist-ltp *) { font-weight: 650; }
 
 /* Header right section, matched to the live layout at 1440px+:
    menu 577.71px with natural-width links pushed right; icons 19.6px apart by 15px; no outer right padding */
@@ -408,3 +408,22 @@ html:not(.dark) .htlb-visual [data-testid="top-indices-rail"] .text-\[var\(--col
 .htlb-visual .mw-actions > .mw-action-outline.is-active { border-color: #4184f3; color: #4184f3; }
 .htlb-visual .mw-actions > .mw-action-delete:hover { border-color: #df514c; color: #df514c; }
 html.dark .htlb-visual .mw-actions > .mw-action-outline { background: #181818; color: #a0a0a0; border-color: #555; }
+
+/* Left watchlist matched to the live layout (weights stay at 450 / 650 above) */
+.htlb-visual .watchlist-search-field { height: 42.4px; }
+.htlb-visual .watchlist-search-field kbd {
+  margin-right: 10px; padding: 2px 10px; font-size: 10.8px; line-height: 17.28px;
+  background: #f8f8f8; border: 0.8px solid #eee; border-right-width: 1.6px; border-bottom-width: 1.6px;
+}
+html.dark .htlb-visual .watchlist-search-field kbd { background: #252525; border-color: #343434; }
+.htlb-visual .watchlist-group-heading {
+  padding: 10px 15px; font-size: 10.8px; line-height: 17.28px;
+}
+.htlb-visual .watchlist-group-header {
+  box-sizing: border-box; height: 28.2px; min-height: 0; padding: 0 10px; border-bottom-width: 0.8px;
+}
+html:not(.dark) .htlb-visual .watchlist-group-header,
+html:not(.dark) .htlb-visual .watchlist-group-header:hover { background-color: #fffaf2; }
+.htlb-visual .watchlist-group-header > button > span { font-size: 10.8px; line-height: 15.12px; font-weight: 650; }
+.htlb-visual .watchlist-group-header .watchlist-group-actions button { padding: 0; }
+.htlb-visual .watchlist-scroll-content .watchlist-pct-sign { font-size: 10.8px; }
