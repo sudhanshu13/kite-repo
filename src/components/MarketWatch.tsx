@@ -1,19 +1,20 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import {
-  Activity,
-  BarChart2,
+  AlignCenter,
   Briefcase,
   Check,
   ChevronDown,
   ChevronUp,
-  FolderInput,
+  Ellipsis,
   Layers,
   Loader2,
   Plus,
   PlusCircle,
   Search,
   SlidersVertical,
+  Trash,
   Trash2,
+  TrendingUp,
   X,
 } from 'lucide-react';
 import {
@@ -1181,7 +1182,7 @@ export function MarketWatch({
                             </div>
 
                             {/* Kite Floating Hover / Focus Actions */}
-                            <div className="hidden group-hover:flex group-focus-within:flex items-center gap-1 absolute right-2.5 top-1/2 -translate-y-1/2 bg-[#FAFAFA]/95 dark:bg-[#1E1E1E]/95 pl-2">
+                            <div className="mw-actions hidden group-hover:flex group-focus-within:flex items-center absolute right-2.5 top-1/2 -translate-y-1/2 bg-[#FAFAFA]/95 dark:bg-[#1E1E1E]/95 pl-2">
                               {!inst.isIndex && (
                                 <>
                                   <button
@@ -1189,7 +1190,7 @@ export function MarketWatch({
                                     onClick={() => onOpenOrderModal(token, 'BUY')}
                                     aria-label={`Buy ${inst.symbol}`}
                                     title="Buy (B)"
-                                    className="w-7 h-6 text-[11px] font-semibold bg-[#4184F3] hover:bg-[#3367D6] text-white rounded flex items-center justify-center cursor-pointer"
+                                    className="mw-action mw-action-buy bg-[#4184F3] hover:bg-[#3367D6] text-white flex items-center justify-center cursor-pointer"
                                   >
                                     B
                                   </button>
@@ -1198,56 +1199,55 @@ export function MarketWatch({
                                     onClick={() => onOpenOrderModal(token, 'SELL')}
                                     aria-label={`Sell ${inst.symbol}`}
                                     title="Sell (S)"
-                                    className="w-7 h-6 text-[11px] font-semibold bg-[#FF5722] hover:bg-[#E64A19] text-white rounded flex items-center justify-center cursor-pointer"
+                                    className="mw-action mw-action-sell bg-[#FF5722] hover:bg-[#E64A19] text-white flex items-center justify-center cursor-pointer"
                                   >
                                     S
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() =>
-                                      setExpandedDepthToken(isDepthOpen ? null : token)
-                                    }
-                                    aria-label={`Market depth for ${inst.symbol}`}
-                                    aria-expanded={isDepthOpen}
-                                    title="Market Depth"
-                                    className={`w-7 h-6 rounded border flex items-center justify-center cursor-pointer ${
-                                      isDepthOpen
-                                        ? 'border-[#4184F3] text-[#4184F3] bg-[#4184F3]/10'
-                                        : 'border-[#E0E0E0] dark:border-[#333333] bg-white dark:bg-[#181818] text-[#666666] dark:text-[#A0A0A0] hover:border-[#4184F3]'
-                                    }`}
-                                  >
-                                    <BarChart2 className="w-3.5 h-3.5" />
                                   </button>
                                 </>
                               )}
                               <button
                                 type="button"
-                                onClick={() => onSelectSymbolForTechnicals(token)}
-                                aria-label={`Technical analysis for ${inst.symbol}`}
-                                title="Technicals"
-                                className="w-7 h-6 rounded border border-[#E0E0E0] dark:border-[#333333] bg-white dark:bg-[#181818] text-[#666666] dark:text-[#A0A0A0] hover:border-[#FF5722] hover:text-[#FF5722] flex items-center justify-center cursor-pointer"
+                                onClick={() =>
+                                  setExpandedDepthToken(isDepthOpen ? null : token)
+                                }
+                                aria-label={`Market depth for ${inst.symbol}`}
+                                aria-expanded={isDepthOpen}
+                                title="Market Depth (D)"
+                                className={`mw-action mw-action-outline flex items-center justify-center cursor-pointer ${
+                                  isDepthOpen ? 'is-active' : ''
+                                }`}
                               >
-                                <Activity className="w-3.5 h-3.5" />
+                                <AlignCenter />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => onSelectSymbolForTechnicals(token)}
+                                aria-label={`Chart for ${inst.symbol}`}
+                                title="Chart (C)"
+                                className="mw-action mw-action-outline flex items-center justify-center cursor-pointer"
+                              >
+                                <TrendingUp />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleRemoveSymbol(token)}
+                                aria-label={`Remove ${inst.symbol} from watchlist`}
+                                title="Delete (del)"
+                                className="mw-action mw-action-outline mw-action-delete flex items-center justify-center cursor-pointer"
+                              >
+                                <Trash />
                               </button>
                               <button
                                 type="button"
                                 onClick={() =>
                                   setMovingToken(movingToken === token ? null : token)
                                 }
-                                aria-label={`Move ${inst.symbol} to another group`}
-                                title="Move to group"
-                                className="w-7 h-6 rounded border border-[#E0E0E0] dark:border-[#333333] bg-white dark:bg-[#181818] text-[#666666] dark:text-[#A0A0A0] hover:border-[#FF5722] hover:text-[#FF5722] flex items-center justify-center cursor-pointer"
+                                aria-label={`More options for ${inst.symbol}: move to another group`}
+                                aria-expanded={movingToken === token}
+                                title="More options (move to group)"
+                                className="mw-action mw-action-outline flex items-center justify-center cursor-pointer"
                               >
-                                <FolderInput className="w-3.5 h-3.5" />
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => handleRemoveSymbol(token)}
-                                aria-label={`Remove ${inst.symbol} from watchlist`}
-                                title="Delete from watchlist"
-                                className="w-7 h-6 rounded border border-[#E0E0E0] dark:border-[#333333] bg-white dark:bg-[#181818] text-[#9B9B9B] hover:border-[#DF514C] hover:text-[#DF514C] flex items-center justify-center cursor-pointer"
-                              >
-                                <Trash2 className="w-3.5 h-3.5" />
+                                <Ellipsis />
                               </button>
                             </div>
                           </div>
