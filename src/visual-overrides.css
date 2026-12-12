@@ -437,3 +437,7 @@ html:not(.dark) .htlb-visual .watchlist-group-header:hover { background-color: #
 .htlb-visual .holdings-action-link { gap: 3px; }
 .htlb-visual .holdings-action-link svg.lucide { width: 15.1px; height: 11px; }
 .htlb-visual .holdings-action-link svg.donut-chart-icon { width: 9px; height: 9px; }
+
+/* Holdings chart footer (bar total and Current value / Invested / P&L radios): weight 400 -> 350 */
+.htlb-visual .chart-footer,
+.htlb-visual .chart-footer * { font-weight: 350; }
