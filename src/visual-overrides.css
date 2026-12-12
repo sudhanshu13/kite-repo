@@ -373,3 +373,10 @@ html:not(.dark) .htlb-visual [data-testid="top-indices-rail"] .text-\[var\(--col
 .htlb-visual .kite-header-nav-link span { font-weight: 500; }
 .htlb-visual .kite-header-nav-link[aria-current="page"],
 .htlb-visual .kite-header-nav-link[aria-current="page"] span { font-weight: 700; }
+
+/* Watchlist list: every text +100 weight (400 -> 500, 600 -> 700) */
+.htlb-visual .watchlist-scroll-content,
+.htlb-visual .watchlist-scroll-content * { font-weight: 500; }
+.htlb-visual .watchlist-scroll-content :is(.font-semibold, .font-bold),
+.htlb-visual .watchlist-scroll-content :is(.font-semibold, .font-bold) * { font-weight: 700; }
+.htlb-visual .watchlist-scroll-content .watchlist-row[data-row-active="true"] :is(.watchlist-symbol, .watchlist-ltp, .watchlist-ltp *) { font-weight: 700; }
