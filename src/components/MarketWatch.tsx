@@ -1229,19 +1229,17 @@ export function MarketWatch({
                               >
                                 <Activity className="w-3.5 h-3.5" />
                               </button>
-                              {groups.length > 1 && (
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    setMovingToken(movingToken === token ? null : token)
-                                  }
-                                  aria-label={`Move ${inst.symbol} to another group`}
-                                  title="Move to group"
-                                  className="w-7 h-6 rounded border border-[#E0E0E0] dark:border-[#333333] bg-white dark:bg-[#181818] text-[#666666] dark:text-[#A0A0A0] hover:border-[#FF5722] hover:text-[#FF5722] flex items-center justify-center cursor-pointer"
-                                >
-                                  <FolderInput className="w-3.5 h-3.5" />
-                                </button>
-                              )}
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setMovingToken(movingToken === token ? null : token)
+                                }
+                                aria-label={`Move ${inst.symbol} to another group`}
+                                title="Move to group"
+                                className="w-7 h-6 rounded border border-[#E0E0E0] dark:border-[#333333] bg-white dark:bg-[#181818] text-[#666666] dark:text-[#A0A0A0] hover:border-[#FF5722] hover:text-[#FF5722] flex items-center justify-center cursor-pointer"
+                              >
+                                <FolderInput className="w-3.5 h-3.5" />
+                              </button>
                               <button
                                 type="button"
                                 onClick={() => handleRemoveSymbol(token)}
@@ -1258,6 +1256,18 @@ export function MarketWatch({
                           {movingToken === token && (
                             <div className="px-3.5 py-2 bg-[#FAF7F2] dark:bg-[#1E1C19] border-t border-[#EFEFEF] dark:border-[#2B2B2B] flex flex-wrap items-center gap-1.5 text-[11px]">
                               <span className="text-[#9B9B9B]">Move to:</span>
+                              {groups.length < 2 && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setMovingToken(null);
+                                    setCreatingGroup(true);
+                                  }}
+                                  className="px-2 py-0.5 bg-white dark:bg-[#262626] border border-[#E0E0E0] dark:border-[#363636] rounded text-[#4184F3] hover:border-[#4184F3] cursor-pointer"
+                                >
+                                  + New group
+                                </button>
+                              )}
                               {groups
                                 .filter((g) => g.id !== group.id)
                                 .map((dest) => (
