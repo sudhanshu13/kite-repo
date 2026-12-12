@@ -367,3 +367,9 @@ html:not(.dark) .htlb-visual .holdings-summary-value.text-\[var\(--color-text-de
 
 /* Header indices rail: NIFTY 50 / SENSEX names #444 -> #333 (light theme) */
 html:not(.dark) .htlb-visual [data-testid="top-indices-rail"] .text-\[var\(--color-text-default\)\] { color: #333; }
+
+/* Header menu: +100 weight (links 400 -> 500, active link 600 -> 700) */
+.htlb-visual .kite-header-nav-link,
+.htlb-visual .kite-header-nav-link span { font-weight: 500; }
+.htlb-visual .kite-header-nav-link[aria-current="page"],
+.htlb-visual .kite-header-nav-link[aria-current="page"] span { font-weight: 700; }
