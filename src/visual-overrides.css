@@ -441,3 +441,11 @@ html:not(.dark) .htlb-visual .watchlist-group-header:hover { background-color: #
 /* Holdings chart footer (bar total and Current value / Invested / P&L radios): weight 400 -> 350 */
 .htlb-visual .chart-footer,
 .htlb-visual .chart-footer * { font-weight: 350; }
+
+/* Watchlist group header name in grey */
+.htlb-visual .watchlist-group-header > button > span { color: #9b9b9b; }
+
+/* Holdings Family / Analytics / Download: text 550, line icons a touch heavier to match */
+.htlb-visual .holdings-action-link,
+.htlb-visual .holdings-action-link span { font-weight: 550; }
+.htlb-visual .holdings-action-link svg.lucide { stroke-width: 2.4px; }
