@@ -422,8 +422,8 @@ html.dark .htlb-visual .watchlist-search-field kbd { background: #252525; border
 .htlb-visual .watchlist-group-header {
   box-sizing: border-box; height: 28.2px; min-height: 0; padding: 0 10px; border-bottom-width: 0.8px;
 }
-html:not(.dark) .htlb-visual .watchlist-group-header,
-html:not(.dark) .htlb-visual .watchlist-group-header:hover { background-color: #fffaf2; }
+.htlb-visual .watchlist-group-header,
+.htlb-visual .watchlist-group-header:hover { background-color: rgba(var(--color-bg-2--rgb), 0.1); }
 .htlb-visual .watchlist-group-header > button > span { font-size: 10.8px; line-height: 15.12px; font-weight: 650; }
 .htlb-visual .watchlist-group-header .watchlist-group-actions button { padding: 0; }
 .htlb-visual .watchlist-scroll-content .watchlist-pct-sign { font-size: 10.8px; }
