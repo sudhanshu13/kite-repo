@@ -561,7 +561,10 @@ export function HoldingsView({
               onClick={() => setAnalyticsOpen(true)}
               className="holdings-action-link inline-flex items-center gap-[5px] text-[var(--color-text-4)] hover:text-[#FF5722] active:text-[#FF5722] transition-colors cursor-pointer"
             >
-              <DonutChartIcon className="w-3.5 h-3.5" />
+              <svg viewBox="0 0 100 100" className="donut-chart-icon w-[11px] h-[11px]" aria-hidden="true">
+                <path fill="#2cb9ff" d="M50,97A47,47,0,1,1,97,50C96.79,75.88,75.88,97,50,97Zm0-71.64A24.75,24.75,0,1,0,74.64,50.21,24.74,24.74,0,0,0,50,25.36Z" />
+                <path fill="#0054c6" d="M87.06,78.78A46.3,46.3,0,0,1,50,97,47,47,0,1,1,87.06,21.22L69.46,34.68a24.75,24.75,0,1,0,0,30.43Z" />
+              </svg>
               <span>Analytics</span>
             </button>
 
