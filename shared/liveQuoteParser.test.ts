@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   deriveFuturesSnapshotFromSpot,
+  extractDailyPrevClose,
   parseYahooChartResponse,
 } from './liveQuoteParser.ts';
 import type { Instrument } from './types.ts';
@@ -196,3 +197,25 @@ test('parseYahooChartResponse preserves 1-paisa precision for low-priced stocks 
   assert.equal(parsed.changePercent, 1.39);
 });
 
+
+test('extractDailyPrevClose returns the close of the day before the latest trade', () => {
+  // 7-11 Dec 2026 daily bars for NIFTY (IST midnight-aligned 09:15 starts), last trade Fri 11 Dec.
+  const day = (d: number) => Date.UTC(2026, 11, d, 3, 45) / 1000;
+  const payload = {
+    chart: {
+      result: [
+        {
+          meta: { regularMarketPrice: 25921.8, previousClose: 25963.35, gmtoffset: 19800, regularMarketTime: day(11) + 6 * 3600 },
+          timestamp: [day(7), day(8), day(9), day(10), day(11)],
+          indicators: { quote: [{ close: [25921.2, 25935.35, 25963.35, 25719.45, 25921.8] }] },
+        },
+      ],
+    },
+  };
+  assert.equal(extractDailyPrevClose(payload), 25719.45);
+  const snap = parseYahooChartResponse(payload, NIFTY_INST, Date.now(), extractDailyPrevClose(payload));
+  assert.ok(snap);
+  assert.equal(snap.prevClose, 25719.45);
+  assert.equal(snap.change, 202.35);
+  assert.equal(snap.changePercent, 0.79);
+});
