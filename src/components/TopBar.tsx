@@ -517,7 +517,7 @@ export function TopBar({
             </nav>
 
             {/* Kite Utility Icons (.right-nav): Cart + Notifications Bell + User Avatar/ID */}
-            <div className="flex items-center gap-2 min-[1366px]:gap-[15px] ml-[10px] min-[1366px]:ml-[15px] shrink-0">
+            <div className="header-right flex items-center gap-[12px] min-[1366px]:gap-[20px] ml-[10px] min-[1366px]:ml-[15px] shrink-0">
               {/* Cart (Basket Orders) */}
               <div className="relative">
                 <button
