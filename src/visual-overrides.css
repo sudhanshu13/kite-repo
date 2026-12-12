@@ -380,3 +380,13 @@ html:not(.dark) .htlb-visual [data-testid="top-indices-rail"] .text-\[var\(--col
 .htlb-visual .watchlist-scroll-content :is(.font-semibold, .font-bold),
 .htlb-visual .watchlist-scroll-content :is(.font-semibold, .font-bold) * { font-weight: 700; }
 .htlb-visual .watchlist-scroll-content .watchlist-row[data-row-active="true"] :is(.watchlist-symbol, .watchlist-ltp, .watchlist-ltp *) { font-weight: 700; }
+
+/* Header menu (Dashboard … Funds) fixed at 577.71px wide; extra space shared equally by the links */
+@media (min-width: 1440px) {
+  .htlb-visual nav[aria-label="Primary sections"] { width: 577.71px; flex-shrink: 0; box-sizing: border-box; }
+  .htlb-visual nav[aria-label="Primary sections"] > .kite-header-nav-link { flex: 1 1 auto; }
+}
+@media (min-width: 1440px) {
+  /* make room for the 577.71px menu inside the 1009px right section */
+  .htlb-visual .header-control { width: 118px; }
+}
