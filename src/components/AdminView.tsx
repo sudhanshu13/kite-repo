@@ -673,6 +673,8 @@ export function AdminView({
                   <input
                     id="admin-new-password"
                     type="password"
+                    name="admin-new-password"
+                    autoComplete="new-password"
                     required
                     minLength={4}
                     value={newPassword}
@@ -691,6 +693,7 @@ export function AdminView({
                   <input
                     id="admin-new-pin"
                     type="text"
+                    autoComplete="off"
                     inputMode="numeric"
                     maxLength={6}
                     required
@@ -933,6 +936,8 @@ export function AdminView({
                     <input
                       id="manage-password"
                       type="password"
+                      name="manage-new-password"
+                      autoComplete="new-password"
                       value={editPassword}
                       onChange={(e) => setEditPassword(e.target.value)}
                       placeholder="Leave blank to keep"
@@ -949,6 +954,7 @@ export function AdminView({
                     <input
                       id="manage-pin"
                       type="text"
+                      autoComplete="off"
                       inputMode="numeric"
                       maxLength={6}
                       value={editPin}
