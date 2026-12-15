@@ -461,7 +461,13 @@ html.dark .htlb-visual .watchlist-search-field kbd { background: #252525; border
 
 .htlb-visual .sortable-th .sort-arrow { position: absolute; left: 7px; top: 50%; transform: translateY(-50%); display: flex; color: #9b9b9b; }
 .htlb-visual .sortable-th:first-child .sort-arrow { left: auto; right: 7px; }
-.htlb-visual .sortable-th .sort-arrow svg { width: 10px; height: 10px; stroke-width: 2.5px; }
+.htlb-visual .sortable-th .sort-arrow svg { width: 12px; height: 12px; stroke-width: 2.2px; }
+/* Like live: hovering a header cell tints it, keeps the text #9b9b9b and shows the chevron */
+.htlb-visual .sortable-th .sort-arrow { visibility: hidden; pointer-events: none; }
+.htlb-visual .sortable-th:hover .sort-arrow, .htlb-visual .sortable-th .sort-arrow.is-active { visibility: visible; }
+.htlb-visual:not(#_) .holdings-table .sortable-th:hover, .htlb-visual:not(#_) .holdings-table .sortable-th:hover .sort-handle { color: #9b9b9b !important; }
+html:not(.dark) .htlb-visual .holdings-table .sortable-th:hover { background-color: #f8f8f8; }
+html.dark .htlb-visual .holdings-table .sortable-th:hover { background-color: rgba(255, 255, 255, 0.04); }
 html:not(.dark) .htlb-visual .holdings-table .is-sorted { background-color: #f8f8f8; }
 html.dark .htlb-visual .holdings-table .is-sorted { background-color: rgba(255, 255, 255, 0.04); }
 

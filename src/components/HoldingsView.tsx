@@ -709,11 +709,9 @@ export function HoldingsView({
                       <button type="button" className="sort-handle cursor-pointer" onClick={() => toggleSort('symbol')}>
                         Instrument
                       </button>
-                      {sort?.key === 'symbol' && (
-                        <span className="sort-arrow" aria-hidden="true">
-                          {sort.dir === 'asc' ? <ChevronUp /> : <ChevronDown />}
-                        </span>
-                      )}
+                      <span className={`sort-arrow${sort?.key === 'symbol' ? ' is-active' : ''}`} aria-hidden="true">
+                        {sort?.key === 'symbol' && sort.dir === 'desc' ? <ChevronDown /> : <ChevronUp />}
+                      </span>
                     </th>
                     <th
                       className={`sortable-th relative py-[12px] px-[6px] xl:px-[10px] font-normal text-right whitespace-nowrap${sortedCls('quantity')}`}
@@ -722,11 +720,9 @@ export function HoldingsView({
                       <button type="button" className="sort-handle cursor-pointer" onClick={() => toggleSort('quantity')}>
                         {activeTab === 'mutual_funds' ? 'Units' : 'Qty.'}
                       </button>
-                      {sort?.key === 'quantity' && (
-                        <span className="sort-arrow" aria-hidden="true">
-                          {sort.dir === 'asc' ? <ChevronUp /> : <ChevronDown />}
-                        </span>
-                      )}
+                      <span className={`sort-arrow${sort?.key === 'quantity' ? ' is-active' : ''}`} aria-hidden="true">
+                        {sort?.key === 'quantity' && sort.dir === 'desc' ? <ChevronDown /> : <ChevronUp />}
+                      </span>
                     </th>
                     <th
                       className={`sortable-th relative py-[12px] px-[6px] xl:px-[10px] font-normal text-right whitespace-nowrap${sortedCls('averagePrice')}`}
@@ -735,11 +731,9 @@ export function HoldingsView({
                       <button type="button" className="sort-handle cursor-pointer" onClick={() => toggleSort('averagePrice')}>
                         {activeTab === 'mutual_funds' ? 'Avg. NAV' : 'Avg. cost'}
                       </button>
-                      {sort?.key === 'averagePrice' && (
-                        <span className="sort-arrow" aria-hidden="true">
-                          {sort.dir === 'asc' ? <ChevronUp /> : <ChevronDown />}
-                        </span>
-                      )}
+                      <span className={`sort-arrow${sort?.key === 'averagePrice' ? ' is-active' : ''}`} aria-hidden="true">
+                        {sort?.key === 'averagePrice' && sort.dir === 'desc' ? <ChevronDown /> : <ChevronUp />}
+                      </span>
                     </th>
                     <th
                       className={`sortable-th relative py-[12px] px-[6px] xl:px-[10px] font-normal text-right border-r border-[var(--color-border-1)] whitespace-nowrap${sortedCls('ltp')}`}
@@ -748,11 +742,9 @@ export function HoldingsView({
                       <button type="button" className="sort-handle cursor-pointer" onClick={() => toggleSort('ltp')}>
                         {activeTab === 'mutual_funds' ? 'NAV' : 'LTP'}
                       </button>
-                      {sort?.key === 'ltp' && (
-                        <span className="sort-arrow" aria-hidden="true">
-                          {sort.dir === 'asc' ? <ChevronUp /> : <ChevronDown />}
-                        </span>
-                      )}
+                      <span className={`sort-arrow${sort?.key === 'ltp' ? ' is-active' : ''}`} aria-hidden="true">
+                        {sort?.key === 'ltp' && sort.dir === 'desc' ? <ChevronDown /> : <ChevronUp />}
+                      </span>
                     </th>
                     <th
                       className={`sortable-th relative py-[12px] px-[6px] xl:px-[10px] font-normal text-right whitespace-nowrap${sortedCls('investedValue')}`}
@@ -761,11 +753,9 @@ export function HoldingsView({
                       <button type="button" className="sort-handle cursor-pointer" onClick={() => toggleSort('investedValue')}>
                         Invested
                       </button>
-                      {sort?.key === 'investedValue' && (
-                        <span className="sort-arrow" aria-hidden="true">
-                          {sort.dir === 'asc' ? <ChevronUp /> : <ChevronDown />}
-                        </span>
-                      )}
+                      <span className={`sort-arrow${sort?.key === 'investedValue' ? ' is-active' : ''}`} aria-hidden="true">
+                        {sort?.key === 'investedValue' && sort.dir === 'desc' ? <ChevronDown /> : <ChevronUp />}
+                      </span>
                     </th>
                     <th
                       className={`sortable-th relative py-[12px] px-[6px] xl:px-[10px] font-normal text-right whitespace-nowrap${sortedCls('currentValue')}`}
@@ -774,11 +764,9 @@ export function HoldingsView({
                       <button type="button" className="sort-handle cursor-pointer" onClick={() => toggleSort('currentValue')}>
                         Cur. val
                       </button>
-                      {sort?.key === 'currentValue' && (
-                        <span className="sort-arrow" aria-hidden="true">
-                          {sort.dir === 'asc' ? <ChevronUp /> : <ChevronDown />}
-                        </span>
-                      )}
+                      <span className={`sort-arrow${sort?.key === 'currentValue' ? ' is-active' : ''}`} aria-hidden="true">
+                        {sort?.key === 'currentValue' && sort.dir === 'desc' ? <ChevronDown /> : <ChevronUp />}
+                      </span>
                     </th>
                     <th
                       className={`sortable-th relative py-[12px] px-[6px] xl:px-[10px] font-normal text-right bg-[var(--color-bg-1)] whitespace-nowrap${sortedCls('pnl')}`}
@@ -787,11 +775,9 @@ export function HoldingsView({
                       <button type="button" className="sort-handle cursor-pointer" onClick={() => toggleSort('pnl')}>
                         P&amp;L
                       </button>
-                      {sort?.key === 'pnl' && (
-                        <span className="sort-arrow" aria-hidden="true">
-                          {sort.dir === 'asc' ? <ChevronUp /> : <ChevronDown />}
-                        </span>
-                      )}
+                      <span className={`sort-arrow${sort?.key === 'pnl' ? ' is-active' : ''}`} aria-hidden="true">
+                        {sort?.key === 'pnl' && sort.dir === 'desc' ? <ChevronDown /> : <ChevronUp />}
+                      </span>
                     </th>
                     <th
                       className={`sortable-th relative py-[12px] px-[6px] xl:px-[10px] font-normal text-right whitespace-nowrap${sortedCls('pnlPercent')}`}
@@ -800,11 +786,9 @@ export function HoldingsView({
                       <button type="button" className="sort-handle cursor-pointer" onClick={() => toggleSort('pnlPercent')}>
                         Net chg.
                       </button>
-                      {sort?.key === 'pnlPercent' && (
-                        <span className="sort-arrow" aria-hidden="true">
-                          {sort.dir === 'asc' ? <ChevronUp /> : <ChevronDown />}
-                        </span>
-                      )}
+                      <span className={`sort-arrow${sort?.key === 'pnlPercent' ? ' is-active' : ''}`} aria-hidden="true">
+                        {sort?.key === 'pnlPercent' && sort.dir === 'desc' ? <ChevronDown /> : <ChevronUp />}
+                      </span>
                     </th>
                     <th
                       className={`sortable-th relative py-[12px] px-[6px] xl:px-[10px] font-normal text-right whitespace-nowrap${sortedCls('dayChangePercent')}`}
@@ -813,11 +797,9 @@ export function HoldingsView({
                       <button type="button" className="sort-handle cursor-pointer" onClick={() => toggleSort('dayChangePercent')}>
                         Day chg.
                       </button>
-                      {sort?.key === 'dayChangePercent' && (
-                        <span className="sort-arrow" aria-hidden="true">
-                          {sort.dir === 'asc' ? <ChevronUp /> : <ChevronDown />}
-                        </span>
-                      )}
+                      <span className={`sort-arrow${sort?.key === 'dayChangePercent' ? ' is-active' : ''}`} aria-hidden="true">
+                        {sort?.key === 'dayChangePercent' && sort.dir === 'desc' ? <ChevronDown /> : <ChevronUp />}
+                      </span>
                     </th>
                     <th className="py-[12px] px-0 w-[24px] font-normal text-right" aria-label="Row actions" />
                   </tr>
