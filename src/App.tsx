@@ -114,7 +114,7 @@ export default function App() {
     }
   }, [theme]);
 
-  // Initial auth check + ?autostart=1 demo fast path
+  // Initial auth check
   useEffect(() => {
     let active = true;
     async function bootstrapAuth() {
@@ -130,20 +130,6 @@ export default function App() {
             setUser(data.user);
             setAuthChecked(true);
             return;
-          }
-        }
-        const params = new URLSearchParams(window.location.search);
-        if (params.get('autostart') === '1') {
-          const demoRes = await apiFetch('/api/auth/demo', { method: 'POST' });
-          if (demoRes.ok) {
-            const data = (await demoRes.json()) as {
-              user?: AuthUser;
-              token?: string;
-            };
-            if (active && data.user) {
-              if (data.token) setAuthToken(data.token);
-              setUser(data.user);
-            }
           }
         }
       } finally {
