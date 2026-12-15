@@ -438,9 +438,14 @@ html.dark .htlb-visual .watchlist-search-field kbd { background: #252525; border
 .htlb-visual .holdings-action-link svg.lucide { width: 15.1px; height: 11px; }
 .htlb-visual .holdings-action-link svg.donut-chart-icon { width: 9px; height: 9px; }
 
-/* Holdings chart footer (bar total and Current value / Invested / P&L radios): weight 400 -> 350 */
+/* Holdings chart footer matched to the live layout: total 16px/25.6px and
+   Current value / Invested / P&L 12px, all weight 400; 13px radios; 10px top gap under the bar */
 .htlb-visual .chart-footer,
-.htlb-visual .chart-footer * { font-weight: 350; }
+.htlb-visual .chart-footer * { font-weight: 400; }
+.htlb-visual .chart-footer { padding-top: 10px; }
+.htlb-visual .chart-footer > :first-child { line-height: 25.6px; }
+.htlb-visual .chart-footer label { gap: 4px; }
+.htlb-visual .chart-footer input[type="radio"] { width: 13px; height: 13px; margin: 0; }
 
 /* Watchlist group header name in grey */
 .htlb-visual .watchlist-group-header > button > span { color: #9b9b9b; }
