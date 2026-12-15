@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import {
   Activity,
   ChevronDown,
+  ChevronUp,
   Download,
   Pencil,
   Plus,
@@ -113,6 +114,17 @@ interface UnifiedHoldingRow {
   dayChangePercent: number;
 }
 
+type SortKey =
+  | 'symbol'
+  | 'quantity'
+  | 'averagePrice'
+  | 'ltp'
+  | 'investedValue'
+  | 'currentValue'
+  | 'pnl'
+  | 'pnlPercent'
+  | 'dayChangePercent';
+
 interface HoldingsViewProps {
   holdings: Holding[];
   quotes: Record<number, MarketQuote>;
@@ -169,6 +181,7 @@ export function HoldingsView({
   const [subFilter, setSubFilter] = useState<EquitySubFilter>('All equity');
   const [searchQuery, setSearchQuery] = useState('');
   const [barMode, setBarMode] = useState<BarMode>('current');
+  const [sort, setSort] = useState<{ key: SortKey; dir: 'asc' | 'desc' } | null>(null);
   const [mutualFunds, setMutualFunds] = useState<MutualFundHolding[]>(INITIAL_MUTUAL_FUNDS);
 
   // Three-dot action dropdown & Edit modal state
@@ -298,6 +311,25 @@ export function HoldingsView({
   }, [tabRows, subFilter, searchQuery]);
 
   const totals = useMemo(() => computeHoldingsTotals(filteredRows), [filteredRows]);
+
+  // Column sort: clicking a header sorts ascending, clicking again flips the direction.
+  const sortedRows = useMemo(() => {
+    if (!sort) return filteredRows;
+    const dir = sort.dir === 'asc' ? 1 : -1;
+    return [...filteredRows].sort((a, b) => {
+      const av = a[sort.key];
+      const bv = b[sort.key];
+      if (typeof av === 'string' && typeof bv === 'string') return av.localeCompare(bv) * dir;
+      return ((av as number) - (bv as number)) * dir;
+    });
+  }, [filteredRows, sort]);
+
+  function toggleSort(key: SortKey) {
+    setSort((prev) =>
+      prev?.key === key ? { key, dir: prev.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: 'asc' },
+    );
+  }
+  const sortedCls = (key: SortKey) => (sort?.key === key ? ' is-sorted' : '');
 
   const barSegments = useMemo(() => {
     const raw = filteredRows.map((row, idx) => {
@@ -669,38 +701,128 @@ export function HoldingsView({
               <table className="holdings-table w-full text-[14px] text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[var(--color-border-1)] text-[12px] text-[var(--color-text-1)]">
-                    <th className="py-[12px] px-[6px] xl:px-[10px] font-normal border-r border-[var(--color-border-1)] min-w-[112px]">
-                      Instrument
+                    <th
+                      className={`sortable-th relative py-[12px] px-[6px] xl:px-[10px] font-normal border-r border-[var(--color-border-1)] min-w-[112px]${sortedCls('symbol')}`}
+                      aria-sort={sort?.key === 'symbol' ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'}
+                    >
+                      <button type="button" className="sort-handle cursor-pointer" onClick={() => toggleSort('symbol')}>
+                        Instrument
+                      </button>
+                      {sort?.key === 'symbol' && (
+                        <span className="sort-arrow" aria-hidden="true">
+                          {sort.dir === 'asc' ? <ChevronUp /> : <ChevronDown />}
+                        </span>
+                      )}
                     </th>
-                    <th className="py-[12px] px-[6px] xl:px-[10px] font-normal text-right whitespace-nowrap">
-                      {activeTab === 'mutual_funds' ? 'Units' : 'Qty.'}
+                    <th
+                      className={`sortable-th relative py-[12px] px-[6px] xl:px-[10px] font-normal text-right whitespace-nowrap${sortedCls('quantity')}`}
+                      aria-sort={sort?.key === 'quantity' ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'}
+                    >
+                      <button type="button" className="sort-handle cursor-pointer" onClick={() => toggleSort('quantity')}>
+                        {activeTab === 'mutual_funds' ? 'Units' : 'Qty.'}
+                      </button>
+                      {sort?.key === 'quantity' && (
+                        <span className="sort-arrow" aria-hidden="true">
+                          {sort.dir === 'asc' ? <ChevronUp /> : <ChevronDown />}
+                        </span>
+                      )}
                     </th>
-                    <th className="py-[12px] px-[6px] xl:px-[10px] font-normal text-right whitespace-nowrap">
-                      {activeTab === 'mutual_funds' ? 'Avg. NAV' : 'Avg. cost'}
+                    <th
+                      className={`sortable-th relative py-[12px] px-[6px] xl:px-[10px] font-normal text-right whitespace-nowrap${sortedCls('averagePrice')}`}
+                      aria-sort={sort?.key === 'averagePrice' ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'}
+                    >
+                      <button type="button" className="sort-handle cursor-pointer" onClick={() => toggleSort('averagePrice')}>
+                        {activeTab === 'mutual_funds' ? 'Avg. NAV' : 'Avg. cost'}
+                      </button>
+                      {sort?.key === 'averagePrice' && (
+                        <span className="sort-arrow" aria-hidden="true">
+                          {sort.dir === 'asc' ? <ChevronUp /> : <ChevronDown />}
+                        </span>
+                      )}
                     </th>
-                    <th className="py-[12px] px-[6px] xl:px-[10px] font-normal text-right border-r border-[var(--color-border-1)] whitespace-nowrap">
-                      {activeTab === 'mutual_funds' ? 'NAV' : 'LTP'}
+                    <th
+                      className={`sortable-th relative py-[12px] px-[6px] xl:px-[10px] font-normal text-right border-r border-[var(--color-border-1)] whitespace-nowrap${sortedCls('ltp')}`}
+                      aria-sort={sort?.key === 'ltp' ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'}
+                    >
+                      <button type="button" className="sort-handle cursor-pointer" onClick={() => toggleSort('ltp')}>
+                        {activeTab === 'mutual_funds' ? 'NAV' : 'LTP'}
+                      </button>
+                      {sort?.key === 'ltp' && (
+                        <span className="sort-arrow" aria-hidden="true">
+                          {sort.dir === 'asc' ? <ChevronUp /> : <ChevronDown />}
+                        </span>
+                      )}
                     </th>
-                    <th className="py-[12px] px-[6px] xl:px-[10px] font-normal text-right whitespace-nowrap">
-                      Invested
+                    <th
+                      className={`sortable-th relative py-[12px] px-[6px] xl:px-[10px] font-normal text-right whitespace-nowrap${sortedCls('investedValue')}`}
+                      aria-sort={sort?.key === 'investedValue' ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'}
+                    >
+                      <button type="button" className="sort-handle cursor-pointer" onClick={() => toggleSort('investedValue')}>
+                        Invested
+                      </button>
+                      {sort?.key === 'investedValue' && (
+                        <span className="sort-arrow" aria-hidden="true">
+                          {sort.dir === 'asc' ? <ChevronUp /> : <ChevronDown />}
+                        </span>
+                      )}
                     </th>
-                    <th className="py-[12px] px-[6px] xl:px-[10px] font-normal text-right whitespace-nowrap">
-                      Cur. val
+                    <th
+                      className={`sortable-th relative py-[12px] px-[6px] xl:px-[10px] font-normal text-right whitespace-nowrap${sortedCls('currentValue')}`}
+                      aria-sort={sort?.key === 'currentValue' ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'}
+                    >
+                      <button type="button" className="sort-handle cursor-pointer" onClick={() => toggleSort('currentValue')}>
+                        Cur. val
+                      </button>
+                      {sort?.key === 'currentValue' && (
+                        <span className="sort-arrow" aria-hidden="true">
+                          {sort.dir === 'asc' ? <ChevronUp /> : <ChevronDown />}
+                        </span>
+                      )}
                     </th>
-                    <th className="py-[12px] px-[6px] xl:px-[10px] font-normal text-right bg-[var(--color-bg-1)] whitespace-nowrap">
-                      P&amp;L
+                    <th
+                      className={`sortable-th relative py-[12px] px-[6px] xl:px-[10px] font-normal text-right bg-[var(--color-bg-1)] whitespace-nowrap${sortedCls('pnl')}`}
+                      aria-sort={sort?.key === 'pnl' ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'}
+                    >
+                      <button type="button" className="sort-handle cursor-pointer" onClick={() => toggleSort('pnl')}>
+                        P&amp;L
+                      </button>
+                      {sort?.key === 'pnl' && (
+                        <span className="sort-arrow" aria-hidden="true">
+                          {sort.dir === 'asc' ? <ChevronUp /> : <ChevronDown />}
+                        </span>
+                      )}
                     </th>
-                    <th className="py-[12px] px-[6px] xl:px-[10px] font-normal text-right whitespace-nowrap">
-                      Net chg.
+                    <th
+                      className={`sortable-th relative py-[12px] px-[6px] xl:px-[10px] font-normal text-right whitespace-nowrap${sortedCls('pnlPercent')}`}
+                      aria-sort={sort?.key === 'pnlPercent' ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'}
+                    >
+                      <button type="button" className="sort-handle cursor-pointer" onClick={() => toggleSort('pnlPercent')}>
+                        Net chg.
+                      </button>
+                      {sort?.key === 'pnlPercent' && (
+                        <span className="sort-arrow" aria-hidden="true">
+                          {sort.dir === 'asc' ? <ChevronUp /> : <ChevronDown />}
+                        </span>
+                      )}
                     </th>
-                    <th className="py-[12px] px-[6px] xl:px-[10px] font-normal text-right whitespace-nowrap">
-                      Day chg.
+                    <th
+                      className={`sortable-th relative py-[12px] px-[6px] xl:px-[10px] font-normal text-right whitespace-nowrap${sortedCls('dayChangePercent')}`}
+                      aria-sort={sort?.key === 'dayChangePercent' ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'}
+                    >
+                      <button type="button" className="sort-handle cursor-pointer" onClick={() => toggleSort('dayChangePercent')}>
+                        Day chg.
+                      </button>
+                      {sort?.key === 'dayChangePercent' && (
+                        <span className="sort-arrow" aria-hidden="true">
+                          {sort.dir === 'asc' ? <ChevronUp /> : <ChevronDown />}
+                        </span>
+                      )}
                     </th>
                     <th className="py-[12px] px-0 w-[24px] font-normal text-right" aria-label="Row actions" />
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--color-border-1)]">
-                  {filteredRows.map((row) => {
+                  {sortedRows.map((row) => {
                     const isMenuOpen = openMenu?.key === row.key;
                     return (
                       <tr
@@ -708,7 +830,7 @@ export function HoldingsView({
                         data-testid="holding-row"
                         className="group hover:bg-[#EFEAE5] dark:hover:bg-[#2B2521] transition-colors"
                       >
-                        <td className="py-[10px] px-[6px] xl:px-[10px] border-r border-[var(--color-border-1)] max-w-[180px] xl:max-w-[235px]">
+                        <td className={`py-[10px] px-[6px] xl:px-[10px] border-r border-[var(--color-border-1)] max-w-[180px] xl:max-w-[235px]${sortedCls('symbol')}`}>
                           <div className="flex items-center gap-1.5 min-w-0">
                             {row.type === 'equity' && row.token !== undefined ? (
                               <button
@@ -745,40 +867,38 @@ export function HoldingsView({
                           )}
                         </td>
 
-                        <td className="py-[10px] px-[6px] xl:px-[10px] text-right tabular-nums text-[var(--color-text-default)] whitespace-nowrap">
+                        <td className={`py-[10px] px-[6px] xl:px-[10px] text-right tabular-nums text-[var(--color-text-default)] whitespace-nowrap${sortedCls('quantity')}`}>
                           {row.type === 'mutual_funds' ? row.quantity.toFixed(2) : row.quantity}
                         </td>
 
-                        <td className="py-[10px] px-[6px] xl:px-[10px] text-right tabular-nums text-[var(--color-text-default)] whitespace-nowrap">
+                        <td className={`py-[10px] px-[6px] xl:px-[10px] text-right tabular-nums text-[var(--color-text-default)] whitespace-nowrap${sortedCls('averagePrice')}`}>
                           {formatPrice(row.averagePrice)}
                         </td>
 
-                        <td className="py-[10px] px-[6px] xl:px-[10px] text-right tabular-nums text-[var(--color-text-default)] border-r border-[var(--color-border-1)] whitespace-nowrap">
+                        <td className={`py-[10px] px-[6px] xl:px-[10px] text-right tabular-nums text-[var(--color-text-default)] border-r border-[var(--color-border-1)] whitespace-nowrap${sortedCls('ltp')}`}>
                           {formatPrice(row.ltp)}
                         </td>
 
-                        <td className="py-[10px] px-[6px] xl:px-[10px] text-right tabular-nums text-[var(--color-text-default)] whitespace-nowrap">
+                        <td className={`py-[10px] px-[6px] xl:px-[10px] text-right tabular-nums text-[var(--color-text-default)] whitespace-nowrap${sortedCls('investedValue')}`}>
                           {formatPrice(row.investedValue)}
                         </td>
 
-                        <td className="py-[10px] px-[6px] xl:px-[10px] text-right tabular-nums text-[var(--color-text-default)] whitespace-nowrap">
+                        <td className={`py-[10px] px-[6px] xl:px-[10px] text-right tabular-nums text-[var(--color-text-default)] whitespace-nowrap${sortedCls('currentValue')}`}>
                           {formatPrice(row.currentValue)}
                         </td>
 
-                        <td
-                          className={`py-[10px] px-[6px] xl:px-[10px] text-right tabular-nums bg-[var(--color-bg-1)] group-hover:bg-[#E7E0D9] dark:group-hover:bg-[#322B26] transition-colors whitespace-nowrap ${getWorkspaceChangeColorClass(row.pnl)}`}
+                        <td className={`py-[10px] px-[6px] xl:px-[10px] text-right tabular-nums bg-[var(--color-bg-1)] group-hover:bg-[#E7E0D9] dark:group-hover:bg-[#322B26] transition-colors whitespace-nowrap ${getWorkspaceChangeColorClass(row.pnl)}${sortedCls('pnl')}`}
                         >
                           {formatIndianSigned(row.pnl)}
                         </td>
 
-                        <td
-                          className={`py-[10px] px-[6px] xl:px-[10px] text-right tabular-nums text-[10.8px] whitespace-nowrap ${getWorkspaceChangeColorClass(row.pnlPercent)}`}
+                        <td className={`py-[10px] px-[6px] xl:px-[10px] text-right tabular-nums text-[10.8px] whitespace-nowrap ${getWorkspaceChangeColorClass(row.pnlPercent)}${sortedCls('pnlPercent')}`}
                         >
                           {row.pnlPercent >= 0 ? '+' : ''}
                           {row.pnlPercent.toFixed(2)}%
                         </td>
 
-                        <td className="py-[10px] px-[6px] xl:px-[10px] text-right tabular-nums text-[10.8px] whitespace-nowrap">
+                        <td className={`py-[10px] px-[6px] xl:px-[10px] text-right tabular-nums text-[10.8px] whitespace-nowrap${sortedCls('dayChangePercent')}`}>
                           <span className={getWorkspaceChangeColorClass(row.dayChangePercent)}>
                             {row.dayChangePercent >= 0 ? '+' : ''}
                             {row.dayChangePercent.toFixed(2)}%
@@ -876,17 +996,19 @@ export function HoldingsView({
             <div className="mt-[20px]">
               <div
                 aria-label="Holdings allocation breakdown bar"
-                className="holdings-chart-bar h-[72px] w-full flex overflow-hidden rounded-[2px] bg-[var(--color-bg-1)]"
+                className="holdings-chart-bar h-[72px] w-full flex rounded-[2px] bg-[var(--color-bg-1)]"
               >
                 {barSegments.map((seg) => (
                   <div
                     key={seg.key}
-                    title={`${seg.symbol}: ₹${formatPrice(seg.signedValue)} (${seg.pct.toFixed(1)}%)`}
+                    role="img"
+                    aria-label={`${seg.symbol} (₹${seg.signedValue.toFixed(2)})`}
+                    data-tooltip={`${seg.symbol} (₹${seg.signedValue.toFixed(2)})`}
                     style={{
                       flex: `${Math.max(seg.pct, 1.5)} 1 0%`,
                       backgroundColor: seg.color,
                     }}
-                    className="chart-segment h-full transition-all duration-300 hover:opacity-90"
+                    className="chart-segment relative h-full transition-all duration-300 hover:opacity-90"
                   />
                 ))}
               </div>

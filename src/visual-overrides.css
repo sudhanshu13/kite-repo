@@ -359,7 +359,7 @@ html:not(.dark) .htlb-visual .holdings-action-link:hover > svg:is(.lucide, .ui-i
    so other font-bold text keeps its previous rendered weight (600). */
 .htlb-visual .holdings-total-row,
 .htlb-visual .holdings-total-row td,
-.htlb-visual .holdings-total-row td * { font-weight: 700; }
+.htlb-visual .holdings-total-row td * { font-weight: 750; }
 .htlb-visual .font-bold:not(.holdings-total-row *) { font-weight: 600; }
 
 /* Holdings summary: Total investment and Current value figures #333 (light theme) */
@@ -449,3 +449,41 @@ html.dark .htlb-visual .watchlist-search-field kbd { background: #252525; border
 .htlb-visual .holdings-action-link,
 .htlb-visual .holdings-action-link span { font-weight: 550; }
 .htlb-visual .holdings-action-link svg.lucide { stroke-width: 2.4px; }
+
+/* Holdings table: sortable headers like the live layout. The sorted column gets a
+   #f8f8f8 tint and a small chevron 7px in from the cell's left (right edge for Instrument). */
+.htlb-visual .sortable-th .sort-handle { font: inherit; color: inherit; background: none; border: 0; padding: 0; }
+.htlb-visual .sortable-th .sort-handle:hover { color: #444; }
+.htlb-visual .sortable-th .sort-arrow { position: absolute; left: 7px; top: 50%; transform: translateY(-50%); display: flex; color: #9b9b9b; }
+.htlb-visual .sortable-th:first-child .sort-arrow { left: auto; right: 7px; }
+.htlb-visual .sortable-th .sort-arrow svg { width: 10px; height: 10px; stroke-width: 2.5px; }
+html:not(.dark) .htlb-visual .holdings-table .is-sorted { background-color: #f8f8f8; }
+html.dark .htlb-visual .holdings-table .is-sorted { background-color: rgba(255, 255, 255, 0.04); }
+
+/* Holdings allocation bar: dark tooltip to the left of the hovered block, like the live chart */
+.htlb-visual .holdings-chart-bar > .chart-segment:first-child { border-radius: 2px 0 0 2px; }
+.htlb-visual .holdings-chart-bar > .chart-segment:last-child { border-radius: 0 2px 2px 0; }
+.htlb-visual .chart-segment[data-tooltip]::after,
+.htlb-visual .chart-segment[data-tooltip]::before {
+  position: absolute; top: 50%; right: 100%; opacity: 0; pointer-events: none; z-index: 20;
+  transform: translateY(-50%);
+}
+.htlb-visual .chart-segment[data-tooltip]::after {
+  content: attr(data-tooltip);
+  margin-right: 11px; box-sizing: content-box; width: 80px; padding: 6px 12px; border-radius: 4px;
+  background: rgba(17, 17, 17, 0.9); color: #fff;
+  font-size: 12px; line-height: 19.2px; font-weight: 600; white-space: normal; text-align: left;
+}
+.htlb-visual .chart-segment[data-tooltip]::before {
+  content: ''; margin-right: 5px; width: 0; height: 0;
+  border-top: 9px solid transparent; border-bottom: 9px solid transparent;
+  border-left: 6px solid rgba(17, 17, 17, 0.9);
+}
+.htlb-visual .chart-segment[data-tooltip]:hover::after,
+.htlb-visual .chart-segment[data-tooltip]:hover::before { opacity: 1; }
+/* The leftmost block has no room on its left (the page panel clips it), so its tooltip opens inside it */
+.htlb-visual .chart-segment[data-tooltip]:first-child::after { right: auto; left: 100%; margin: 0; left: 11px; }
+.htlb-visual .chart-segment[data-tooltip]:first-child::before {
+  right: auto; left: 5px; margin: 0;
+  border-left: 0; border-right: 6px solid rgba(17, 17, 17, 0.9);
+}
