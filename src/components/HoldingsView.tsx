@@ -1000,7 +1000,7 @@ export function HoldingsView({
                       flex: `${Math.max(seg.pct, 1.5)} 1 0%`,
                       backgroundColor: seg.color,
                     }}
-                    className="chart-segment relative h-full transition-all duration-300 hover:opacity-90"
+                    className="chart-segment relative h-full"
                   />
                 ))}
               </div>
