@@ -461,7 +461,8 @@ html.dark .htlb-visual .watchlist-search-field kbd { background: #252525; border
 
 .htlb-visual .sortable-th .sort-arrow { position: absolute; left: 7px; top: 50%; transform: translateY(-50%); display: flex; color: #9b9b9b; }
 .htlb-visual .sortable-th:first-child .sort-arrow { left: auto; right: 7px; }
-.htlb-visual .sortable-th .sort-arrow svg { width: 12px; height: 12px; stroke-width: 2.2px; }
+.htlb-visual .sortable-th .sort-arrow { width: 10px; height: 5px; }
+.htlb-visual .sortable-th .sort-arrow svg { display: block; width: 10px; height: 5px; }
 /* Like live: hovering a header cell tints it, keeps the text #9b9b9b and shows the chevron */
 .htlb-visual .sortable-th .sort-arrow { visibility: hidden; pointer-events: none; }
 .htlb-visual .sortable-th:hover .sort-arrow, .htlb-visual .sortable-th .sort-arrow.is-active { visibility: visible; }
@@ -477,27 +478,30 @@ html.dark .htlb-visual .holdings-table .is-sorted { background-color: rgba(255, 
 .htlb-visual .chart-segment[data-tooltip]::after,
 .htlb-visual .chart-segment[data-tooltip]::before {
   position: absolute; top: 50%; right: 100%; opacity: 0; pointer-events: none; z-index: 20;
-  transform: translateY(-50%);
+  transform: translate(10px, -50%);
+  transition: opacity 0.18s ease-out, transform 0.18s ease-out;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
 }
 .htlb-visual .chart-segment[data-tooltip]::after {
   content: attr(data-tooltip);
   margin-right: 11px; box-sizing: content-box; width: 80px; padding: 6px 12px; border-radius: 4px;
   background: rgba(17, 17, 17, 0.9); color: #fff;
-  font-size: 12px; line-height: 19.2px; font-weight: 600; white-space: normal; text-align: left;
+  font-family: inherit; font-size: 12px; line-height: 19.2px; font-weight: 600; letter-spacing: normal;
+  white-space: normal; text-align: left;
 }
 .htlb-visual .chart-segment[data-tooltip]::before {
-  content: ''; margin-right: 5px; width: 0; height: 0;
-  border-top: 9px solid transparent; border-bottom: 9px solid transparent;
-  border-left: 6px solid rgba(17, 17, 17, 0.9);
+  content: ''; margin-right: 5px; width: 6px; height: 18px;
+  background: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='18'%3E%3Cpath fill='rgba(17,17,17,0.9)' d='M0 0C0 4.5 6 7 6 9S0 13.5 0 18Z'/%3E%3C/svg%3E") no-repeat 0 0 / 100% auto;
 }
 .htlb-visual .chart-segment[data-tooltip]:hover::after,
-.htlb-visual .chart-segment[data-tooltip]:hover::before { opacity: 1; }
+.htlb-visual .chart-segment[data-tooltip]:hover::before { opacity: 1; transform: translate(0, -50%); }
 /* The leftmost block has no room on its left (the page panel clips it), so its tooltip opens inside it */
-.htlb-visual .chart-segment[data-tooltip]:first-child::after { right: auto; left: 100%; margin: 0; left: 11px; }
-.htlb-visual .chart-segment[data-tooltip]:first-child::before {
-  right: auto; left: 5px; margin: 0;
-  border-left: 0; border-right: 6px solid rgba(17, 17, 17, 0.9);
-}
+.htlb-visual .chart-segment[data-tooltip]:first-child::after,
+.htlb-visual .chart-segment[data-tooltip]:first-child::before { right: auto; margin: 0; transform: translate(-10px, -50%); }
+.htlb-visual .chart-segment[data-tooltip]:first-child::after { left: 11px; }
+.htlb-visual .chart-segment[data-tooltip]:first-child::before { left: 5px; transform: translate(-10px, -50%) scaleX(-1); }
+.htlb-visual .chart-segment[data-tooltip]:first-child:hover::after { transform: translate(0, -50%); }
+.htlb-visual .chart-segment[data-tooltip]:first-child:hover::before { transform: translate(0, -50%) scaleX(-1); }
 /* Sort headers stay grey on hover/click like live (beat the global orange hover); Instrument column is not tinted */
 .htlb-visual:not(#_) .holdings-table .sortable-th .sort-handle:is(:hover, :active, :focus) { color: inherit !important; }
 html:not(.dark) .htlb-visual .holdings-table :is(th, td):first-child.is-sorted,
