@@ -342,8 +342,21 @@ export class TradingStore {
         const raw = fs.readFileSync(this.dataFile, 'utf-8');
         this.data = JSON.parse(raw) as PersistedData;
       }
-    } catch {
+    } catch (err) {
+      // Never silently replace saved users with fresh defaults: keep the
+      // unreadable file aside so nothing is lost, then start clean.
+      console.error('Failed to read store, keeping a copy aside:', err);
+      try {
+        if (fs.existsSync(this.dataFile)) {
+          fs.copyFileSync(this.dataFile, `${this.dataFile}.corrupt-${Date.now()}`);
+        }
+      } catch {
+        // ignore
+      }
       this.data = { users: {} };
+    }
+    if (!this.data || typeof this.data !== 'object' || !this.data.users) {
+      this.data = { ...(this.data || {}), users: {} } as PersistedData;
     }
 
     let dirty = false;
@@ -468,7 +481,11 @@ export class TradingStore {
       if (!fs.existsSync(dir)) {
         fs.mkdirSync(dir, { recursive: true });
       }
-      fs.writeFileSync(this.dataFile, JSON.stringify(this.data, null, 2), 'utf-8');
+      // Write to a temp file and rename, so a restart mid-write can never
+      // leave a half-written store behind.
+      const tmp = `${this.dataFile}.${process.pid}.tmp`;
+      fs.writeFileSync(tmp, JSON.stringify(this.data, null, 2), 'utf-8');
+      fs.renameSync(tmp, this.dataFile);
     } catch (err) {
       console.error('Failed to persist store:', err);
     }
