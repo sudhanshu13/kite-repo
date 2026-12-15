@@ -195,6 +195,15 @@ export function HoldingsView({
   // left of the first block (over the watchlist) like live, and its value is read
   // from the latest render so it refreshes with every price tick.
   const [barTip, setBarTip] = useState<{ key: string; rect: DOMRect } | null>(null);
+  // Live redraws the allocation chart every second, so its tooltip blinks
+  // (re-fades in) with the refreshed value once a second. Mirror that.
+  const [barTipTick, setBarTipTick] = useState(0);
+  const barTipKey = barTip?.key;
+  useEffect(() => {
+    if (!barTipKey) return;
+    const id = window.setInterval(() => setBarTipTick((n) => n + 1), 1000);
+    return () => window.clearInterval(id);
+  }, [barTipKey]);
   useEffect(() => {
     if (!barTip) return;
     const hide = () => setBarTip(null);
@@ -1027,7 +1036,7 @@ export function HoldingsView({
                   if (!seg) return null;
                   return createPortal(
                     <div
-                      key={barTip.key}
+                      key={`${barTip.key}-${barTipTick}`}
                       className="holdings-bar-tip"
                       role="tooltip"
                       style={{
