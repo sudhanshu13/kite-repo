@@ -461,7 +461,8 @@ html.dark .htlb-visual .watchlist-search-field kbd { background: #252525; border
 
 .htlb-visual .sortable-th .sort-arrow { position: absolute; left: 7px; top: 50%; transform: translateY(-50%); display: flex; color: #9b9b9b; }
 .htlb-visual .sortable-th:first-child .sort-arrow { left: auto; right: 7px; }
-.htlb-visual .sortable-th .sort-arrow svg { width: 12px; height: 12px; stroke-width: 2.2px; }
+.htlb-visual .sortable-th .sort-arrow { width: 10px; height: 5px; }
+.htlb-visual .sortable-th .sort-arrow svg { display: block; width: 10px; height: 5px; }
 /* Like live: hovering a header cell tints it, keeps the text #9b9b9b and shows the chevron */
 .htlb-visual .sortable-th .sort-arrow { visibility: hidden; pointer-events: none; }
 .htlb-visual .sortable-th:hover .sort-arrow, .htlb-visual .sortable-th .sort-arrow.is-active { visibility: visible; }

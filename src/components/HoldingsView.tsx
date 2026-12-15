@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import {
   Activity,
   ChevronDown,
-  ChevronUp,
   Download,
   Pencil,
   Plus,
@@ -159,6 +158,16 @@ function formatIndianSigned(value: number): string {
     maximumFractionDigits: 2,
   });
   return value < 0 ? `-${abs}` : abs;
+}
+
+
+/** Thin 10x5 chevron drawn to match the live sort arrow's size (our own SVG, no icon font). */
+function SortChevron({ down }: { down: boolean }) {
+  return (
+    <svg viewBox="0 0 10 5" width="10" height="5" fill="none" stroke="currentColor" strokeWidth="1.2" style={down ? { transform: 'rotate(180deg)' } : undefined}>
+      <polyline points="0.6,4.6 5,0.7 9.4,4.6" />
+    </svg>
+  );
 }
 
 export function HoldingsView({
@@ -710,7 +719,7 @@ export function HoldingsView({
                         Instrument
                       </button>
                       <span className={`sort-arrow${sort?.key === 'symbol' ? ' is-active' : ''}`} aria-hidden="true">
-                        {sort?.key === 'symbol' && sort.dir === 'desc' ? <ChevronDown /> : <ChevronUp />}
+                        <SortChevron down={sort?.key === 'symbol' && sort.dir === 'desc'} />
                       </span>
                     </th>
                     <th
@@ -721,7 +730,7 @@ export function HoldingsView({
                         {activeTab === 'mutual_funds' ? 'Units' : 'Qty.'}
                       </button>
                       <span className={`sort-arrow${sort?.key === 'quantity' ? ' is-active' : ''}`} aria-hidden="true">
-                        {sort?.key === 'quantity' && sort.dir === 'desc' ? <ChevronDown /> : <ChevronUp />}
+                        <SortChevron down={sort?.key === 'quantity' && sort.dir === 'desc'} />
                       </span>
                     </th>
                     <th
@@ -732,7 +741,7 @@ export function HoldingsView({
                         {activeTab === 'mutual_funds' ? 'Avg. NAV' : 'Avg. cost'}
                       </button>
                       <span className={`sort-arrow${sort?.key === 'averagePrice' ? ' is-active' : ''}`} aria-hidden="true">
-                        {sort?.key === 'averagePrice' && sort.dir === 'desc' ? <ChevronDown /> : <ChevronUp />}
+                        <SortChevron down={sort?.key === 'averagePrice' && sort.dir === 'desc'} />
                       </span>
                     </th>
                     <th
@@ -743,7 +752,7 @@ export function HoldingsView({
                         {activeTab === 'mutual_funds' ? 'NAV' : 'LTP'}
                       </button>
                       <span className={`sort-arrow${sort?.key === 'ltp' ? ' is-active' : ''}`} aria-hidden="true">
-                        {sort?.key === 'ltp' && sort.dir === 'desc' ? <ChevronDown /> : <ChevronUp />}
+                        <SortChevron down={sort?.key === 'ltp' && sort.dir === 'desc'} />
                       </span>
                     </th>
                     <th
@@ -754,7 +763,7 @@ export function HoldingsView({
                         Invested
                       </button>
                       <span className={`sort-arrow${sort?.key === 'investedValue' ? ' is-active' : ''}`} aria-hidden="true">
-                        {sort?.key === 'investedValue' && sort.dir === 'desc' ? <ChevronDown /> : <ChevronUp />}
+                        <SortChevron down={sort?.key === 'investedValue' && sort.dir === 'desc'} />
                       </span>
                     </th>
                     <th
@@ -765,7 +774,7 @@ export function HoldingsView({
                         Cur. val
                       </button>
                       <span className={`sort-arrow${sort?.key === 'currentValue' ? ' is-active' : ''}`} aria-hidden="true">
-                        {sort?.key === 'currentValue' && sort.dir === 'desc' ? <ChevronDown /> : <ChevronUp />}
+                        <SortChevron down={sort?.key === 'currentValue' && sort.dir === 'desc'} />
                       </span>
                     </th>
                     <th
@@ -776,7 +785,7 @@ export function HoldingsView({
                         P&amp;L
                       </button>
                       <span className={`sort-arrow${sort?.key === 'pnl' ? ' is-active' : ''}`} aria-hidden="true">
-                        {sort?.key === 'pnl' && sort.dir === 'desc' ? <ChevronDown /> : <ChevronUp />}
+                        <SortChevron down={sort?.key === 'pnl' && sort.dir === 'desc'} />
                       </span>
                     </th>
                     <th
@@ -787,7 +796,7 @@ export function HoldingsView({
                         Net chg.
                       </button>
                       <span className={`sort-arrow${sort?.key === 'pnlPercent' ? ' is-active' : ''}`} aria-hidden="true">
-                        {sort?.key === 'pnlPercent' && sort.dir === 'desc' ? <ChevronDown /> : <ChevronUp />}
+                        <SortChevron down={sort?.key === 'pnlPercent' && sort.dir === 'desc'} />
                       </span>
                     </th>
                     <th
@@ -798,7 +807,7 @@ export function HoldingsView({
                         Day chg.
                       </button>
                       <span className={`sort-arrow${sort?.key === 'dayChangePercent' ? ' is-active' : ''}`} aria-hidden="true">
-                        {sort?.key === 'dayChangePercent' && sort.dir === 'desc' ? <ChevronDown /> : <ChevronUp />}
+                        <SortChevron down={sort?.key === 'dayChangePercent' && sort.dir === 'desc'} />
                       </span>
                     </th>
                     <th className="py-[12px] px-0 w-[24px] font-normal text-right" aria-label="Row actions" />
