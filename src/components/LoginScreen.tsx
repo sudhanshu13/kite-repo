@@ -15,10 +15,10 @@ export function LoginScreen({
   onAuthenticated,
 }: LoginScreenProps) {
   const [mode, setMode] = useState<'login' | 'register'>('login');
-  const [userId, setUserId] = useState('KT8492');
+  const [userId, setUserId] = useState('');
   const [userName, setUserName] = useState('');
-  const [password, setPassword] = useState('kitedemo');
-  const [pin, setPin] = useState('123456');
+  const [password, setPassword] = useState('');
+  const [pin, setPin] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -51,50 +51,6 @@ export function LoginScreen({
       onAuthenticated(data.user, data.token);
     } catch {
       setError('Unable to reach server. Please try again.');
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  async function handleDemoLogin() {
-    setError(null);
-    setLoading(true);
-    try {
-      const res = await fetch('/api/auth/demo', { method: 'POST' });
-      const data = (await res.json()) as {
-        user?: AuthUser;
-        token?: string;
-        error?: string;
-      };
-      if (!res.ok || !data.user) {
-        setError(data.error || 'Demo login failed.');
-        return;
-      }
-      onAuthenticated(data.user, data.token);
-    } catch {
-      setError('Unable to reach server.');
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  async function handleAdminDemoLogin() {
-    setError(null);
-    setLoading(true);
-    try {
-      const res = await fetch('/api/auth/admin-demo', { method: 'POST' });
-      const data = (await res.json()) as {
-        user?: AuthUser;
-        token?: string;
-        error?: string;
-      };
-      if (!res.ok || !data.user) {
-        setError(data.error || 'Admin login failed.');
-        return;
-      }
-      onAuthenticated(data.user, data.token);
-    } catch {
-      setError('Unable to reach server.');
     } finally {
       setLoading(false);
     }
@@ -150,7 +106,7 @@ export function LoginScreen({
                 required
                 value={userId}
                 onChange={(e) => setUserId(e.target.value.toUpperCase())}
-                placeholder="e.g. KT8492"
+                placeholder="e.g. AB1234"
                 className="w-full pl-9 pr-3 py-2.5 text-sm bg-white dark:bg-[#121212] border border-[#E0E0E0] dark:border-[#333333] rounded focus:outline-none focus:border-[#4184F3] font-mono-num"
               />
             </div>
@@ -241,26 +197,7 @@ export function LoginScreen({
           </button>
         </form>
 
-        <div className="mt-4 pt-4 border-t border-[#EEEEEE] dark:border-[#282828] space-y-2.5">
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              disabled={loading}
-              onClick={handleDemoLogin}
-              className="py-2 px-2.5 border border-[#4184F3] text-[#4184F3] hover:bg-[#4184F3]/10 text-[11px] font-semibold rounded transition-colors cursor-pointer"
-            >
-              Trader Demo (KT8492)
-            </button>
-            <button
-              type="button"
-              disabled={loading}
-              onClick={handleAdminDemoLogin}
-              className="py-2 px-2.5 border border-[#E0E0E0] dark:border-[#333333] text-[#444444] dark:text-[#E0E0E0] hover:border-[#FF5722] hover:text-[#FF5722] text-[11px] font-semibold rounded transition-colors cursor-pointer"
-            >
-              Admin Login (AD0001)
-            </button>
-          </div>
-
+        <div className="mt-4 pt-4 border-t border-[#EEEEEE] dark:border-[#282828]">
           <div className="text-center text-xs text-[#9B9B9B] dark:text-[#8C8C8C]">
             {mode === 'login' ? (
               <button
@@ -281,9 +218,9 @@ export function LoginScreen({
                 type="button"
                 onClick={() => {
                   setMode('login');
-                  setUserId('KT8492');
-                  setPassword('kitedemo');
-                  setPin('123456');
+                  setUserId('');
+                  setPassword('');
+                  setPin('');
                   setError(null);
                 }}
                 className="hover:text-[#FF5722] transition-colors cursor-pointer"

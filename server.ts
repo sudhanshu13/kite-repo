@@ -154,26 +154,6 @@ async function startServer() {
     res.status(201).json({ user: result.user, token: result.token });
   });
 
-  app.post('/api/auth/demo', (req, res) => {
-    const result = store.login('KT8492', 'kitedemo', '123456');
-    if (!result.ok) {
-      res.status(500).json({ error: 'Demo account unavailable.' });
-      return;
-    }
-    setSessionCookie(req, res, result.token);
-    res.json({ user: result.user, token: result.token });
-  });
-
-  app.post('/api/auth/admin-demo', (req, res) => {
-    const result = store.login('AD0001', 'kiteadmin', '000000');
-    if (!result.ok) {
-      res.status(500).json({ error: 'Admin account unavailable.' });
-      return;
-    }
-    setSessionCookie(req, res, result.token);
-    res.json({ user: result.user, token: result.token });
-  });
-
   app.post('/api/auth/logout', (req, res) => {
     const isHttps =
       req.secure || req.headers['x-forwarded-proto'] === 'https';
