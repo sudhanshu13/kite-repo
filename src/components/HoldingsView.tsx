@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Activity,
   ChevronDown,
@@ -190,6 +191,20 @@ export function HoldingsView({
   const [subFilter, setSubFilter] = useState<EquitySubFilter>('All equity');
   const [searchQuery, setSearchQuery] = useState('');
   const [barMode, setBarMode] = useState<BarMode>('current');
+  // Hovered allocation block: the tooltip is drawn in a fixed layer so it can sit
+  // left of the first block (over the watchlist) like live, and its value is read
+  // from the latest render so it refreshes with every price tick.
+  const [barTip, setBarTip] = useState<{ key: string; rect: DOMRect } | null>(null);
+  useEffect(() => {
+    if (!barTip) return;
+    const hide = () => setBarTip(null);
+    window.addEventListener('scroll', hide, true);
+    window.addEventListener('resize', hide);
+    return () => {
+      window.removeEventListener('scroll', hide, true);
+      window.removeEventListener('resize', hide);
+    };
+  }, [barTip]);
   const [sort, setSort] = useState<{ key: SortKey; dir: 'asc' | 'desc' } | null>(null);
   const [mutualFunds, setMutualFunds] = useState<MutualFundHolding[]>(INITIAL_MUTUAL_FUNDS);
 
@@ -995,7 +1010,8 @@ export function HoldingsView({
                     key={seg.key}
                     role="img"
                     aria-label={`${seg.symbol} (₹${seg.signedValue.toFixed(2)})`}
-                    data-tooltip={`${seg.symbol} (₹${seg.signedValue.toFixed(2)})`}
+                    onMouseEnter={(e) => setBarTip({ key: seg.key, rect: e.currentTarget.getBoundingClientRect() })}
+                    onMouseLeave={() => setBarTip((t) => (t?.key === seg.key ? null : t))}
                     style={{
                       flex: `${Math.max(seg.pct, 1.5)} 1 0%`,
                       backgroundColor: seg.color,
@@ -1004,6 +1020,26 @@ export function HoldingsView({
                   />
                 ))}
               </div>
+
+              {barTip &&
+                (() => {
+                  const seg = barSegments.find((x) => x.key === barTip.key);
+                  if (!seg) return null;
+                  return createPortal(
+                    <div
+                      key={barTip.key}
+                      className="holdings-bar-tip"
+                      role="tooltip"
+                      style={{
+                        right: window.innerWidth - barTip.rect.left + 11,
+                        top: barTip.rect.top + barTip.rect.height / 2,
+                      }}
+                    >
+                      {seg.symbol} (₹{seg.signedValue.toFixed(2)})
+                    </div>,
+                    document.body,
+                  );
+                })()}
 
               <div className="chart-footer flex flex-wrap items-center justify-between gap-3 py-[10px]">
                 <div className="text-[16px] font-normal tabular-nums text-[var(--color-text-default)]">
