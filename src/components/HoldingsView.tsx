@@ -314,7 +314,8 @@ export function HoldingsView({
 
   // Column sort: clicking a header sorts ascending, clicking again flips the direction.
   const sortedRows = useMemo(() => {
-    if (!sort) return filteredRows;
+    // Unsorted view lists holdings A to Z by symbol, like the live page.
+    if (!sort) return [...filteredRows].sort((a, b) => a.symbol.localeCompare(b.symbol));
     const dir = sort.dir === 'asc' ? 1 : -1;
     return [...filteredRows].sort((a, b) => {
       const av = a[sort.key];

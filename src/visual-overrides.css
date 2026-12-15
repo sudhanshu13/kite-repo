@@ -453,7 +453,7 @@ html.dark .htlb-visual .watchlist-search-field kbd { background: #252525; border
 /* Holdings table: sortable headers like the live layout. The sorted column gets a
    #f8f8f8 tint and a small chevron 7px in from the cell's left (right edge for Instrument). */
 .htlb-visual .sortable-th .sort-handle { font: inherit; color: inherit; background: none; border: 0; padding: 0; }
-.htlb-visual .sortable-th .sort-handle:hover { color: #444; }
+
 .htlb-visual .sortable-th .sort-arrow { position: absolute; left: 7px; top: 50%; transform: translateY(-50%); display: flex; color: #9b9b9b; }
 .htlb-visual .sortable-th:first-child .sort-arrow { left: auto; right: 7px; }
 .htlb-visual .sortable-th .sort-arrow svg { width: 10px; height: 10px; stroke-width: 2.5px; }
@@ -487,3 +487,7 @@ html.dark .htlb-visual .holdings-table .is-sorted { background-color: rgba(255, 
   right: auto; left: 5px; margin: 0;
   border-left: 0; border-right: 6px solid rgba(17, 17, 17, 0.9);
 }
+/* Sort headers stay grey on hover/click like live (beat the global orange hover); Instrument column is not tinted */
+.htlb-visual:not(#_) .holdings-table .sortable-th .sort-handle:is(:hover, :active, :focus) { color: inherit !important; }
+html:not(.dark) .htlb-visual .holdings-table :is(th, td):first-child.is-sorted,
+html.dark .htlb-visual .holdings-table :is(th, td):first-child.is-sorted { background-color: transparent; }
