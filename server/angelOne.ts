@@ -146,6 +146,8 @@ export interface DerivContract {
   kind: 'FUT' | 'CE' | 'PE';
   expiryMs: number; // 00:00 UTC of the expiry date
   strike: number; // rupees; 0 for futures
+  lotSize: number;
+  tickSize: number; // rupees
 }
 
 export interface ScripMaster {
@@ -160,6 +162,8 @@ export function emptyScripMaster(): ScripMaster {
 }
 
 interface ScripRow {
+  lotsize?: string;
+  tick_size?: string;
   token?: string;
   symbol?: string;
   name?: string;
@@ -198,7 +202,7 @@ export function addScripRow(
       (row.exch_seg !== 'NFO' && row.exch_seg !== 'BFO') ||
       !DERIV_TYPES.has(row.instrumenttype) ||
       !row.name ||
-      !wantedDerivNames?.has(row.name)
+      (wantedDerivNames !== undefined && !wantedDerivNames.has(row.name))
     ) {
       return;
     }
@@ -214,6 +218,8 @@ export function addScripRow(
       kind: isFut ? 'FUT' : (side as 'CE' | 'PE'),
       expiryMs,
       strike: isFut ? 0 : Math.round(Number(row.strike) || 0) / 100,
+      lotSize: Math.max(1, Math.round(Number(row.lotsize) || 1)),
+      tickSize: Number(row.tick_size) > 0 ? Number(row.tick_size) / 100 : 0.05,
     });
     master.derivs.set(key, list);
     return;
@@ -239,7 +245,7 @@ export function addScripRow(
  * whole file is never held in memory at once.
  */
 export async function loadScripMaster(
-  wantedDerivNames: Set<string>,
+  wantedDerivNames?: Set<string>,
   timeoutMs = 90_000,
 ): Promise<ScripMaster> {
   const master = emptyScripMaster();
@@ -341,6 +347,12 @@ export function resolveAngelToken(
   master: ScripMaster | null,
   now = Date.now(),
 ): AngelTokenRef | null {
+  if (inst.angelToken && (inst.exchange === 'NFO' || inst.exchange === 'BFO')) {
+    return {
+      exchangeType: inst.exchange === 'NFO' ? EXCHANGE_NSE_FO : EXCHANGE_BSE_FO,
+      token: inst.angelToken,
+    };
+  }
   if (inst.instrumentType === 'FUT' || inst.instrumentType === 'CE' || inst.instrumentType === 'PE') {
     return master ? resolveDerivativeContract(inst, master, now) : null;
   }
@@ -457,7 +469,6 @@ export class AngelOneFeed {
   constructor(
     private creds: AngelCredentials,
     private getWantedInstruments: () => Instrument[],
-    private getAllInstruments: () => Instrument[],
     private onTick: (ourToken: number, tick: AngelTick) => void,
     private log: (msg: string) => void = (m) => console.log(`[angel] ${m}`),
   ) {}
@@ -493,13 +504,7 @@ export class AngelOneFeed {
 
   private async refreshMaster() {
     try {
-      const wanted = new Set<string>();
-      for (const inst of this.getAllInstruments()) {
-        if (inst.underlying && (inst.exchange === 'NFO' || inst.exchange === 'BFO')) {
-          wanted.add(DERIV_NAME_ALIASES[inst.underlying] ?? inst.underlying);
-        }
-      }
-      this.master = await loadScripMaster(wanted);
+      this.master = await loadScripMaster();
       this.masterLoadedAt = Date.now();
       this.unmapped.clear();
       let derivCount = 0;
@@ -602,6 +607,10 @@ export class AngelOneFeed {
     });
   }
 
+  getMaster(): ScripMaster | null {
+    return this.master;
+  }
+
   /** Subscribes any wanted instruments not yet on the stream. Call it periodically. */
   syncSubscriptions() {
     if (this.master && Date.now() - this.masterLoadedAt > 24 * 60 * 60 * 1000) {
@@ -653,4 +662,192 @@ export class AngelOneFeed {
       }),
     );
   }
+}
+
+// ---------- F&O contract search (Kite-style) ----------
+
+export interface DerivSearchHit {
+  exchange: 'NFO' | 'BFO';
+  name: string;
+  contract: DerivContract;
+}
+
+const MONTH_ALIASES = MONTHS.map((m) => m.toLowerCase());
+
+/** "nifty22dec" -> ["nifty", "22", "dec"] */
+export function tokenizeDerivQuery(query: string): string[] {
+  return query
+    .toLowerCase()
+    .replace(/([a-z])(\d)/g, '$1 $2')
+    .replace(/(\d)([a-z])/g, '$1 $2')
+    .split(/[\s,]+/)
+    .filter(Boolean);
+}
+
+/** True when a query names a contract detail (a number, month, CE/PE/FUT), not just a name. */
+export function looksLikeDerivativeQuery(query: string): boolean {
+  const toks = tokenizeDerivQuery(query);
+  if (toks.length < 2) return false;
+  return toks.slice(1).some(
+    (t) =>
+      /^\d+$/.test(t) ||
+      ['ce', 'pe', 'fut', 'call', 'put', 'opt', 'nfo', 'bfo'].includes(t) ||
+      (t.length >= 2 && MONTH_ALIASES.some((m) => m.startsWith(t))),
+  );
+}
+
+/**
+ * Searches every listed NFO/BFO future and option, the way Kite does:
+ * first word = underlying prefix; numbers = strike prefix or expiry day;
+ * words = month prefix, CE/PE/FUT, NFO/BFO.
+ */
+export function searchDerivativeContracts(
+  master: ScripMaster,
+  query: string,
+  options: { limit?: number; now?: number; spotFor?: (name: string) => number | undefined } = {},
+): DerivSearchHit[] {
+  const limit = options.limit ?? 50;
+  const now = options.now ?? Date.now();
+  // Keep a name with digits (NIFTYNXT50) whole; otherwise split "nifty22dec".
+  const words = query.toLowerCase().split(/[\s,]+/).filter(Boolean);
+  if (words.length === 0) return [];
+  const firstWord = words[0].toUpperCase();
+  let nameIsWhole = false;
+  for (const key of master.derivs.keys()) {
+    if (key.slice(key.indexOf('|') + 1).startsWith(firstWord)) {
+      nameIsWhole = true;
+      break;
+    }
+  }
+  const toks = nameIsWhole
+    ? [words[0], ...tokenizeDerivQuery(words.slice(1).join(' '))]
+    : tokenizeDerivQuery(query);
+  if (toks.length === 0 || /^\d/.test(toks[0])) return [];
+  const under = toks[0].toUpperCase();
+  const rest = toks.slice(1);
+
+  let kind: DerivContract['kind'] | 'OPT' | null = null;
+  let exchange: 'NFO' | 'BFO' | null = null;
+  const months: number[] = [];
+  const numbers: string[] = [];
+  for (const t of rest) {
+    if (t === 'ce' || t === 'call') kind = 'CE';
+    else if (t === 'pe' || t === 'put') kind = 'PE';
+    else if (t === 'fut') kind = 'FUT';
+    else if (t === 'opt') kind = 'OPT';
+    else if (t === 'nfo' || t === 'bfo') exchange = t.toUpperCase() as 'NFO' | 'BFO';
+    else if (/^\d+$/.test(t)) numbers.push(t);
+    else {
+      const m = MONTH_ALIASES.findIndex((mm) => mm.startsWith(t));
+      if (m === -1 || t.length < 2) return [];
+      months.push(m);
+    }
+  }
+
+  const todayIst = Math.floor((now + IST_OFFSET_MS) / DAY_MS) * DAY_MS;
+  const hits: Array<DerivSearchHit & { rank: number }> = [];
+  for (const [key, list] of master.derivs) {
+    const sep = key.indexOf('|');
+    const exch = key.slice(0, sep) as 'NFO' | 'BFO';
+    const name = key.slice(sep + 1);
+    if (exchange && exch !== exchange) continue;
+    if (!name.startsWith(under)) continue;
+    const exact = name === under;
+    const spot = options.spotFor?.(name);
+    for (const c of list) {
+      if (c.expiryMs < todayIst) continue;
+      if (kind === 'OPT' ? c.kind === 'FUT' : kind && c.kind !== kind) continue;
+      const d = new Date(c.expiryMs);
+      if (months.length && !months.includes(d.getUTCMonth())) continue;
+      const strikeStr = c.kind === 'FUT' ? '' : String(c.strike);
+      const day = String(d.getUTCDate());
+      let ok = true;
+      let viaDate = false;
+      for (const n of numbers) {
+        if (strikeStr.startsWith(n)) continue;
+        if (day === n || String(d.getUTCFullYear()).endsWith(n)) {
+          viaDate = true;
+          continue;
+        }
+        ok = false;
+        break;
+      }
+      if (!ok) continue;
+      const strikeGap =
+        c.kind === 'FUT' ? 0 : spot ? Math.abs(c.strike - spot) / spot : c.strike / 1e6;
+      const rank =
+        (exact ? 0 : 1e9) +
+        // Like Kite, a number reads as a strike first and an expiry day second.
+        (viaDate ? 5e8 : 0) +
+        (c.expiryMs - todayIst) / DAY_MS * 1e3 +
+        (c.kind === 'FUT' ? 0 : 1 + Math.min(strikeGap, 0.99) * 100) +
+        (c.kind === 'PE' ? 0.001 : 0);
+      hits.push({ exchange: exch, name, contract: c, rank });
+    }
+  }
+  hits.sort((a, b) => a.rank - b.rank);
+  return hits.slice(0, limit).map(({ rank: _rank, ...h }) => h);
+}
+
+/** Whether a contract is the last (monthly) expiry of its month for that underlying. */
+export function isMonthlyExpiry(master: ScripMaster, hit: DerivSearchHit): boolean {
+  const list = master.derivs.get(`${hit.exchange}|${hit.name}`) ?? [];
+  const d = new Date(hit.contract.expiryMs);
+  for (const c of list) {
+    const cd = new Date(c.expiryMs);
+    if (
+      cd.getUTCFullYear() === d.getUTCFullYear() &&
+      cd.getUTCMonth() === d.getUTCMonth() &&
+      c.expiryMs > hit.contract.expiryMs
+    ) {
+      return false;
+    }
+  }
+  return true;
+}
+
+/** Builds our Instrument for a listed contract, named the way Kite names it. */
+export function buildDerivativeInstrument(
+  master: ScripMaster,
+  hit: DerivSearchHit,
+  spotInst: Instrument | undefined,
+  now = Date.now(),
+): Instrument {
+  const c = hit.contract;
+  const d = new Date(c.expiryMs);
+  const mon = MONTHS[d.getUTCMonth()];
+  const day = d.getUTCDate();
+  const monthly = isMonthlyExpiry(master, hit);
+  const todayIst = Math.floor((now + IST_OFFSET_MS) / DAY_MS) * DAY_MS;
+  const dte = Math.max(0, Math.round((c.expiryMs - todayIst) / DAY_MS));
+  const strikeText = Number.isInteger(c.strike) ? String(c.strike) : c.strike.toFixed(2);
+  const symbol =
+    c.kind === 'FUT'
+      ? `${hit.name} ${mon} FUT`
+      : monthly
+        ? `${hit.name} ${mon} ${strikeText} ${c.kind}`
+        : `${hit.name} ${day} ${mon} ${strikeText} ${c.kind}`;
+  const base = hit.exchange === 'NFO' ? 200_000_000 : 300_000_000;
+  const numericToken = Number(c.token);
+  const display = spotInst?.name ?? hit.name;
+  return {
+    token: base + (Number.isFinite(numericToken) ? numericToken % 100_000_000 : 0),
+    symbol,
+    name:
+      c.kind === 'FUT'
+        ? `${display} ${day} ${mon} Futures`
+        : `${display} ${day} ${mon} ${strikeText} ${c.kind === 'CE' ? 'Call' : 'Put'}`,
+    exchange: hit.exchange,
+    lotSize: c.lotSize,
+    tickSize: c.tickSize,
+    basePrice: c.kind === 'FUT' ? (spotInst?.basePrice ?? 100) : Math.max(c.tickSize, 1),
+    sector: c.kind === 'FUT' ? 'Derivatives' : 'Options',
+    instrumentType: c.kind,
+    underlying: hit.name,
+    expiry: `${day} ${mon}`,
+    daysToExpiry: dte,
+    ...(c.kind === 'FUT' ? {} : { strike: c.strike, optionIv: 0.15 }),
+    ...(spotInst ? { derivedFromToken: spotInst.token } : {}),
+    angelToken: c.token,
+  };
 }

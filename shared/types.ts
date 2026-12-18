@@ -21,6 +21,8 @@ export interface Instrument {
   yahooSymbol?: string;
   derivedFromToken?: number;
   futuresBasisBps?: number;
+  /** Angel One SmartAPI token of a listed NFO/BFO contract. */
+  angelToken?: string;
 }
 
 export interface MarketDepthLevel {

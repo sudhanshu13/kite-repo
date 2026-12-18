@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { WebSocket, WebSocketServer } from 'ws';
 import {
+  priceOptionBlackScholes,
   searchInstruments,
   type SearchCategoryFilter,
 } from './shared/derivatives.ts';
@@ -15,8 +16,21 @@ import type {
   MarketQuote,
   OrderRequest,
 } from './shared/types.ts';
-import { INSTRUMENT_MAP, syncNseInstrumentMaster } from './server/instruments.ts';
-import { AngelOneFeed, readAngelCredentials } from './server/angelOne.ts';
+import {
+  BANKNIFTY_TOKEN,
+  INSTRUMENT_MAP,
+  NIFTY_TOKEN,
+  SENSEX_TOKEN,
+  findInstrumentByExchangeSymbol,
+  syncNseInstrumentMaster,
+} from './server/instruments.ts';
+import {
+  AngelOneFeed,
+  buildDerivativeInstrument,
+  looksLikeDerivativeQuery,
+  readAngelCredentials,
+  searchDerivativeContracts,
+} from './server/angelOne.ts';
 import { MarketEngine } from './server/marketEngine.ts';
 import { TradingStore } from './server/store.ts';
 
@@ -837,7 +851,6 @@ async function startServer() {
     ? new AngelOneFeed(
         angelCreds,
         () => market.getStreamInstruments(),
-        () => market.getInstruments(),
         (token, tick) => {
           for (const q of market.applyStreamTick(token, tick)) {
             pendingStreamQuotes.set(q.token, q);
@@ -848,6 +861,48 @@ async function startServer() {
   if (angelFeed) {
     console.log('Live prices: Angel One SmartAPI stream (Yahoo as fallback)');
     void angelFeed.start();
+
+    // Search every listed NFO/BFO contract from Angel One's scrip master, like Kite.
+    const INDEX_SPOTS: Record<string, number> = {
+      NIFTY: NIFTY_TOKEN,
+      BANKNIFTY: BANKNIFTY_TOKEN,
+      SENSEX: SENSEX_TOKEN,
+    };
+    const spotInstFor = (name: string) =>
+      INDEX_SPOTS[name] !== undefined
+        ? INSTRUMENT_MAP.get(INDEX_SPOTS[name])
+        : findInstrumentByExchangeSymbol('NSE', name);
+    const feed = angelFeed;
+    market.setDerivativeDiscovery((query) => {
+      const master = feed.getMaster();
+      if (!master || !looksLikeDerivativeQuery(query)) return [];
+      const hits = searchDerivativeContracts(master, query, {
+        limit: 50,
+        spotFor: (name) => {
+          const spot = spotInstFor(name);
+          return spot ? market.getQuote(spot.token)?.ltp : undefined;
+        },
+      });
+      return hits.map((hit) => {
+        const spot = spotInstFor(hit.name);
+        const inst = buildDerivativeInstrument(master, hit, spot);
+        const spotLtp = spot ? market.getQuote(spot.token)?.ltp : undefined;
+        if (spotLtp) {
+          inst.basePrice =
+            inst.instrumentType === 'FUT'
+              ? spotLtp
+              : priceOptionBlackScholes({
+                  spot: spotLtp,
+                  strike: inst.strike ?? spotLtp,
+                  daysToExpiry: Math.max(1, inst.daysToExpiry ?? 1),
+                  iv: inst.optionIv ?? 0.15,
+                  optionType: inst.instrumentType === 'PE' ? 'PE' : 'CE',
+                  tickSize: inst.tickSize,
+                });
+        }
+        return inst;
+      });
+    });
     setInterval(() => angelFeed?.syncSubscriptions(), 3000);
     setInterval(() => {
       if (pendingStreamQuotes.size === 0) return;

@@ -207,3 +207,74 @@ test('Indian market hours in IST', () => {
   assert.equal(isIndianMarketHours(Date.UTC(2026, 11, 18, 11, 0)), false);
   assert.equal(isIndianMarketHours(Date.UTC(2026, 11, 19, 4, 30)), false);
 });
+
+test('searches all listed NFO contracts the way Kite does', async () => {
+  const { searchDerivativeContracts, buildDerivativeInstrument, looksLikeDerivativeQuery, tokenizeDerivQuery } =
+    await import('./angelOne.ts');
+  const master = emptyScripMaster();
+  const rank = new Map<string, number>();
+  const add = (token: string, symbol: string, name: string, expiry: string, strike: number, type: string) =>
+    addScripRow(
+      master,
+      {
+        token,
+        symbol,
+        name,
+        expiry,
+        strike: String(strike * 100),
+        lotsize: '75',
+        tick_size: '5.000000',
+        instrumenttype: type,
+        exch_seg: 'NFO',
+      },
+      rank,
+    );
+  add('100', 'NIFTY29DEC26FUT', 'NIFTY', '29DEC2026', -0.01, 'FUTIDX');
+  for (const [exp, base] of [['22DEC2026', 1000], ['29DEC2026', 2000], ['26JAN2027', 3000]] as const) {
+    for (const strike of [22900, 22950, 25750, 25800, 26000]) {
+      add(String(base + strike / 50), `NIFTY${exp}${strike}CE`, 'NIFTY', exp, strike, 'OPTIDX');
+      add(String(base + strike / 50 + 1), `NIFTY${exp}${strike}PE`, 'NIFTY', exp, strike, 'OPTIDX');
+    }
+  }
+  add('9', 'NIFTYNXT5029DEC2670000CE', 'NIFTYNXT50', '29DEC2026', 70000, 'OPTIDX');
+  add('8', 'NIFTY16DEC2626000CE', 'NIFTY', '16DEC2026', 26000, 'OPTIDX'); // expired
+
+  const now = Date.UTC(2026, 11, 18, 4, 0);
+  assert.deepEqual(tokenizeDerivQuery('nifty22dec'), ['nifty', '22', 'dec']);
+  assert.equal(looksLikeDerivativeQuery('nifty 22 de'), true);
+  assert.equal(looksLikeDerivativeQuery('nifty'), false);
+  assert.equal(looksLikeDerivativeQuery('india cement'), false);
+
+  const hits = searchDerivativeContracts(master, 'nifty 22 de', { now, spotFor: () => 25768 });
+  assert.ok(hits.length > 0);
+  // "22" is read as a strike first: 22900/22950 strikes in December come before the 22 DEC expiry.
+  assert.ok(hits.slice(0, 8).every((h) => String(h.contract.strike).startsWith('22')));
+  assert.ok(hits.every((h) => new Date(h.contract.expiryMs).getUTCMonth() === 11));
+  assert.ok(hits.every((h) => h.contract.expiryMs >= Date.UTC(2026, 11, 18)), 'no expired contracts');
+
+  const fut = searchDerivativeContracts(master, 'nifty fut', { now })[0];
+  assert.equal(fut.contract.kind, 'FUT');
+
+  const atm = searchDerivativeContracts(master, 'nifty dec ce', { now, spotFor: () => 25768 });
+  assert.equal(atm[0].contract.strike, 25750, 'nearest strike to spot first');
+  assert.equal(new Date(atm[0].contract.expiryMs).getUTCDate(), 22, 'nearest expiry first');
+  assert.equal(searchDerivativeContracts(master, 'niftynxt50 dec', { now })[0].name, 'NIFTYNXT50');
+
+  const monthly = searchDerivativeContracts(master, 'nifty 26000 ce', { now }).find(
+    (h) => new Date(h.contract.expiryMs).getUTCDate() === 29,
+  )!;
+  const weekly = searchDerivativeContracts(master, 'nifty 26000 ce', { now }).find(
+    (h) => new Date(h.contract.expiryMs).getUTCDate() === 22,
+  )!;
+  const spot = INSTRUMENT_MAP.get(NIFTY_TOKEN)!;
+  const mInst = buildDerivativeInstrument(master, monthly, spot, now);
+  assert.equal(mInst.symbol, 'NIFTY DEC 26000 CE');
+  assert.equal(mInst.lotSize, 75);
+  assert.equal(mInst.tickSize, 0.05);
+  assert.equal(mInst.expiry, '29 DEC');
+  assert.equal(mInst.daysToExpiry, 11);
+  assert.equal(mInst.derivedFromToken, NIFTY_TOKEN);
+  assert.equal(mInst.angelToken, monthly.contract.token);
+  assert.equal(buildDerivativeInstrument(master, weekly, spot, now).symbol, 'NIFTY 22 DEC 26000 CE');
+  assert.deepEqual(resolveAngelToken(mInst, master), { exchangeType: 2, token: monthly.contract.token });
+});
