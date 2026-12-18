@@ -78,6 +78,8 @@ export class MarketEngine {
   private activeInterestTokens = new Set<number>(CORE_LIVE_SYNC_TOKENS);
   /** Last time a streamed (Angel One) tick updated each token. */
   private streamUpdatedAt = new Map<number, number>();
+  /** Last time a token got its own streamed tick (not one derived from its underlying). */
+  private directStreamAt = new Map<number, number>();
   private lastDerivedAt = new Map<number, number>();
   private derivedChildren = new Map<number, Instrument[]>();
   private derivedChildrenBuiltFor = -1;
@@ -97,6 +99,8 @@ export class MarketEngine {
         this.activeInterestTokens.add(token);
       } else if (inst.derivedFromToken) {
         this.activeInterestTokens.add(inst.derivedFromToken);
+        // Also wanted on the live stream, which carries real futures/options prices.
+        this.activeInterestTokens.add(token);
       }
     }
   }
@@ -281,7 +285,7 @@ export class MarketEngine {
       this.liveSyncedTokens.add(snap.token);
       const inst = INSTRUMENT_MAP.get(snap.token);
       const streamToken = inst?.derivedFromToken ?? snap.token;
-      if (this.isStreamFresh(streamToken)) {
+      if (this.isStreamFresh(streamToken) || this.isStreamFresh(snap.token)) {
         // The stream already has a newer price; only take Yahoo's chart history.
         if (mode === 'full' && snap.historyCloses.length >= 30) {
           const history = [...snap.historyCloses];
@@ -307,7 +311,7 @@ export class MarketEngine {
     const list: Instrument[] = [];
     for (const token of this.activeInterestTokens) {
       const inst = INSTRUMENT_MAP.get(token);
-      if (inst?.yahooSymbol) list.push(inst);
+      if (inst?.yahooSymbol || inst?.derivedFromToken) list.push(inst);
     }
     return list;
   }
@@ -362,6 +366,7 @@ export class MarketEngine {
     this.marketOpen = snap.isMarketOpen;
     this.liveSyncedTokens.add(token);
     this.streamUpdatedAt.set(token, now);
+    this.directStreamAt.set(token, now);
 
     const updated: MarketQuote[] = [];
     const q = this.applyLiveSnapshot(snap, false);
@@ -383,6 +388,9 @@ export class MarketEngine {
       const spotSnap = { ...snap, historyCloses: this.priceHistory.get(token) ?? [] };
       for (const child of children) {
         if (!this.quotes.has(child.token)) continue;
+        // A contract with its own live price is never overwritten by an estimate.
+        const ownAt = this.directStreamAt.get(child.token);
+        if (ownAt !== undefined && now - ownAt < STREAM_FRESH_MS) continue;
         const derived =
           child.instrumentType === 'CE' || child.instrumentType === 'PE'
             ? deriveOptionSnapshotFromSpot(child, spotSnap)
