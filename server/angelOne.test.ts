@@ -3,6 +3,9 @@ import { test } from 'node:test';
 import {
   addScripRow,
   base32Decode,
+  emptyScripMaster,
+  parseAngelExpiry,
+  resolveDerivativeContract,
   generateTotp,
   parseAngelTick,
   readAngelCredentials,
@@ -85,7 +88,7 @@ test('parses LTP-only packets and rejects short ones', () => {
 });
 
 test('maps indices and NSE/BSE equities to Angel tokens', () => {
-  const master: ScripMaster = { nse: new Map(), bse: new Map() };
+  const master: ScripMaster = emptyScripMaster();
   const rank = new Map<string, number>();
   addScripRow(master, { token: '9999', symbol: 'RELIANCE-BE', exch_seg: 'NSE', instrumenttype: '' }, rank);
   addScripRow(master, { token: '2885', symbol: 'RELIANCE-EQ', exch_seg: 'NSE', instrumenttype: '' }, rank);
@@ -107,6 +110,73 @@ test('maps indices and NSE/BSE equities to Angel tokens', () => {
     exchangeType: 3,
     token: '500325',
   });
+});
+
+test('maps our futures and options to the real Angel One contracts', () => {
+  const master = emptyScripMaster();
+  const rank = new Map<string, number>();
+  const wanted = new Set(['NIFTY', 'SENSEX']);
+  const add = (token: string, symbol: string, name: string, expiry: string, strike: string, type: string, seg: string) =>
+    addScripRow(master, { token, symbol, name, expiry, strike, instrumenttype: type, exch_seg: seg }, rank, wanted);
+  add('35001', 'NIFTY30DEC25FUT', 'NIFTY', '30DEC2025', '-1.000000', 'FUTIDX', 'NFO');
+  add('35003', 'NIFTY29DEC26FUT', 'NIFTY', '29DEC2026', '-1.000000', 'FUTIDX', 'NFO');
+  add('35004', 'NIFTY27JAN27FUT', 'NIFTY', '27JAN2027', '-1.000000', 'FUTIDX', 'NFO');
+  add('41001', 'NIFTY22DEC2626000CE', 'NIFTY', '22DEC2026', '2600000.000000', 'OPTIDX', 'NFO');
+  add('41002', 'NIFTY29DEC2626000CE', 'NIFTY', '29DEC2026', '2600000.000000', 'OPTIDX', 'NFO');
+  add('41003', 'NIFTY29DEC2626000PE', 'NIFTY', '29DEC2026', '2600000.000000', 'OPTIDX', 'NFO');
+  add('8001', 'SENSEX24DEC26FUT', 'SENSEX', '24DEC2026', '-1.000000', 'FUTIDX', 'BFO');
+  add('9001', 'TCS29DEC26FUT', 'TCS', '29DEC2026', '-1.000000', 'FUTSTK', 'NFO'); // not wanted
+
+  assert.equal(parseAngelExpiry('29DEC2026'), Date.UTC(2026, 11, 29));
+  const now = Date.UTC(2026, 11, 18, 4, 0);
+  const all = Array.from(INSTRUMENT_MAP.values());
+  const niftyDec = all.find((i) => i.symbol === 'NIFTY DEC FUT')!;
+  const niftyJan = all.find((i) => i.symbol === 'NIFTY JAN FUT')!;
+  const niftyNov = all.find((i) => i.symbol === 'NIFTY NOV FUT')!;
+  const sensexDec = all.find((i) => i.symbol === 'SENSEX DEC FUT')!;
+  assert.deepEqual(resolveDerivativeContract(niftyDec, master, now), {
+    exchangeType: 2,
+    token: '35003',
+    expiryMs: Date.UTC(2026, 11, 29),
+  });
+  assert.equal(resolveDerivativeContract(niftyJan, master, now)?.token, '35004');
+  assert.equal(resolveDerivativeContract(niftyNov, master, now), null, 'November contracts are not listed');
+  assert.equal(resolveDerivativeContract(sensexDec, master, now)?.exchangeType, 4);
+
+  const ce = { ...niftyDec, instrumentType: 'CE' as const, strike: 26000, expiry: '22 DEC' };
+  assert.equal(resolveDerivativeContract(ce, master, now)?.token, '41001', 'same-day weekly');
+  assert.equal(
+    resolveDerivativeContract({ ...ce, expiry: '24 DEC' }, master, now)?.token,
+    '41002',
+    'unlisted day falls back to the monthly expiry',
+  );
+  assert.equal(resolveDerivativeContract({ ...ce, instrumentType: 'PE', expiry: '24 DEC' }, master, now)?.token, '41003');
+  assert.equal(resolveDerivativeContract({ ...ce, strike: 26050 }, master, now), null);
+  assert.equal(master.derivs.has('NFO|TCS'), false);
+});
+
+test('a futures contract with its own stream price is not overwritten by the index estimate', () => {
+  const engine = new MarketEngine();
+  const fut = Array.from(INSTRUMENT_MAP.values()).find((i) => i.symbol === 'NIFTY DEC FUT')!;
+  engine.ensureQuoteExists(fut.token);
+  engine.applyStreamTick(fut.token, {
+    exchangeType: 2,
+    token: '35003',
+    exchangeTimestamp: Date.now(),
+    ltp: 26250.5,
+    prevClose: 26100,
+  });
+  engine.applyStreamTick(NIFTY_TOKEN, {
+    exchangeType: 1,
+    token: '99926000',
+    exchangeTimestamp: Date.now(),
+    ltp: 26000,
+    prevClose: 25900,
+  });
+  const q = engine.getQuote(fut.token)!;
+  assert.equal(q.ltp, 26250.5);
+  assert.equal(q.close, 26100);
+  assert.equal(q.change, 150.5);
 });
 
 test('stream ticks update the quote and derived futures', () => {

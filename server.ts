@@ -837,6 +837,7 @@ async function startServer() {
     ? new AngelOneFeed(
         angelCreds,
         () => market.getStreamInstruments(),
+        () => market.getInstruments(),
         (token, tick) => {
           for (const q of market.applyStreamTick(token, tick)) {
             pendingStreamQuotes.set(q.token, q);

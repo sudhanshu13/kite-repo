@@ -21,6 +21,8 @@ const SCRIP_MASTER_URL =
 
 export const EXCHANGE_NSE_CM = 1;
 export const EXCHANGE_BSE_CM = 3;
+export const EXCHANGE_NSE_FO = 2;
+export const EXCHANGE_BSE_FO = 4;
 const MODE_SNAP_QUOTE = 3;
 const MAX_SUBSCRIBED_TOKENS = 1000;
 
@@ -139,21 +141,83 @@ const INDEX_TOKENS: Record<string, { exchangeType: number; token: string }> = {
 
 const NSE_SERIES_PRIORITY = ['EQ', 'BE', 'BZ', 'SM', 'ST'];
 
+export interface DerivContract {
+  token: string;
+  kind: 'FUT' | 'CE' | 'PE';
+  expiryMs: number; // 00:00 UTC of the expiry date
+  strike: number; // rupees; 0 for futures
+}
+
 export interface ScripMaster {
   nse: Map<string, string>; // trading symbol (no series) -> token
   bse: Map<string, string>;
+  /** "NFO|NIFTY" / "BFO|SENSEX" -> futures and options contracts */
+  derivs: Map<string, DerivContract[]>;
+}
+
+export function emptyScripMaster(): ScripMaster {
+  return { nse: new Map(), bse: new Map(), derivs: new Map() };
 }
 
 interface ScripRow {
   token?: string;
   symbol?: string;
+  name?: string;
+  expiry?: string;
+  strike?: string;
   exch_seg?: string;
   instrumenttype?: string;
 }
 
-/** Adds one scrip-master row to the lookup, keeping only cash-market equities/ETFs. */
-export function addScripRow(master: ScripMaster, row: ScripRow, nseRank: Map<string, number>) {
-  if (!row.token || !row.symbol || row.instrumenttype) return;
+const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+
+/** "29DEC2026" -> Date.UTC(2026, 11, 29) */
+export function parseAngelExpiry(text: string | undefined): number | null {
+  const m = /^(\d{1,2})([A-Z]{3})(\d{4})$/.exec((text ?? '').trim().toUpperCase());
+  if (!m) return null;
+  const month = MONTHS.indexOf(m[2]);
+  if (month === -1) return null;
+  return Date.UTC(Number(m[3]), month, Number(m[1]));
+}
+
+const DERIV_TYPES = new Set(['FUTIDX', 'FUTSTK', 'OPTIDX', 'OPTSTK']);
+
+/**
+ * Adds one scrip-master row to the lookup: NSE/BSE cash equities and ETFs, plus
+ * NFO/BFO futures and options of the underlyings in wantedDerivNames.
+ */
+export function addScripRow(
+  master: ScripMaster,
+  row: ScripRow,
+  nseRank: Map<string, number>,
+  wantedDerivNames?: Set<string>,
+) {
+  if (!row.token || !row.symbol) return;
+  if (row.instrumenttype) {
+    if (
+      (row.exch_seg !== 'NFO' && row.exch_seg !== 'BFO') ||
+      !DERIV_TYPES.has(row.instrumenttype) ||
+      !row.name ||
+      !wantedDerivNames?.has(row.name)
+    ) {
+      return;
+    }
+    const expiryMs = parseAngelExpiry(row.expiry);
+    if (expiryMs === null) return;
+    const isFut = row.instrumenttype.startsWith('FUT');
+    const side = row.symbol.slice(-2);
+    if (!isFut && side !== 'CE' && side !== 'PE') return;
+    const key = `${row.exch_seg}|${row.name}`;
+    const list = master.derivs.get(key) ?? [];
+    list.push({
+      token: row.token,
+      kind: isFut ? 'FUT' : (side as 'CE' | 'PE'),
+      expiryMs,
+      strike: isFut ? 0 : Math.round(Number(row.strike) || 0) / 100,
+    });
+    master.derivs.set(key, list);
+    return;
+  }
   if (row.exch_seg === 'NSE') {
     const dash = row.symbol.lastIndexOf('-');
     const base = dash > 0 ? row.symbol.slice(0, dash) : row.symbol;
@@ -174,8 +238,11 @@ export function addScripRow(master: ScripMaster, row: ScripRow, nseRank: Map<str
  * Streams the (~40 MB) scrip master and keeps only NSE/BSE cash symbols, so the
  * whole file is never held in memory at once.
  */
-export async function loadScripMaster(timeoutMs = 60_000): Promise<ScripMaster> {
-  const master: ScripMaster = { nse: new Map(), bse: new Map() };
+export async function loadScripMaster(
+  wantedDerivNames: Set<string>,
+  timeoutMs = 90_000,
+): Promise<ScripMaster> {
+  const master = emptyScripMaster();
   const nseRank = new Map<string, number>();
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -191,7 +258,12 @@ export async function loadScripMaster(timeoutMs = 60_000): Promise<ScripMaster> 
         const end = pending.indexOf('}', start);
         if (end === -1) break;
         try {
-          addScripRow(master, JSON.parse(pending.slice(start, end + 1)) as ScripRow, nseRank);
+          addScripRow(
+            master,
+            JSON.parse(pending.slice(start, end + 1)) as ScripRow,
+            nseRank,
+            wantedDerivNames,
+          );
         } catch {
           // skip malformed row
         }
@@ -205,10 +277,73 @@ export async function loadScripMaster(timeoutMs = 60_000): Promise<ScripMaster> 
   return master;
 }
 
+export interface AngelTokenRef {
+  exchangeType: number;
+  token: string;
+  /** Real expiry of a futures/options contract (00:00 UTC of that date). */
+  expiryMs?: number;
+}
+
+/** Our futures/options underlying names -> Angel scrip-master names. */
+const DERIV_NAME_ALIASES: Record<string, string> = {};
+
+const IST_OFFSET_MS = 5.5 * 60 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * Picks the real contract for one of our futures/options. Our contracts carry a
+ * month label ("24 DEC"); this takes the soonest unexpired listing in that month,
+ * on the same day if it is listed, else that month's last (monthly) expiry.
+ */
+export function resolveDerivativeContract(
+  inst: Instrument,
+  master: ScripMaster,
+  now = Date.now(),
+): AngelTokenRef | null {
+  const kind = inst.instrumentType;
+  if (kind !== 'FUT' && kind !== 'CE' && kind !== 'PE') return null;
+  if (inst.exchange !== 'NFO' && inst.exchange !== 'BFO') return null;
+  const underlying = inst.underlying;
+  if (!underlying) return null;
+  const label = /^(\d{1,2})\s+([A-Z]{3})$/i.exec((inst.expiry ?? '').trim());
+  const monthFromSymbol = /\b([A-Z]{3})\b(?=\s+FUT$)/.exec(inst.symbol)?.[1];
+  const monthName = (label?.[2] ?? monthFromSymbol ?? '').toUpperCase();
+  const month = MONTHS.indexOf(monthName);
+  if (month === -1) return null;
+  const day = label ? Number(label[1]) : null;
+
+  const name = DERIV_NAME_ALIASES[underlying] ?? underlying;
+  const list = master.derivs.get(`${inst.exchange}|${name}`);
+  if (!list) return null;
+  const todayIst = Math.floor((now + IST_OFFSET_MS) / DAY_MS) * DAY_MS;
+  const candidates = list.filter(
+    (c) =>
+      c.kind === kind &&
+      c.expiryMs >= todayIst &&
+      new Date(c.expiryMs).getUTCMonth() === month &&
+      (kind === 'FUT' || Math.abs(c.strike - (inst.strike ?? -1)) < 0.001),
+  );
+  if (candidates.length === 0) return null;
+  const firstYear = Math.min(...candidates.map((c) => new Date(c.expiryMs).getUTCFullYear()));
+  const sameYear = candidates.filter((c) => new Date(c.expiryMs).getUTCFullYear() === firstYear);
+  const chosen =
+    sameYear.find((c) => day !== null && new Date(c.expiryMs).getUTCDate() === day) ??
+    sameYear.reduce((a, b) => (b.expiryMs > a.expiryMs ? b : a));
+  return {
+    exchangeType: inst.exchange === 'NFO' ? EXCHANGE_NSE_FO : EXCHANGE_BSE_FO,
+    token: chosen.token,
+    expiryMs: chosen.expiryMs,
+  };
+}
+
 export function resolveAngelToken(
   inst: Instrument,
   master: ScripMaster | null,
-): { exchangeType: number; token: string } | null {
+  now = Date.now(),
+): AngelTokenRef | null {
+  if (inst.instrumentType === 'FUT' || inst.instrumentType === 'CE' || inst.instrumentType === 'PE') {
+    return master ? resolveDerivativeContract(inst, master, now) : null;
+  }
   const ys = inst.yahooSymbol;
   if (!ys) return null;
   if (INDEX_TOKENS[ys]) return INDEX_TOKENS[ys];
@@ -312,8 +447,8 @@ export class AngelOneFeed {
   private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
   private backoffMs = 2000;
   private stopped = false;
-  /** "exchangeType|angelToken" -> our instrument token */
-  private toOurToken = new Map<string, number>();
+  /** "exchangeType|angelToken" -> our instrument tokens (two of ours can share a contract) */
+  private toOurTokens = new Map<string, Set<number>>();
   private subscribedKeys = new Set<string>();
   private unmapped = new Set<number>();
   private lastTickAt: number | null = null;
@@ -322,6 +457,7 @@ export class AngelOneFeed {
   constructor(
     private creds: AngelCredentials,
     private getWantedInstruments: () => Instrument[],
+    private getAllInstruments: () => Instrument[],
     private onTick: (ourToken: number, tick: AngelTick) => void,
     private log: (msg: string) => void = (m) => console.log(`[angel] ${m}`),
   ) {}
@@ -357,10 +493,20 @@ export class AngelOneFeed {
 
   private async refreshMaster() {
     try {
-      this.master = await loadScripMaster();
+      const wanted = new Set<string>();
+      for (const inst of this.getAllInstruments()) {
+        if (inst.underlying && (inst.exchange === 'NFO' || inst.exchange === 'BFO')) {
+          wanted.add(DERIV_NAME_ALIASES[inst.underlying] ?? inst.underlying);
+        }
+      }
+      this.master = await loadScripMaster(wanted);
       this.masterLoadedAt = Date.now();
       this.unmapped.clear();
-      this.log(`scrip master loaded: ${this.master.nse.size} NSE, ${this.master.bse.size} BSE`);
+      let derivCount = 0;
+      for (const list of this.master.derivs.values()) derivCount += list.length;
+      this.log(
+        `scrip master loaded: ${this.master.nse.size} NSE, ${this.master.bse.size} BSE, ${derivCount} F&O contracts`,
+      );
       this.syncSubscriptions();
     } catch (err) {
       this.log(`scrip master load failed, indices only for now: ${(err as Error).message}`);
@@ -426,10 +572,10 @@ export class AngelOneFeed {
           : Buffer.from(data as ArrayBuffer);
       const tick = parseAngelTick(buf);
       if (!tick || tick.ltp <= 0) return;
-      const ours = this.toOurToken.get(`${tick.exchangeType}|${tick.token}`);
-      if (ours === undefined) return;
+      const ours = this.toOurTokens.get(`${tick.exchangeType}|${tick.token}`);
+      if (!ours) return;
       this.lastTickAt = Date.now();
-      this.onTick(ours, tick);
+      for (const token of ours) this.onTick(token, tick);
     });
 
     ws.on('unexpected-response', (_req, res) => {
@@ -474,8 +620,17 @@ export class AngelOneFeed {
         if (this.master) this.unmapped.add(inst.token);
         continue;
       }
+      if (ref.expiryMs !== undefined) {
+        // Show the real contract's expiry date and days left.
+        const d = new Date(ref.expiryMs);
+        inst.expiry = `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;
+        const todayIst = Math.floor((Date.now() + IST_OFFSET_MS) / DAY_MS) * DAY_MS;
+        inst.daysToExpiry = Math.max(0, Math.round((ref.expiryMs - todayIst) / DAY_MS));
+      }
       const key = `${ref.exchangeType}|${ref.token}`;
-      this.toOurToken.set(key, inst.token);
+      const owners = this.toOurTokens.get(key) ?? new Set<number>();
+      owners.add(inst.token);
+      this.toOurTokens.set(key, owners);
       if (this.subscribedKeys.has(key)) continue;
       this.subscribedKeys.add(key);
       const list = byExchange.get(ref.exchangeType) ?? [];
