@@ -83,6 +83,12 @@ export class MarketEngine {
   private lastDerivedAt = new Map<number, number>();
   private derivedChildren = new Map<number, Instrument[]>();
   private derivedChildrenBuiltFor = -1;
+  /** Finds listed futures/options for a search (set when the Angel One feed is on). */
+  private derivativeDiscovery: ((query: string) => Instrument[]) | null = null;
+
+  public setDerivativeDiscovery(fn: ((query: string) => Instrument[]) | null) {
+    this.derivativeDiscovery = fn;
+  }
   private tickCounter = 0;
   private liveSynced = false;
   private marketOpen = false;
@@ -95,7 +101,7 @@ export class MarketEngine {
     for (const token of tokens) {
       const inst = INSTRUMENT_MAP.get(token);
       if (!inst) continue;
-      if (inst.yahooSymbol) {
+      if (inst.yahooSymbol || (inst.angelToken && !inst.derivedFromToken)) {
         this.activeInterestTokens.add(token);
       } else if (inst.derivedFromToken) {
         this.activeInterestTokens.add(inst.derivedFromToken);
@@ -311,7 +317,7 @@ export class MarketEngine {
     const list: Instrument[] = [];
     for (const token of this.activeInterestTokens) {
       const inst = INSTRUMENT_MAP.get(token);
-      if (inst?.yahooSymbol || inst?.derivedFromToken) list.push(inst);
+      if (inst?.yahooSymbol || inst?.derivedFromToken || inst?.angelToken) list.push(inst);
     }
     return list;
   }
@@ -447,7 +453,7 @@ export class MarketEngine {
   public async searchInstrumentsWithLiveDiscovery(
     query: string,
     options?: { category?: SearchCategoryFilter; limit?: number; live?: boolean },
-  ): Promise<{ instruments: Instrument[]; quotes: MarketQuote[] }> {
+  ): Promise<{ instruments: Instrument[]; quotes: MarketQuote[]; listedContracts?: boolean }> {
     const category = options?.category ?? 'all';
     const limit = options?.limit ?? 50;
     const trimmed = query.trim();
@@ -467,6 +473,22 @@ export class MarketEngine {
       const remoteMatches = await searchYahooIndianInstruments(trimmed);
       for (const candidate of remoteMatches) {
         registerDynamicInstrument(candidate);
+      }
+    }
+
+    if (options?.live && this.derivativeDiscovery && category !== 'eq') {
+      const listed: Instrument[] = [];
+      for (const candidate of this.derivativeDiscovery(trimmed)) {
+        const { instrument } = registerDynamicInstrument(candidate);
+        listed.push(instrument);
+      }
+      if (listed.length > 0) {
+        const quotes: MarketQuote[] = [];
+        for (const inst of listed) {
+          const q = this.ensureQuoteExists(inst.token);
+          if (q) quotes.push(q);
+        }
+        return { instruments: listed.slice(0, limit), quotes, listedContracts: true };
       }
     }
 

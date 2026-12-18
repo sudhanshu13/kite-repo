@@ -360,23 +360,38 @@ export function MarketWatch({
     });
   }, [savedGroupsByWl, activeWatchlistId, activeTokens, instrumentMap, sortMode, quotes]);
 
+  // Listed futures/options the server found for a query (Angel One scrip master), in its order.
+  const [listedResults, setListedResults] = useState<{ q: string; tokens: number[] } | null>(null);
+
   const searchResults = useMemo(() => {
     const q = searchQuery.trim();
     if (!q) return [];
+    if (listedResults && listedResults.q === q && listedResults.tokens.length > 0) {
+      const byToken = new Map(instruments.map((i) => [i.token, i]));
+      const listed = listedResults.tokens
+        .map((t) => byToken.get(t))
+        .filter((i): i is Instrument => Boolean(i))
+        .filter((i) =>
+          searchCategory === 'fut'
+            ? i.instrumentType === 'FUT'
+            : searchCategory === 'opt'
+              ? i.instrumentType === 'CE' || i.instrumentType === 'PE'
+              : true,
+        );
+      if (listed.length > 0) return listed;
+    }
     return searchInstruments(instruments, q, {
       category: searchCategory,
       limit: 50,
     });
-  }, [instruments, searchQuery, searchCategory]);
+  }, [instruments, searchQuery, searchCategory, listedResults]);
 
   // Live NSE/BSE discovery for any Indian listed stock or ETF beyond the built-in catalog
   useEffect(() => {
     const q = searchQuery.trim();
     if (
       !searchFocused ||
-      q.length < 2 ||
-      (searchCategory !== 'all' && searchCategory !== 'eq') ||
-      /\b(fut|futures|ce|pe|call|put|\d{4,6}\s*(?:ce|pe))\b/i.test(q)
+      q.length < 2
     ) {
       setIsSearchingRemote(false);
       return;
@@ -395,7 +410,15 @@ export function MarketWatch({
           const data = (await res.json()) as {
             instruments?: Instrument[];
             quotes?: MarketQuote[];
+            listedContracts?: boolean;
           };
+          if (!cancelled) {
+            setListedResults(
+              data.listedContracts && Array.isArray(data.instruments)
+                ? { q, tokens: data.instruments.map((i) => i.token) }
+                : null,
+            );
+          }
           if (!cancelled && onMergeDiscoveredInstruments) {
             onMergeDiscoveredInstruments(
               Array.isArray(data.instruments) ? data.instruments : [],
