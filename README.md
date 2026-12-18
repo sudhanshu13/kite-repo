@@ -82,7 +82,18 @@ SESSION_SECRET=replace-with-a-long-random-hex-secret
 
 # Optional: Public application URL (for reverse-proxy awareness)
 APP_URL=https://your-domain.example.com
+
+# Optional: Angel One SmartAPI live price stream. Set all four to turn it on;
+# without them prices come from Yahoo polling (a few seconds behind).
+ANGEL_CLIENT_ID=your-angel-one-client-id
+ANGEL_PIN=your-login-pin
+ANGEL_API_KEY=your-smartapi-market-feeds-app-key
+ANGEL_TOTP_SECRET=base32-secret-under-the-authenticator-qr-code
 ```
+
+The server logs `Live prices: Angel One SmartAPI stream` at start when the stream is on, and
+lines starting `[angel]` for login, connection and errors. The admin users API
+(`GET /api/admin/users`) reports `priceSource` (`angelone` or `yahoo`) and the stream status.
 
 > **Note**: The server binds to `0.0.0.0:3000` by default (`PORT = 3000` in `server.ts`). If you change the port or put it behind Nginx/Cloud Run, map external port `80`/`443` to container/host port `3000`.
 
