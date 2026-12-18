@@ -12,9 +12,11 @@ import type {
   AdminCreateUserRequest,
   AdminUpdateUserRequest,
   AuthUser,
+  MarketQuote,
   OrderRequest,
 } from './shared/types.ts';
 import { INSTRUMENT_MAP, syncNseInstrumentMaster } from './server/instruments.ts';
+import { AngelOneFeed, readAngelCredentials } from './server/angelOne.ts';
 import { MarketEngine } from './server/marketEngine.ts';
 import { TradingStore } from './server/store.ts';
 
@@ -56,6 +58,7 @@ async function startServer() {
   app.use(express.json());
 
   const market = new MarketEngine();
+  let angelFeed: AngelOneFeed | null = null;
   await Promise.race([
     Promise.all([
       syncNseInstrumentMaster(4000),
@@ -585,6 +588,8 @@ async function startServer() {
       users: store.adminListUsers(),
       liveFeedActive: market.isLiveSynced(),
       marketOpen: market.isMarketOpen(),
+      priceSource: angelFeed?.isStreaming() ? 'angelone' : 'yahoo',
+      angelOne: angelFeed ? angelFeed.status() : { enabled: false },
     });
   });
 
@@ -824,6 +829,35 @@ async function startServer() {
     }
   }
 
+  // Angel One SmartAPI live stream (only when ANGEL_* env vars are set).
+  // Ticks are batched and sent to browsers every 250 ms.
+  const pendingStreamQuotes = new Map<number, MarketQuote>();
+  const angelCreds = readAngelCredentials();
+  angelFeed = angelCreds
+    ? new AngelOneFeed(
+        angelCreds,
+        () => market.getStreamInstruments(),
+        (token, tick) => {
+          for (const q of market.applyStreamTick(token, tick)) {
+            pendingStreamQuotes.set(q.token, q);
+          }
+        },
+      )
+    : null;
+  if (angelFeed) {
+    console.log('Live prices: Angel One SmartAPI stream (Yahoo as fallback)');
+    void angelFeed.start();
+    setInterval(() => angelFeed?.syncSubscriptions(), 3000);
+    setInterval(() => {
+      if (pendingStreamQuotes.size === 0) return;
+      const batch = Array.from(pendingStreamQuotes.values());
+      pendingStreamQuotes.clear();
+      broadcastTicks(batch);
+    }, 250);
+  } else {
+    console.log('Live prices: Yahoo polling (set ANGEL_* env vars for the Angel One stream)');
+  }
+
   // Real-time 800ms market tick + order matching loop
   setInterval(() => {
     const updatedQuotes = market.stepTick();
@@ -837,7 +871,12 @@ async function startServer() {
   setInterval(async () => {
     if (liveSyncInFlight) return;
     const now = Date.now();
-    const minIntervalMs = market.isMarketOpen() ? 6000 : 25000;
+    // With the Angel One stream live, Yahoo only fills gaps (unmapped symbols, chart history).
+    const minIntervalMs = angelFeed?.isStreaming()
+      ? 30000
+      : market.isMarketOpen()
+        ? 6000
+        : 25000;
     if (now - lastLiveSyncAt < minIntervalMs) return;
 
     liveSyncInFlight = true;

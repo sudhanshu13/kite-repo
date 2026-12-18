@@ -1,9 +1,15 @@
 import {
+  deriveOptionSnapshotFromSpot,
   priceOptionBlackScholes,
   searchInstruments,
   type SearchCategoryFilter,
 } from '../shared/derivatives.ts';
-import { round2, roundTick, type ParsedLiveQuoteSnapshot } from '../shared/liveQuoteParser.ts';
+import {
+  deriveFuturesSnapshotFromSpot,
+  round2,
+  roundTick,
+  type ParsedLiveQuoteSnapshot,
+} from '../shared/liveQuoteParser.ts';
 import { evaluateTechnicalSummary } from '../shared/technicals.ts';
 import type {
   Instrument,
@@ -23,6 +29,19 @@ import {
   fetchSingleInstrumentSnapshot,
   searchYahooIndianInstruments,
 } from './liveFeed.ts';
+import type { AngelTick } from './angelOne.ts';
+
+/** True on weekdays between 09:15 and 15:30 IST. */
+export function isIndianMarketHours(now = Date.now()): boolean {
+  const ist = new Date(now + 5.5 * 60 * 60 * 1000);
+  const day = ist.getUTCDay();
+  if (day === 0 || day === 6) return false;
+  const minutes = ist.getUTCHours() * 60 + ist.getUTCMinutes();
+  return minutes >= 9 * 60 + 15 && minutes <= 15 * 60 + 30;
+}
+
+/** How long a streamed price wins over a Yahoo poll for the same instrument. */
+const STREAM_FRESH_MS = 60_000;
 
 function buildDepth(
   ltp: number,
@@ -57,6 +76,11 @@ export class MarketEngine {
   private biases = new Map<number, number>();
   private liveSyncedTokens = new Set<number>();
   private activeInterestTokens = new Set<number>(CORE_LIVE_SYNC_TOKENS);
+  /** Last time a streamed (Angel One) tick updated each token. */
+  private streamUpdatedAt = new Map<number, number>();
+  private lastDerivedAt = new Map<number, number>();
+  private derivedChildren = new Map<number, Instrument[]>();
+  private derivedChildrenBuiltFor = -1;
   private tickCounter = 0;
   private liveSynced = false;
   private marketOpen = false;
@@ -255,8 +279,118 @@ export class MarketEngine {
     const updated: MarketQuote[] = [];
     for (const snap of snapshots) {
       this.liveSyncedTokens.add(snap.token);
+      const inst = INSTRUMENT_MAP.get(snap.token);
+      const streamToken = inst?.derivedFromToken ?? snap.token;
+      if (this.isStreamFresh(streamToken)) {
+        // The stream already has a newer price; only take Yahoo's chart history.
+        if (mode === 'full' && snap.historyCloses.length >= 30) {
+          const history = [...snap.historyCloses];
+          const ltp = this.quotes.get(snap.token)?.ltp;
+          if (ltp !== undefined) history[history.length - 1] = ltp;
+          this.priceHistory.set(snap.token, history);
+        }
+        continue;
+      }
       const q = this.applyLiveSnapshot(snap, mode === 'full');
       if (q) updated.push(q);
+    }
+    return updated;
+  }
+
+  private isStreamFresh(token: number, now = Date.now()): boolean {
+    const at = this.streamUpdatedAt.get(token);
+    return at !== undefined && now - at < STREAM_FRESH_MS;
+  }
+
+  /** Instruments with a real price source that a live stream should cover. */
+  public getStreamInstruments(): Instrument[] {
+    const list: Instrument[] = [];
+    for (const token of this.activeInterestTokens) {
+      const inst = INSTRUMENT_MAP.get(token);
+      if (inst?.yahooSymbol) list.push(inst);
+    }
+    return list;
+  }
+
+  private getDerivedChildren(spotToken: number): Instrument[] {
+    if (this.derivedChildrenBuiltFor !== INSTRUMENTS.length) {
+      this.derivedChildren.clear();
+      for (const inst of INSTRUMENTS) {
+        if (!inst.derivedFromToken) continue;
+        const list = this.derivedChildren.get(inst.derivedFromToken) ?? [];
+        list.push(inst);
+        this.derivedChildren.set(inst.derivedFromToken, list);
+      }
+      this.derivedChildrenBuiltFor = INSTRUMENTS.length;
+    }
+    return this.derivedChildren.get(spotToken) ?? [];
+  }
+
+  /**
+   * Applies one streamed tick (Angel One SmartAPI) and re-prices futures/options
+   * derived from it (at most once a second per underlying).
+   */
+  public applyStreamTick(token: number, tick: AngelTick): MarketQuote[] {
+    const inst = INSTRUMENT_MAP.get(token);
+    if (!inst) return [];
+    const prev = this.ensureQuoteExists(token);
+    if (!prev) return [];
+    const now = Date.now();
+    const ltp = roundTick(tick.ltp, inst.isIndex ? 0.01 : inst.tickSize);
+    const prevClose = tick.prevClose && tick.prevClose > 0 ? tick.prevClose : prev.close;
+    const change = round2(ltp - prevClose);
+    const snap: ParsedLiveQuoteSnapshot = {
+      token,
+      ltp,
+      open: tick.open && tick.open > 0 ? tick.open : prev.open,
+      high: tick.high && tick.high > 0 ? Math.max(tick.high, ltp) : Math.max(prev.high, ltp),
+      low: tick.low && tick.low > 0 ? Math.min(tick.low, ltp) : Math.min(prev.low, ltp),
+      prevClose,
+      change,
+      changePercent: prevClose > 0 ? round2((change / prevClose) * 100) : 0,
+      volume: tick.volume ?? prev.volume,
+      averagePrice: tick.averagePrice && tick.averagePrice > 0 ? tick.averagePrice : prev.averagePrice,
+      week52High: tick.week52High && tick.week52High > 0 ? tick.week52High : prev.week52High,
+      week52Low: tick.week52Low && tick.week52Low > 0 ? tick.week52Low : prev.week52Low,
+      timestamp: tick.exchangeTimestamp > 0 ? tick.exchangeTimestamp : now,
+      isMarketOpen: isIndianMarketHours(now),
+      historyCloses: [],
+    };
+
+    const wasSynced = this.liveSynced;
+    this.liveSynced = true;
+    this.marketOpen = snap.isMarketOpen;
+    this.liveSyncedTokens.add(token);
+    this.streamUpdatedAt.set(token, now);
+
+    const updated: MarketQuote[] = [];
+    const q = this.applyLiveSnapshot(snap, false);
+    if (q) {
+      if (!inst.isIndex && tick.lastQty) q.lastQty = tick.lastQty;
+      if (tick.upperCircuit && tick.lowerCircuit && tick.upperCircuit > 0) {
+        q.upperCircuit = tick.upperCircuit;
+        q.lowerCircuit = tick.lowerCircuit;
+      }
+      updated.push(q);
+    } else if (!wasSynced) {
+      const current = this.quotes.get(token);
+      if (current) updated.push(current);
+    }
+
+    const children = this.getDerivedChildren(token);
+    if (children.length > 0 && now - (this.lastDerivedAt.get(token) ?? 0) >= 1000) {
+      this.lastDerivedAt.set(token, now);
+      const spotSnap = { ...snap, historyCloses: this.priceHistory.get(token) ?? [] };
+      for (const child of children) {
+        if (!this.quotes.has(child.token)) continue;
+        const derived =
+          child.instrumentType === 'CE' || child.instrumentType === 'PE'
+            ? deriveOptionSnapshotFromSpot(child, spotSnap)
+            : deriveFuturesSnapshotFromSpot(child, spotSnap);
+        this.streamUpdatedAt.set(child.token, now);
+        const dq = this.applyLiveSnapshot({ ...derived, historyCloses: [] }, false);
+        if (dq) updated.push(dq);
+      }
     }
     return updated;
   }
